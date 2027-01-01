@@ -1,6 +1,8 @@
 # Reading the formal proof
 
-Start with [Results.lean](../TrianglePacking/Results.lean). The theorem `threeAt` has one argument, the disk center. Its conclusion has the following form.
+The fully expanded statements [`threeExplicit` and `fourExplicit`](../TrianglePacking/Explicit.lean) use only real pairs, squared distance, convex hulls and topological interiors. Each row of the vertex array has three entries. [Hull.lean](../TrianglePacking/Hull.lean) identifies the closed barycentric triangle with the convex hull of those entries. The equivalence of feasible radii is proved in both directions for an arbitrary number of triangles.
+
+For a shorter formulation, start with [Results.lean](../TrianglePacking/Results.lean). The theorem `threeAt` has one argument, the disk center. Its conclusion has the following form.
 
 ```lean
 IsLeast {r : ℝ | ∃ T : Fin 3 → Tri, PackingAt T c r}

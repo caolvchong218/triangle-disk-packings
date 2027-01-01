@@ -34,6 +34,33 @@ TrianglePacking.fourAt (c : Point) :
   ∃! w : ℝ,
     (13 / 100 < w ∧ w < 14 / 100 ∧ w ^ 4 + 30 * w ^ 2 - 72 * w + 9 = 0) ∧
       IsLeast {r : ℝ | ∃ (T : Fin 4 → Tri), PackingAt T c r} (√3 / 2 * (1 + w))
+TrianglePacking.threeExplicit (c : ℝ × ℝ) :
+  have d := fun (u v : ℝ × ℝ) => (u.1 - v.1) ^ 2 + (u.2 - v.2) ^ 2;
+  IsLeast
+    {r : ℝ |
+      ∃ (V : Fin 3 → Fin 3 → ℝ × ℝ),
+        0 ≤ r ∧
+          (∀ (i j k : Fin 3), j ≠ k → d (V i j) (V i k) = 1) ∧
+            (∀ (i : Fin 3), ∀ x ∈ (convexHull ℝ) (Set.range (V i)), d x c ≤ r ^ 2) ∧
+              ∀ (i j : Fin 3),
+                i ≠ j →
+                  Disjoint (interior ((convexHull ℝ) (Set.range (V i)))) (interior ((convexHull ℝ) (Set.range (V j))))}
+    (3 * (√3 - √2))
+TrianglePacking.fourExplicit (c : ℝ × ℝ) :
+  have d := fun (u v : ℝ × ℝ) => (u.1 - v.1) ^ 2 + (u.2 - v.2) ^ 2;
+  ∃! w : ℝ,
+    (13 / 100 < w ∧ w < 14 / 100 ∧ w ^ 4 + 30 * w ^ 2 - 72 * w + 9 = 0) ∧
+      IsLeast
+        {r : ℝ |
+          ∃ (V : Fin 4 → Fin 3 → ℝ × ℝ),
+            0 ≤ r ∧
+              (∀ (i : Fin 4) (j k : Fin 3), j ≠ k → d (V i j) (V i k) = 1) ∧
+                (∀ (i : Fin 4), ∀ x ∈ (convexHull ℝ) (Set.range (V i)), d x c ≤ r ^ 2) ∧
+                  ∀ (i j : Fin 4),
+                    i ≠ j →
+                      Disjoint (interior ((convexHull ℝ) (Set.range (V i))))
+                        (interior ((convexHull ℝ) (Set.range (V j))))}
+        (√3 / 2 * (1 + w))
 TrianglePacking.noFourthAtThree (c : Point) : ¬∃ (T : Fin 4 → Tri), PackingAt T c R₃
 TrianglePacking.root₄_unique {a b : ℝ} (ha : IsRoot₄ a) (hb : IsRoot₄ b) : a = b
 TrianglePacking.upperThree : ∃ (T : Fin 3 → Tri), Packing T R₃
@@ -42,6 +69,8 @@ TrianglePacking.lowerThree {r : ℝ} {T : Fin 3 → Tri} (p : Packing T r) : R�
 TrianglePacking.lowerFour {r : ℝ} {T : Fin 4 → Tri} (p : Packing T r) : R₄ ≤ r
 'TrianglePacking.threeAt' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TrianglePacking.fourAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TrianglePacking.threeExplicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TrianglePacking.fourExplicit' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TrianglePacking.noFourthAtThree' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TrianglePacking.optimalThree' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TrianglePacking.optimalFour_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]

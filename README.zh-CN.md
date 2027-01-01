@@ -1,6 +1,6 @@
 # 圆盘内装三个或四个单位等边三角形
 
-[English](README.md) · [Lean 主定理](TrianglePacking/Results.lean) · [证明路线](docs/formal-scope.md) · [文献检索记录](docs/literature.md)
+[English](README.md) · [互动演示](https://caolvchong218.github.io/#triangles) · [Lean 主定理](TrianglePacking/Explicit.lean) · [证明路线](docs/formal-scope.md) · [文献检索记录](docs/literature.md)
 
 在一个闭圆盘里放入三个或四个边长为 1 的实心等边三角形。每个三角形可以独立平移、旋转，彼此内部不能重叠，顶点和边可以接触。圆盘的最小半径是多少？
 
@@ -25,6 +25,8 @@ $$
 
 - 如果圆心不在任何三角形内部，就把选出的法向绕圆心排序。相邻方向的夹角加起来恰为一整圈。在更小的圆盘里，各对三角形所要求的角度无法同时满足。
 - 如果圆心在某个三角形内部，另外每个三角形都必须避开它。中心三角形的三条边会限制其余三角形能占据的方向。把这些限制与它们互相分离所需的角度合起来，同样产生矛盾。
+
+想直接核对题意，可以先看 [`threeExplicit` 和 `fourExplicit`](TrianglePacking/Explicit.lean)。这里每一行存一个三角形的三个顶点，用 Mathlib 的凸包和拓扑内部直接写出装填条件。
 
 [`threeAt` 和 `fourAt`](TrianglePacking/Results.lean) 同时证明了**有摆法达到所给半径**和**任意摆法都不能用更小的圆盘**。[`PackingAt`](TrianglePacking/AnyCenter.lean) 允许任意圆心，用通常的拓扑内部表述互不重叠。`noFourthAtThree` 还证明了半径为 $R_3$ 时放不下第四块。
 

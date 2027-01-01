@@ -1,6 +1,6 @@
 # Equilateral triangles in a disk
 
-[中文说明](README.zh-CN.md) · [Lean statements](TrianglePacking/Results.lean) · [Proof guide](docs/formal-scope.md) · [Prior work](docs/literature.md)
+[中文说明](README.zh-CN.md) · [Interactive diagram](https://caolvchong218.github.io/#triangles) · [Lean statements](TrianglePacking/Explicit.lean) · [Proof guide](docs/formal-scope.md) · [Prior work](docs/literature.md)
 
 How small can a disk be if it must contain three or four equilateral triangles of side one? Each triangle may move and rotate independently. Their interiors must be disjoint. Edges and vertices may touch.
 
@@ -24,6 +24,8 @@ $$
 The pictures show how to attain the radii. A smaller disk could in principle use entirely different contacts. The proof starts with arbitrary real coordinates. For each pair of triangles, disjoint interiors guarantee a separating line along a side of one triangle. This turns the problem into inequalities for side normals and their projections.
 
 At most one triangle can contain the disk center in its interior. When none does, the proof orders normal directions around the circle and uses the fact that the successive gaps add to a full turn. When one does, its sides constrain all remaining directions. In each case a strictly smaller radius leads to a contradiction.
+
+For a statement written entirely with standard Lean and Mathlib objects, see [`threeExplicit` and `fourExplicit`](TrianglePacking/Explicit.lean). The array of vertices is indexed by the triangle and then by the vertex. Each triangle is the convex hull of its three vertices.
 
 The public theorems [`threeAt` and `fourAt`](TrianglePacking/Results.lean) use [`PackingAt`](TrianglePacking/AnyCenter.lean) with an arbitrary center and the usual topological interior. The same file proves `noFourthAtThree`. The three-triangle manuscript also gives a **written** classification of the equality case. That classification is outside the Lean results. The uniqueness statement for four triangles concerns the algebraic parameter $w$.
 

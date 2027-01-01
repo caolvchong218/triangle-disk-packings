@@ -16,6 +16,8 @@ set_option pp.piBinderTypes true
 #print TrianglePacking.IsRoot₄
 #check threeAt
 #check fourAt
+#check threeExplicit
+#check fourExplicit
 #check noFourthAtThree
 #check root₄_unique
 #check upperThree
@@ -24,6 +26,8 @@ set_option pp.piBinderTypes true
 #check lowerFour
 #print axioms threeAt
 #print axioms fourAt
+#print axioms threeExplicit
+#print axioms fourExplicit
 #print axioms noFourthAtThree
 #print axioms optimalThree
 #print axioms optimalFour_explicit
