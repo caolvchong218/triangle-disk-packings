@@ -14,7 +14,7 @@ The [construction](../TrianglePacking/UpperThree.lean) and lower bound use the s
 
 Running `#print axioms` on both `TrianglePacking.threeLayout` and `TrianglePacking.optimalThree` returned only `propext`, `Classical.choice` and `Quot.sound`.
 
-**Uniqueness and capacity.** The proof of `optimalThree` rules out every strictly smaller radius. The classification of all equality cases up to orthogonal transformations and relabeling remains a written argument in §4 below. Capacity follows independently of this classification. The [parameter bounds](../TrianglePacking/Parameters.lean) give $q_3<0.10103<0.13<w_4$, so $R_3=H(1+q_3)<H(1+w_4)=R_4$. The [four-triangle lower bound](../TrianglePacking/OptimalFour.lean) therefore excludes any fourth triangle at radius $R_3$.
+**Uniqueness and capacity.** The proof of `optimalThree` rules out every strictly smaller radius. The separate theorem [`uniqueThree`](../TrianglePacking/UniqueThree.lean) formalizes the classification of all equality cases up to orthogonal transformations and relabeling discussed in §4 below. Capacity follows independently of this classification. The [parameter bounds](../TrianglePacking/Parameters.lean) give $q_3<0.10103<0.13<w_4$, so $R_3=H(1+q_3)<H(1+w_4)=R_4$. The [four-triangle lower bound](../TrianglePacking/OptimalFour.lean) therefore excludes any fourth triangle at radius $R_3$.
 
 ## Construction and separation (§1)
 

@@ -4,6 +4,8 @@
 
 在一个闭圆盘里放入三个或四个边长为 1 的实心等边三角形。每个三角形可以独立平移、旋转，彼此内部不能重叠，顶点和边可以接触。圆盘的最小半径是多少？
 
+三块、四块的**最小半径**和**最优摆法的唯一性**都已用 Lean 4 证明。整体旋转、镜像和重新编号视为同一种摆法。
+
 ![左右两图分别给出三块和四块的最优摆法，空心点为圆心，实心点为圆周上的接触点](docs/two-packings.png)
 
 | 个数 | 最小半径 | 书面证明 | 逐步复核 |
@@ -30,7 +32,16 @@ $$
 
 [`threeAt` 和 `fourAt`](TrianglePacking/Results.lean) 同时证明了**有摆法达到所给半径**和**任意摆法都不能用更小的圆盘**。[`PackingAt`](TrianglePacking/AnyCenter.lean) 允许任意圆心，用通常的拓扑内部表述互不重叠。`noFourthAtThree` 还证明了半径为 $R_3$ 时放不下第四块。
 
-三块论文进一步讨论了最优摆法在旋转、反射和重新编号下的唯一性。这部分目前只有书面证明。四块定理中唯一的是指定区间里的根 $w$，没有断言最优摆法唯一。
+## 能不能换一种摆法，刚好也达到最小半径？
+
+[`uniqueOptimal`](TrianglePacking/Rigidity.lean) 证明，任取两组最优装填，先把两个圆心对齐，再对整盘做一次旋转，必要时再做一次镜面反射，重新编号后，每一块实心三角形都完全重合。所有三角形共用同一个变换。
+
+| 个数 | Lean 定理 | 取等证明 |
+|:--|:--|:--|
+| 三块 | [`uniqueThree`](TrianglePacking/UniqueThree.lean) | [中文原稿](papers/three/three-zh.pdf)第 4 节 · [English](papers/three/three.pdf) |
+| 四块 | [`uniqueFour`](TrianglePacking/UniqueFour.lean) | [中文图解证明](papers/four/rigidity-zh.pdf) · [在线阅读](docs/rigidity-four-zh.md) · [English](papers/four/rigidity-en.pdf) |
+
+以四块为例，图中两块三角形共用一条经过圆心的完整边。证明从任意摆法出发，推导出这个接触关系在最优时必然出现。[形式化路线](docs/rigidity.md)列出了确定各块位置和方向的关键引理。
 
 ## 如何复核
 
@@ -42,7 +53,7 @@ lake build
 lake env lean Audit.lean
 ```
 
-最后一条命令会打印定义、定理和公理依赖，可与[本次检查输出](checks/audit.txt)对照。主定理只依赖 `propext`、`Classical.choice`、`Quot.sound`。单独编译三块或四块时，可以分别运行 `lake build TrianglePacking.OptimalThree` 或 `lake build TrianglePacking.OptimalFour`。
+最后一条命令会打印定义、定理和公理依赖，可与[本次检查输出](checks/audit.txt)对照。主定理只依赖 `propext`、`Classical.choice`、`Quot.sound`。单独编译三块或四块时，可以分别运行 `lake build TrianglePacking.OptimalThree` 或 `lake build TrianglePacking.OptimalFour`。编译两个唯一性证明可运行 `lake build TrianglePacking.Rigidity`。
 
 ## 此前已有的结果
 

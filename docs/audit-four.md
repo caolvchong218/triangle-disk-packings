@@ -31,7 +31,7 @@ I found no fatal gap in the written argument. Several steps depend on signs, equ
 * `upperFour` in [UpperFour.lean](../TrianglePacking/UpperFour.lean) uses the vertex and separation certificates of [WitnessFour.lean](../TrianglePacking/WitnessFour.lean). The lemma `packing_of_certificates` extends the vertex bounds to the filled triangles and allows common boundary points.
 * `lowerFour` starts with any `Packing T r` for $T:\mathrm{Fin}\;4\to\mathrm{Tri}$. Assuming $r<R_4$, it constructs either four exterior poses or a central pose and three exterior ones. The two branches end in `exclude_ring` and `exclude_center`, respectively.
 * `optimalFour` combines existence and the lower bound into `IsLeast {r : ℝ | ∃ T : Fin 4 → Tri, Packing T r} R₄`. Thus the infimum is attained.
-* `optimalFour_explicit` states the result with $R_4=(\sqrt{3}/2)(1+w)$ and the unique $w\in(.13,.14)$ satisfying $w^4+30w^2-72w+9=0$. Existence and uniqueness of the isolated root are established in [Parameters.lean](../TrianglePacking/Parameters.lean). The uniqueness quantifier concerns $w$. The theorem makes no uniqueness claim about arrangements.
+* `optimalFour_explicit` states the result with $R_4=(\sqrt{3}/2)(1+w)$ and the unique $w\in(.13,.14)$ satisfying $w^4+30w^2-72w+9=0$. Existence and uniqueness of the isolated root are established in [Parameters.lean](../TrianglePacking/Parameters.lean). The uniqueness quantifier in this statement concerns $w$. The separate theorem [`uniqueFour`](../TrianglePacking/UniqueFour.lean) proves uniqueness of the arrangement up to isometry and relabeling. The [companion proof](rigidity-four.md) treats its equality cases.
 
 ## Local inequalities and cyclic case analysis
 

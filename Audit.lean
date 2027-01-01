@@ -18,6 +18,9 @@ set_option pp.piBinderTypes true
 #check fourAt
 #check threeExplicit
 #check fourExplicit
+#check uniqueThree
+#check uniqueFour
+#check uniqueOptimal
 #check noFourthAtThree
 #check root₄_unique
 #check upperThree
@@ -28,6 +31,9 @@ set_option pp.piBinderTypes true
 #print axioms fourAt
 #print axioms threeExplicit
 #print axioms fourExplicit
+#print axioms uniqueThree
+#print axioms uniqueFour
+#print axioms uniqueOptimal
 #print axioms noFourthAtThree
 #print axioms optimalThree
 #print axioms optimalFour_explicit

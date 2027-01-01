@@ -1,0 +1,52 @@
+% The extremizer and its principal normals, in the orientation of Section 6.
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\definecolor{ink}{HTML}{172F45}
+\definecolor{aqua}{HTML}{007C77}
+\definecolor{amber}{HTML}{AC5124}
+\definecolor{slate}{HTML}{516A7D}
+\definecolor{deepblue}{HTML}{255597}
+\newcommand{\contactfig}{%
+\begin{tikzpicture}[scale=3.18,line cap=round,line join=round,every node/.style={inner sep=1.1pt}]
+\pgfmathsetmacro{\ww}{.13229695665527}
+\pgfmathsetmacro{\hh}{sqrt(3)/2}
+\pgfmathsetmacro{\rr}{\hh*(1+\ww)}
+\pgfmathsetmacro{\qq}{\ww*(1-\ww)/(3-\ww)}
+\pgfmathsetmacro{\uu}{\hh*\qq}
+\pgfmathsetmacro{\ttt}{\hh*\ww}
+\pgfmathsetmacro{\vv}{\ww/2-\qq}
+\coordinate (P) at (\uu,-\qq/2);
+\coordinate (Q) at (\uu-\hh,.5-\qq/2);
+\coordinate (C) at (\uu,1-\qq/2);
+\coordinate (D) at (\uu-\hh,-.5-\qq/2);
+\coordinate (A) at (\rr,0);
+\coordinate (B) at (\ttt,\vv-1);
+\draw[ink,line width=.86pt,fill=ink!2] (0,0) circle (\rr);
+\draw[aqua,fill=aqua!14,line width=1pt] (\ttt,.5)--(\ttt,-.5)--(A)--cycle;
+\draw[deepblue,fill=deepblue!12,line width=1pt] (\ttt,\vv)--(\ttt-\hh,\vv-.5)--(B)--cycle;
+\draw[amber,fill=amber!13,line width=1pt] (P)--(Q)--(C)--cycle;
+\draw[slate,fill=slate!16,line width=1pt] (P)--(Q)--(D)--cycle;
+\draw[ink,line width=1pt] (P)--(Q);
+\foreach \X in {A,B,C,D} {\fill[ink] (\X) circle (.022);}
+\draw[fill=white,ink,line width=.8pt] (0,0) circle (.018);
+\node[aqua] at (.41,0) {$A$};
+\node[deepblue] at (-.18,-.48) {$B$};
+\node[amber] at (-.255,.49) {$C$};
+\node[slate] at (-.54,-.035) {$D$};
+\end{tikzpicture}}
+\newcommand{\azimuthfig}{%
+\begin{tikzpicture}[scale=2.81,>=Stealth,line cap=round,every node/.style={inner sep=1pt}]
+\draw[ink!28,line width=.7pt] (0,0) circle (.91);
+\draw[ink!18,dashed] (0,0)--(1.07,0);
+\foreach \a/\v/\c in {60/D/slate,120/B/deepblue,180/A/aqua,240/C/amber}{
+  \draw[->,\c,very thick] (0,0)--(\a:.88);
+  \fill[\c] (\a:.91) circle (.025);
+  \node[\c] at (\a:1.10) {$n_{\v}$};}
+\foreach \start/\endangle in {60/120,120/180,240/180}{
+  \draw[ink,->,line width=.92pt] (\start:.70) arc (\start:\endangle:.70);
+  \node[ink,font=\footnotesize] at ({(\start+\endangle)/2}:.48) {$60^\circ$};}
+\draw[ink!55,dashed] (240:.99) -- (60:.99);
+\fill[ink] (0,0) circle (.024);
+\node[right=1pt,ink] at (0,0) {$O$};
+\node[slate] at (-30:.66) {$180^\circ$};
+\end{tikzpicture}}

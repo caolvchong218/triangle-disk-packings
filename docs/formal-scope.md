@@ -32,7 +32,7 @@ The intermediate theorems about projected data have geometric hypotheses. The pr
 
 [UpperThree.lean](../TrianglePacking/UpperThree.lean) and [UpperFour.lean](../TrianglePacking/UpperFour.lean) give exact packings using the coordinates in [WitnessThree.lean](../TrianglePacking/WitnessThree.lean) and [WitnessFour.lean](../TrianglePacking/WitnessFour.lean). These use the same origin-centered predicate as the lower bounds. The final step translates the two statements to an arbitrary disk center.
 
-The Lean results concern the exact minimum radii and the impossibility of adding a fourth triangle at $R_3$. The additional argument about uniqueness of the three-triangle configuration in the manuscript has not been formalized. The proof scripts and the papers occasionally take different routes, particularly for the separation and trigonometric inequalities.
+For three and four triangles the [rigidity proofs](rigidity.md) analyze all cases at the minimum radius. [`uniqueOptimal`](../TrianglePacking/Rigidity.lean) states the resulting congruence of two optimal packings directly in terms of their convex hulls. The proof scripts and the papers occasionally take different routes, particularly for the separation and trigonometric inequalities.
 
 ## Reproducing the checks
 
@@ -54,4 +54,4 @@ python -I -B checks/constants.py
 
 Lean uses exact reals and proves its inequalities internally. It does not read the numerical script, its output, the diagrams or the manuscripts.
 
-To rebuild the PDFs, work in [papers/three](../papers/three) and run XeLaTeX twice on each of `three.tex` and `three-zh.tex`. In [papers/four](../papers/four), run pdfLaTeX twice on `four-en.tex` and XeLaTeX twice on `four-zh.tex`. The Chinese sources specify the CTeX Windows font set.
+To rebuild the PDFs, work in [papers/three](../papers/three) and run XeLaTeX twice on each of `three.tex` and `three-zh.tex`. In [papers/four](../papers/four), run pdfLaTeX twice on `four-en.tex` and XeLaTeX twice on each of `four-zh.tex`, `rigidity-en.tex` and `rigidity-zh.tex`. Keep `rigidity-figures.tex` in the same directory. The Chinese sources specify the CTeX Windows font set.

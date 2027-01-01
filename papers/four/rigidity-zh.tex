@@ -1,0 +1,371 @@
+\documentclass[UTF8,11pt,a4paper,fontset=windows]{ctexart}
+\usepackage[margin=22mm,top=21mm,bottom=20mm,headheight=15pt,headsep=6mm,footskip=10mm]{geometry}
+\usepackage{amsmath,amssymb,fancyhdr}
+\input{rigidity-figures.tex}
+\usepackage[colorlinks,urlcolor=deepblue,linkcolor=aqua,bookmarksopen=true]{hyperref}
+\hypersetup{pdftitle={四个等边三角形的最优摆法为何唯一},pdfauthor={OpenAI Codex}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{slate}\sffamily 离散几何  /  圆盘装填}
+\fancyhead[R]{\small\color{slate}\sffamily 唯一性证明\quad 2027.01.01}
+\fancyfoot[L]{\small\color{slate}\sffamily OpenAI Codex\quad / \quad Lean 4}
+\fancyfoot[R]{\small\color{slate}\thepage\quad / \quad 6}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength{\parindent}{0pt}
+\newcommand{\subhead}[1]{\par\vspace{2pt}{\color{aqua}\bfseries #1}\par}
+\newcommand{\subj}[1]{\par{\bfseries\fontsize{14.3}{18}\selectfont #1}\par\vspace{2pt}}
+\newcommand{\settings}[3]{\fontsize{#1}{#2}\selectfont\setlength{\parskip}{#3pt}
+\setlength{\abovedisplayskip}{#3pt}\setlength{\belowdisplayskip}{#3pt}
+\setlength{\abovedisplayshortskip}{#3pt}\setlength{\belowdisplayshortskip}{#3pt}}
+\sloppy\raggedbottom
+\linespread{1}\begin{document}\color{ink}
+\settings{11.5}{17}{7}
+\pdfbookmark[1]{四个等边三角形的最优摆法为何唯一}{cover}
+{\fontsize{19}{25}\selectfont\bfseries 四个等边三角形的最优摆法为何唯一\par}
+\vspace{5pt}
+\textbf{定理}\quad 设 $H=\sqrt{3}/2$，$w$ 为方程
+\[
+w^4+30w^2-72w+9=0
+\]
+在 $(0.13,0.14)$ 内的唯一实根，并令 $R=H(1+w)$。在以 $O$ 为圆心、半径为 $R$ 的闭圆盘中，放入四个边长为 $1$ 的闭正三角形，允许边界接触，要求内部两两不交。任意两种这样的装填都可以通过绕 $O$ 的旋转、关于过 $O$ 的直线的反射以及三角形的重新编号相互得到。唯一构型的坐标见第 6 节。
+
+\href{https://github.com/caolvchong218/triangle-disk-packings/blob/main/papers/four/four-zh.pdf}{四块装填的中文原稿}给出了可行构造和最小半径的证明。本文与\href{https://github.com/caolvchong218/triangle-disk-packings/blob/main/docs/rigidity-four.md}{英文唯一性证明}对应，专门分析达到最小半径时的等号条件。
+
+证明的关键是找出沿同一方向连续的两条箭头。我们将证明，其中三个三角形的主法向必须连续相差 $60^\circ$，深度依次为 $0,u,t$。再用两对分离条件分别限制第四个三角形的偏转角和深度，得到它只能处在唯一的位置。
+
+\vfill
+\begin{minipage}[b]{.49\linewidth}\centering\contactfig\par\smallskip
+{\small\color{slate}最小圆盘中的四个三角形}
+\end{minipage}\hfill
+\begin{minipage}[b]{.49\linewidth}\centering\azimuthfig\par\smallskip
+{\small\color{slate}主法向与三条短间隔上的箭头}
+\end{minipage}
+\vspace{8pt}\par
+沿 $D,B,A$ 依次跨过两段 $60^\circ$ 的间隔。第四条法向 $n_C$ 与 $n_D$ 恰好相反。图中所有法向共用原点，弧上的箭头从深度小的三角形指向深度大的三角形。
+\vfill
+{\color{aqua}\sffamily\bfseries Lean 4}\quad
+\href{https://github.com/caolvchong218/triangle-disk-packings/blob/main/TrianglePacking/UniqueFour.lean}{\texttt{TrianglePacking.uniqueFour}}
+\par{\small\color{slate}由 OpenAI Codex 生成。定理已用 Lean 4 形式化，书面稿尚未经外部同行评审。}
+\clearpage
+\settings{10.5}{16}{3.8}
+\pdfbookmark[1]{1. 闭圆盘内的几何估计}{sec1}
+\subj{1. 闭圆盘内的几何估计}
+取 $O$ 为原点。沿用原稿的记号，令
+\[
+t=Hw,\qquad q=\frac{w(1-w)}{3-w},\qquad u=Hq,\qquad
+p_*=w-\frac q2,\qquad v=\frac w2-q.
+\]
+对 $-u\le s\le t$，定义
+\[
+g(s)=\frac12-\sqrt{R^2-(H+s)^2},\qquad
+f(s)=\frac s2+Hg(s).
+\]
+原稿第 1 节给出的恒等式为
+\[
+R^2=H^2+\left(\frac12-q\right)^2
+=(H+u)^2+\left(\frac12-p_*\right)^2,\qquad
+t=\frac u2+Hp_*.
+\]
+因此 $g(0)=q$，$g(u)=p_*$，$f(0)=u$，$f(u)=t$。下文用到的常数满足
+\[
+\begin{aligned}
+0.11457&<t<0.11458, &0.04002&<q<0.04004,\\
+0.03466&<u<0.03468, &0.11226&<p_*<0.11230.
+\end{aligned}
+\]
+有限小数均表示精确有理数。固定常数的比较可用\href{https://github.com/caolvchong218/triangle-disk-packings/blob/main/checks/constants.py}{有理数校验脚本}核对。标有 $^\circ$ 的角按度数表示，涉及角度的导数和线性估计一律按弧度计算。
+
+在右端点之前，
+\[
+g'(s)=\frac{H+s}{\sqrt{R^2-(H+s)^2}}.
+\]
+这个导数为正且递增，结合右端点处的连续性可知 $g,f$ 均递增且凸。又有 $g'(0)>1.8$ 和 $2.12<f'(0)<2.14$。于是当 $0\le x\le t$ 时，
+\[
+f(x)-x\ge u+1.12x,\qquad f(0.056)-0.056>t,\qquad
+x-u<0.20g(x),\qquad x<0.34g(x). \tag{1}
+\]
+第一式来自 $f$ 在零点的切线。第二式代入后移项平方即可验证。最后两式由柯西不等式
+\[
+x-\lambda g(x)\le R\sqrt{1+\lambda^2}-H-\frac{\lambda}{2}
+\]
+分别取 $\lambda=0.20,0.34$ 得出，即使顶点落在圆周上也仍为严格不等式。
+
+设 $h_T(d)=\max_{X\in T}X\cdot d$ 为三角形 $T$ 在单位方向 $d$ 的支撑值。若 $O$ 不在 $T$ 的内部，称 $T$ 为\textbf{外部三角形}。此时至少有一条边的外单位法向 $n$ 满足 $h_T(n)=-x\le0$，称 $x$ 为深度。将 $n$ 逆时针旋转 $90^\circ$ 得到 $e$。在正交坐标系 $(n,e)$ 中，三个顶点为
+\[
+(-x,z+1/2),\qquad (-x,z-1/2),\qquad (-(H+x),z).
+\]
+第三个顶点在闭圆盘内，故
+\[
+0\le x\le t,\qquad p:=\frac12-|z|\ge g(x)>0.
+\]
+垂足 $(-x,0)$ 位于这条边的内部，到两个端点的距离分别为 $p$ 和 $1-p$，称为短端长度和长端长度。垂足对任意单位方向的投影都至少为 $-x$，所以 $h_T(d)\ge-x$。其余两条边的支撑值为
+\[
+s_0=\frac x2+Hp\ge f(x),\qquad
+\frac x2+H(1-p)\ge\frac H2>t.
+\]
+它们均为正，因此 $n$ 唯一，称为\textbf{主法向}，对应边称为主边。当 $p<1/2$ 时，称支撑值为 $s_0$ 的边为次边。
+
+任意两个内部不交的三角形都有一条沿其中一条边的弱分离直线，见原稿第 2 节，或参看 Lean 中的\href{https://github.com/caolvchong218/triangle-disk-packings/blob/main/TrianglePacking/Separation.lean}{弱分离}与\href{https://github.com/caolvchong218/triangle-disk-packings/blob/main/TrianglePacking/Axis.lean}{分离轴归约}。若一个三角形沿外法向 $d$ 的边给出分离直线，支撑值为 $k$，另一个三角形就满足 $h(-d)\le-k$。因此对外部三角形，能提供分离直线的只有主边或次边。当 $p=1/2$ 时，两条非主边的支撑值都大于 $t$，都不能用于分离。
+\par\typeout{PART1 HEIGHT \the\pagetotal / \the\textheight}
+\clearpage
+\settings{9.5}{12}{2.5}
+\pdfbookmark[1]{2. 包含端点的箭头规则}{sec2}
+\subj{2. 包含端点的箭头规则}
+对两个外部三角形，记两条主法向之间的较小夹角为 $\gamma$。本节的箭头规则\textbf{包含 $\gamma=120^\circ$}。当 $\gamma\le120^\circ$ 时，两者深度不同，规定箭头从较浅的三角形指向较深的三角形。记箭尾、箭头的深度分别为 $x,y$，箭尾的短端长度为 $p$。我们将证明
+\[
+\gamma>48^\circ,\qquad x<0.056,\qquad p<0.165,\qquad
+y\ge u+1.12x. \tag{2}
+\]
+如果从箭尾主法向到箭头主法向的转向为逆时针，则箭尾的短端在 $-e$ 方向，长端在 $+e$ 方向。顺时针时恰好相反。因此同一个三角形不能同时向顺时针和逆时针两个方向发出箭头。
+
+等号情形还要用到
+\[
+\begin{aligned}
+y=u\quad &\Longrightarrow\quad x=0,\quad p=q,\quad
+             \gamma\in\{60^\circ,120^\circ\},\\
+\gamma\le85^\circ,\ x\ge u\quad
+ &\Longrightarrow\quad x=u,\quad p=p_*,\quad y=t,\quad\gamma=60^\circ .
+\end{aligned}\tag{3}
+\]
+\subhead{用次边分离}
+
+暂记提供次边的三角形深度为 $x$，另一块深度为 $y$。由支撑值可知 $y\ge s_0\ge f(x)$，所以 $y>x$ 且 $x\le u$。令 $\delta$ 为次边外法向的反向与另一块主法向的较小夹角。投影另一块主边的两个端点，得到
+\[
+y\cos\delta\ge s_0+g(y)\sin\delta.
+\]
+于是 $\delta<90^\circ$。除以 $\cos\delta$ 后利用 $s_0\ge u$ 和 (1)，有
+\[
+\tan\delta\le\frac{y-s_0}{g(y)}
+\le\frac{y-u}{g(y)}<0.20.
+\]
+因此 $\delta<12^\circ$。次边外法向的反向由主法向朝长端转过 $60^\circ$ 得到，故 $48^\circ<\gamma<72^\circ$，转向也如上所述。这个角度限制对任意采用次边的分离都成立。
+
+若 $y=u$，则 $u\ge f(x)\ge u$，从而 $x=0,p=q,\delta=0$。若 $x\ge u$，则 $t\ge y\ge f(x)\ge f(u)=t$，因此 $x=u,p=p_*,y=t,\delta=0$。
+
+\subhead{用主边分离}
+
+暂记提供主边的三角形深度为 $y$，被投影的另一块深度为 $x$。当 $60^\circ\le\gamma\le120^\circ$ 时，投影朝向检验方向的端点，得到
+\[
+y\ge x\cos\gamma+p\sin\gamma
+\ge Hp-\frac x2\ge f(x)-x.
+\]
+若这个端点为长端，更精确的下界至少是 $H/2-t/2>t$，不可能成立。因此实际检验的是短端。
+
+当 $0\le\gamma\le60^\circ$ 时，投影另一块的对顶点，得到
+\[
+y\ge(H+x)\cos\gamma-(1/2-p)\sin\gamma
+\ge x/2+Hp.
+\]
+若 $\gamma<60^\circ$，最后一步严格。若检验方向偏向长端，上式的减号变为加号，下界至少为 $H/2$。若 $\gamma=0$，对顶点的投影本身就大于 $t$。从浅者到深者逆时针转动时，深者主法向的反向落在浅者的负切向一侧。这就确定了短端方向，且对 $\gamma=120^\circ$ 同样有效。
+
+两种分离都给出 $y\ge f(x)-x\ge u+1.12x>x$。由 $f(x)-x$ 递增和 (1) 可知 $x<0.056$，再用 $Hp-x/2\le y\le t$ 得 $p<0.165$。当 $\gamma\le48^\circ$ 时，对顶点投影至少为
+\[
+H\cos48^\circ-(1/2-q)\sin48^\circ>t,
+\]
+这证明了 (2)。
+
+若 $y=u$，则先有 $x=0$，再有 $p=q$。上面的两个区间中只有 $\gamma=60^\circ$ 或 $120^\circ$ 能取等号。若 $x\ge u$ 且 $\gamma\le60^\circ$，则对顶点给出 $y\ge f(x)\ge t$，等号强制 $x=u,p=p_*,y=t,\gamma=60^\circ$。对 $60^\circ\le\gamma\le85^\circ$，端点投影给出
+\[
+y\ge u\cos\gamma+p_*\sin\gamma.
+\]
+右侧在该区间上为凹函数，在 $60^\circ$ 处等于 $t$，在 $85^\circ$ 处大于 $0.1148>t$，故仍须 $\gamma=60^\circ$。这就证明了 (3)。
+
+\subhead{连续两条箭头}
+
+沿同一转向考察 $L\to M\to N$，两段夹角为 $\alpha,\beta$，中间深度为 $m$。由 (2) 有 $u\le m<0.056$，且初始深度 $x_L<0.02$。若同向连续出现三条箭头，第二个中间深度至少为 $2.12u>0.056$，与它仍为箭尾矛盾。
+
+先证 $\alpha>58^\circ$。否则若用主边分离，则
+\[
+m\ge H\cos58^\circ-(1/2-q)\sin58^\circ>0.068.
+\]
+若用次边分离，次边外法向的反向沿路径方向越过 $M$ 的主法向至少 $2^\circ$，但不到 $12^\circ$。由 $M\to N$ 知该方向朝向 $M$ 的长端，长度大于 $0.835$。因此 $m\ge u+0.835\sin2^\circ>0.056$。两种情形均矛盾。
+
+若 $\beta>85^\circ$，则 $\alpha+\beta>143^\circ$。否则由 (3) 的第二行作用于第二条箭头，得 $m=u,\beta=60^\circ,x_N=t$。再由 (3) 的第一行作用于第一条箭头，得 $x_L=0$ 且 $\alpha=60^\circ$ 或 $120^\circ$。后一种情形的跨度已经大于 $143^\circ$。因此，\textbf{连续两条同向箭头的跨度或者大于 $143^\circ$，或者具有以下精确数据}
+\[
+(\alpha,\beta)=(60^\circ,60^\circ),\qquad
+(x_L,x_M,x_N)=(0,u,t),\qquad
+(p_L,p_M,p_N)=(q,p_*,1/2). \tag{4}
+\]
+其中 $p_N=1/2$ 来自深度达到 $t$ 时的对顶点约束。
+\par\typeout{PART2 HEIGHT \the\pagetotal / \the\textheight}
+\clearpage
+\settings{9.15}{11.35}{1.1}
+\pdfbookmark[1]{3. 排除某一块严格包含圆心的情形}{sec3}
+\subj{3. 排除某一块严格包含圆心的情形}
+假设 $O$ 在三角形 $I$ 的内部。按外法向逆时针的次序，将它的三条边的支撑值记为 $a,b,c$，使 $c$ 最大。三者都为正，且 $a+b+c=H$。
+
+其余三块都是外部三角形，且每块的深度 $x$ 都\textbf{严格为正}。若分离直线由 $I$ 的边给出，这条边的支撑值至多为 $x$。若由外部三角形的边给出，则必须用它的主边，且 $0<h_I(-n)\le x$。
+
+在 $a,b$ 两条边的外法向之间，与第一条法向夹角为 $d$ 的方向上，支撑值由两边的公共顶点给出，等于
+\[
+\frac{a\sin(120^\circ-d)+b\sin d}{H}.
+\]
+另两个扇区的公式由循环换位得到。两个系数非负，且和至少为 $1$，故对每一块外部三角形都有 $\min(a,b,c)\le x\le t$。于是 $c\ge(H-t)/2>0.375$。
+
+\subhead{三条反向法向的范围}
+
+将三条外部主法向全部反向，记为 $-n$，它们的相对转向不变。我们证明，它们都在从 $a$ 的法向到 $b$ 的法向这个 $120^\circ$ 扇区内，或至多向两端各伸出不到 $19^\circ$。
+
+若用 $I$ 的边分离，只能用 $a,b$ 中的一条，因为 $c>t$。记 $-n$ 偏离这条边的法向的角为 $d$。投影外部三角形的主边端点可知 $\cos d>0$，并且
+\[
+\tan d\le x/g(x)<0.34<\tan19^\circ .
+\]
+若用外部三角形的主边分离，且 $-n$ 在上述扇区之外，记它向外偏离相邻端点的角为 $d\in[0,120^\circ]$。相邻扇区的支撑公式给出 $c\sin d\le Hx$。由 $Ht/0.375<\sin16^\circ$ 以及 $d\le120^\circ$，得 $d<16^\circ$。
+
+将三条反向法向在这个扩大的区间中从左至右排序，总跨度记为 $\Gamma$。于是 $\Gamma<158^\circ$。任意一对主法向的较小夹角均大于 $48^\circ$，故两个相邻间隔均小于 $110^\circ$，都适用箭头规则。中间一块不能同时向两端发出箭头，因而只剩同向路径与两箭头汇于中间两种情况。
+
+\subhead{控制两端的偏离}
+
+考察向区间内发出箭头的端点，设其深度为 $x$，相对相邻扇区边界向外偏离了 $d>0$。若用 $I$ 的边分离，只能用相邻的边。另一条小支撑边的法向相距至少 $120^\circ$，而最大支撑边的支撑值已经超过 $t$。从该反向法向转向相邻边法向，转动方向正是箭头所指的方向。两条向量同时取反不改变转向，因此这次检验用到外部三角形的长端。若用外部主边分离，则用相邻扇区中的公共顶点作检验。两种情形分别给出
+\[
+\tan d\le x/0.835,\qquad \sin d\le Hx/0.375.
+\]
+若两条箭头同向，路径起点深度小于 $0.02$，所以它向外偏离不到 $3^\circ$。另一端偏离不到 $19^\circ$，故总跨度小于 $142^\circ$。由 (4) 必有一块深度为零，与三块深度均正矛盾。
+
+若两箭头汇于中间，记左、右端点深度为 $x,y$。两者都小于 $0.056$，故两端向外偏离都不到 $8^\circ$。假设 $\Gamma\le120^\circ$，则每个相邻间隔都小于 $72^\circ$。由 (3) 的第二行可知 $x,y\le u$。两端之间也必须有箭头，但其箭尾深度为正，由 (2) 箭头所指一端的深度必须严格大于 $u$，矛盾。因此 $\Gamma>120^\circ$。
+
+于是每个端点向内偏离也不到 $8^\circ$，否则另一端向外偏离不到 $8^\circ$，总跨度将小于 $120^\circ$。当 $0\le d\le8^\circ$ 时有 $\sin(120^\circ-d)\ge H$。结合中央边分离时的端点投影和外部主边分离时的支撑公式，无论向内还是向外偏离，都有
+\[
+a\le x,\qquad b\le y,\qquad c=H-a-b\ge H-0.112>0.75.
+\]
+对于左端向外的偏离 $d$，两种可能的投影检验分别为
+\[
+x\cos d\ge a+0.835\sin d,\qquad
+x\ge a+\frac cH\sin d.
+\]
+由 $\sin d\ge0.99d$ 得 $d\le1.3(x-a)$，这里 $d$ 以弧度计。若偏离向内，则有符号的偏离量非正，此上界仍成立。右端同理得到上界 $1.3(y-b)$。两端的有符号偏离之和等于跨度超出 $120^\circ$ 的部分，故
+\[
+0<\eta:=\Gamma-120^\circ
+\le1.3(x-a+y-b)<1.3\cdot0.112<9^\circ .
+\]
+这时两个相邻间隔都小于 $81^\circ$，再次由 (3) 得 $x,y\le u$。
+
+\subhead{比较两端的主边分离条件}
+
+两个端点的法向夹角大于 $120^\circ$，所以分离它们只能用主边。必要时交换左右两端及其相应的中央支撑值，使提供分离主边的一端深度为 $x$。
+
+以支撑值为 $b$ 的边的外法向及切向为坐标轴，$I$ 的对顶点为 $(b-H,z)$。圆盘约束给出 $|z|\le1/2-g(-b)$。支撑值为 $a$ 的边是其余两边之一，故
+\[
+a=-\frac b2+H\left(\frac12\pm z\right)
+\ge-\frac b2+Hg(-b)=f(-b)\ge u-2.14b.
+\]
+其中 $0<b\le y\le u$ 确保 $-b$ 在定义域内，最后一步用到 $f$ 在零点的切线。代入上面的偏离估计，得
+\[
+\eta\le1.3(y+1.14b)\le1.3\cdot2.14y.
+\]
+下面的估计还会在第 5 节使用。当 $0\le y\le u$ 且 $0\le\eta\le10^\circ$ 时，
+\[
+g(y)\sin(60^\circ-\eta)-y\cos(60^\circ-\eta)
+\ge u+1.12y-0.15\eta. \tag{5}
+\]
+事实上，左侧在 $\eta=0$ 时等于 $f(y)-y$，由 (1) 得到常数项的下界。对弧度变量 $\eta$ 求导，导数的绝对值至多为 $g(u)+u<0.15$，即得 (5)。
+
+现在把深度为 $y$ 的三角形投影到提供分离主边的法向的反向。检验方向与被投影三角形主法向的夹角为 $180^\circ-\Gamma=60^\circ-\eta$，因此
+\[
+x\ge u+1.12y-0.15\eta
+\ge u+(1.12-0.15\cdot1.3\cdot2.14)y>u .
+\]
+最后一步用到了 $y>0$。这与 $x\le u$ 矛盾，从而排除了 $I$ 严格包含圆心的情形。
+\par\typeout{PART3 HEIGHT \the\pagetotal / \the\textheight}
+\clearpage
+\settings{11}{17}{5}
+\pdfbookmark[1]{4. 四条外部主法向的循环次序}{sec4}
+\subj{4. 四条外部主法向的循环次序}
+将四条主法向按逆时针次序排列。相邻法向之间沿逆时针方向量得的间隔中，严格大于 $120^\circ$ 的称为\textbf{大间隔}。每个间隔都大于 $48^\circ$。若没有大间隔，则深度最小的一块必须向两侧同时发出箭头，违反第 2 节的转向规则。又因为四个间隔之和为 $360^\circ$，大间隔至多有两个。
+
+先给出两个用于估计大间隔的结论。下列反证中检验的间隔均不超过 $170^\circ$，因而正是两条主法向之间的较小夹角。
+
+\textbf{两端都向间隔外发出箭头时，间隔大于 $170^\circ$。} 否则无论由哪一端的主边作分离，另一端的长端都朝向检验方向，检验角在 $10^\circ$ 到 $60^\circ$ 之间。两端深度均小于 $0.056$，而长端的投影至少为
+\[
+0.835\sin10^\circ-0.056>0.056,
+\]
+超过提供分离主边一端的深度。
+
+\textbf{深度 $x\le u$ 的一端向间隔外发出箭头，另一端深度 $y\ge u$ 时，间隔大于 $140^\circ$。} 否则检验浅端的长端，投影至少为 $0.835\sin40^\circ-0.056>t$。反过来检验深端，投影至少为
+\[
+g(y)\sin40^\circ-y\cos40^\circ
+\ge p_*\sin40^\circ-u\cos40^\circ>u .
+\]
+这里用到了 $g'(0)>1.8$ 和 $1.8\sin40^\circ>\cos40^\circ$，所以中间的函数随 $y$ 递增。特别地，对深度 $y\ge u$ 的三角形，这个投影下界在整个 $[120^\circ,140^\circ]$ 上都有效，包含左端点。
+
+\subhead{恰有两个大间隔}
+
+其余两个间隔之和严格小于 $120^\circ$，因而各自小于 $72^\circ$。由 (2) 和 (3)，每条相应箭头都从深度至多为 $u$ 的一端指向深度至少为 $u$ 的一端。
+
+若两个小间隔相邻，则同向路径与 (4) 矛盾，从中间向两侧同时发箭头又被转向规则禁止。若箭头汇于中间，两外端的深度均不超过 $u$，夹角严格介于 $96^\circ$ 和 $120^\circ$ 之间。两外端之间也有箭头，由 (2) 它所指的一端深度必为 $u$，但 (3) 的第一行只允许夹角为 $60^\circ$ 或 $120^\circ$，矛盾。
+
+若两个小间隔互不相邻，且相应箭头的循环方向相反，则有一个大间隔的两端都向外发出箭头，总和大于 $170^\circ+120^\circ+2\cdot48^\circ>360^\circ$。若两条箭头的循环方向相同，每个大间隔两侧都分别是向外发出箭头的浅端和深端，总和大于 $2\cdot140^\circ+2\cdot48^\circ>360^\circ$。因此不可能有两个大间隔。
+
+\subhead{恰有一个大间隔}
+
+三个小间隔排成一条链。中间的任一块都不能同时向两侧发出箭头，三条箭头又不能全部同向。因此必要时作一次反射并重新编号后，逆时针次序及箭头必为
+\[
+D\longrightarrow B\longrightarrow A\longleftarrow C.
+\]
+大间隔 $CD$ 的两端都向间隔外发出箭头，故它大于 $170^\circ$。若路径 $D\to B\to A$ 的跨度大于 $143^\circ$，四个间隔之和将大于 $170^\circ+143^\circ+48^\circ=361^\circ$。所以只能出现 (4) 中的等号情形。
+
+共同旋转后，令 $D,B,A$ 的主法向角依次为 $0^\circ,60^\circ,120^\circ$。它们的深度分别为 $0,u,t$，短端长度分别为 $q,p_*,1/2$。
+\par\typeout{PART4 HEIGHT \the\pagetotal / \the\textheight}
+\clearpage
+\settings{10.5}{13.7}{3.8}
+\pdfbookmark[1]{5. 确定最后一个三角形}{sec5}
+\subj{5. 确定最后一个三角形}
+把 $C$ 的主法向角写为 $180^\circ+\varepsilon$，深度记为 $x$。由 $AC$ 间隔 $60^\circ+\varepsilon>48^\circ$ 和 $CD$ 间隔 $180^\circ-\varepsilon>170^\circ$，有
+\[
+-12^\circ<\varepsilon<10^\circ .
+\]
+由于 $C\to A$ 的夹角小于 $85^\circ$，由 (3) 得 $x\le u$。
+
+如果 $\varepsilon<0$，则 $BC$ 的夹角严格介于 $108^\circ$ 和 $120^\circ$ 之间。两块深度都不超过 $u$，故它们之间的箭头必须指向深度恰为 $u$ 的一端，再次与 (3) 第一行矛盾。
+
+以下设 $0\le\varepsilon<10^\circ$。先考察 $BC$，其夹角为 $120^\circ+\varepsilon$，只能用主边分离。如果由 $C$ 提供主边，检验深度为 $u$ 的 $B$ 时，第 4 节在 $[120^\circ,140^\circ]$ 上的下界给出投影严格大于 $u$，超过 $C$ 的深度。因此只能由 $B$ 提供主边。此时用 $C$ 的短端长度下界和 (5)，得到
+\[
+u\ge g(x)\sin(60^\circ-\varepsilon)-x\cos(60^\circ-\varepsilon)
+\ge u+1.12x-0.15\varepsilon.
+\]
+这给出了深度上界 $1.12x\le0.15\varepsilon$。
+
+再考察 $CD$。设 $\operatorname{Rot}_\theta$ 表示逆时针旋转角 $\theta$。由于 $D,C$ 的主法向角分别为 $0^\circ,180^\circ+\varepsilon$，有
+\[
+-n_C=\operatorname{Rot}_{\varepsilon}(n_D),\qquad
+-n_D=\operatorname{Rot}_{-\varepsilon}(n_C).
+\]
+第一式说，若 $C$ 提供主边，检验 $D$ 的方向是从 $n_D$ 逆时针转过 $\varepsilon$。由 $D\to B$，这一侧是 $D$ 的长端。第二式说，若 $D$ 提供主边，检验 $C$ 的方向是从 $n_C$ 顺时针转过 $\varepsilon$。由 $C\to A$，这一侧是 $C$ 的长端。\textbf{当 $\varepsilon=0$ 时，主边的两端在检验方向上的投影相等，仍可选取长端作检验。}
+
+若由 $C$ 提供主边，因 $D$ 的深度为零，有 $x\ge0.835\sin\varepsilon$。若由 $D$ 提供主边，则 $x\cos\varepsilon\ge0.835\sin\varepsilon$。结合上界，两种情形都给出
+\[
+0.835\sin\varepsilon\le x\le\frac{0.15}{1.12}\varepsilon .
+\]
+在 $[0,\pi/2]$ 上 $\sin\varepsilon\ge2\varepsilon/\pi$，而 $0.835\cdot2/\pi>0.15/1.12$。因此只可能有 $\varepsilon=0$，再代入得 $x=0$。
+
+此时 $BC$ 的夹角恰为 $120^\circ$。箭头 $C\to B$ 指向深度为 $u$ 的 $B$，由 (3) 第一行得到 $p_C=q$。这也是第 2 节必须把 $120^\circ$ 纳入箭头规则的原因。
+\par\typeout{PART5 HEIGHT \the\pagetotal / \the\textheight}
+\vspace{3pt}
+\pdfbookmark[1]{6. 由法向和深度还原顶点}{sec6}
+\subj{6. 由法向和深度还原顶点}
+将四条主法向共同逆时针旋转 $60^\circ$。箭头所指的转向确定短端在切向的哪一侧，也就确定了中点偏移量 $z$ 的符号。全部数据如下。
+
+\begin{center}\renewcommand{\arraystretch}{1.16}
+\begin{tabular*}{.88\linewidth}{@{\extracolsep{\fill}}cccc@{}}\hline
+三角形 & 主法向角 & 深度 $x$ & 中点偏移量 $z$\\\hline
+$D$ & $60^\circ$ & $0$ & $1/2-q$\\
+$B$ & $120^\circ$ & $u$ & $1/2-p_*$\\
+$A$ & $180^\circ$ & $t$ & $0$\\
+$C$ & $240^\circ$ & $0$ & $q-1/2$\\\hline
+\end{tabular*}\end{center}
+
+每一行都唯一确定三个顶点 $-xn+(z\pm1/2)e$ 和 $-(H+x)n+ze$。令
+\[
+P=(u,-q/2),\qquad Q=(u-H,1/2-q/2).
+\]
+代入得
+\[
+\begin{array}{c|ccc}
+A&(t,1/2)&(t,-1/2)&(R,0)\\
+B&(t,v)&(t-H,v-1/2)&(t,v-1)\\
+C&P&Q&(u,1-q/2)\\
+D&P&Q&(u-H,-1/2-q/2).
+\end{array}
+\]
+这正是\href{https://github.com/caolvchong218/triangle-disk-packings/blob/main/papers/four/four-zh.pdf}{中文原稿第 1 节}给出的可行装填。特别地，两块深度为零的三角形共享整条边 $PQ$。推导中允许的选择只有重新编号、可能的一次反射和共同旋转，因此最小圆盘内的装填在这些变换下唯一。$\square$
+\par\typeout{PART6 HEIGHT \the\pagetotal / \the\textheight}
+\end{document}

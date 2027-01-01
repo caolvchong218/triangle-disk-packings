@@ -6,7 +6,7 @@ How small can a disk be if it must contain three or four equilateral triangles o
 
 ![Attaining configurations with the disk centers marked O and the circle contacts marked by filled dots](docs/two-packings.png)
 
-The Lean 4 proofs establish both **attainment** and a **global lower bound** for each minimum.
+For both three and four triangles, Lean 4 verifies the **minimum radius** and the **uniqueness of the optimal arrangement** up to a common isometry and relabeling.
 
 | Triangles | Least radius | Written proof | Proof review |
 |:--:|:--|:--|:--|
@@ -27,7 +27,18 @@ At most one triangle can contain the disk center in its interior. When none does
 
 For a statement written entirely with standard Lean and Mathlib objects, see [`threeExplicit` and `fourExplicit`](TrianglePacking/Explicit.lean). The array of vertices is indexed by the triangle and then by the vertex. Each triangle is the convex hull of its three vertices.
 
-The public theorems [`threeAt` and `fourAt`](TrianglePacking/Results.lean) use [`PackingAt`](TrianglePacking/AnyCenter.lean) with an arbitrary center and the usual topological interior. The same file proves `noFourthAtThree`. The three-triangle manuscript also gives a **written** classification of the equality case. That classification is outside the Lean results. The uniqueness statement for four triangles concerns the algebraic parameter $w$.
+The public theorems [`threeAt` and `fourAt`](TrianglePacking/Results.lean) use [`PackingAt`](TrianglePacking/AnyCenter.lean) with an arbitrary center and the usual topological interior. The same file proves `noFourthAtThree`.
+
+## Can an optimal packing look different?
+
+[`uniqueOptimal`](TrianglePacking/Rigidity.lean) compares any two packings at the least feasible radius for three or four triangles. One distance-preserving bijection of the plane takes the first center to the second and sends every filled triangle to its counterpart under a single permutation. With the center fixed, a rotation and possibly a reflection suffice.
+
+| Case | Lean theorem | Equality argument |
+|:--|:--|:--|
+| Three | [`uniqueThree`](TrianglePacking/UniqueThree.lean) | §4 of the [English paper](papers/three/three.pdf) · [中文](papers/three/three-zh.pdf) |
+| Four | [`uniqueFour`](TrianglePacking/UniqueFour.lean) | [Illustrated proof](papers/four/rigidity-en.pdf) · [中文](papers/four/rigidity-zh.pdf) · [Read online](docs/rigidity-four.md) |
+
+The [proof guide](docs/rigidity.md) traces the equality cases from arbitrary packings to the final congruence. In the four-triangle case the proof forces two triangles to share a whole edge through the center.
 
 ## Verify
 
@@ -41,11 +52,12 @@ lake env lean Audit.lean
 
 The first command downloads precompiled Mathlib dependencies. The last prints the definitions, theorem statements and axiom dependencies. Compare the [recorded output](checks/audit.txt). The main theorems depend only on `propext`, `Classical.choice` and `Quot.sound`.
 
-Each origin-centered proof can also be built on its own.
+To build just the radius proofs or the combined rigidity theorem, select the corresponding target.
 
 ```sh
 lake build TrianglePacking.OptimalThree
 lake build TrianglePacking.OptimalFour
+lake build TrianglePacking.Rigidity
 ```
 
 See the [verification guide](docs/formal-scope.md) for a map from the geometric definitions to the final bounds and for optional numerical checks.
