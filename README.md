@@ -2,9 +2,10 @@
 
 [中文说明](README.zh-CN.md) · [Interactive diagram](https://caolvchong218.github.io/#triangles) · [Lean statements](TrianglePacking/Explicit.lean) · [Proof guide](docs/formal-scope.md) · [Prior work](docs/literature.md)
 
-## Seven triangles and larger packings
+## Seven, eight and larger packings
 
 * **Seven.** The [geometric proof](docs/seven.md) gives $R_7=1/(2\sin(\pi/7))$ and uniqueness up to isometry and relabeling. [Illustrated Chinese PDF](papers/seven/seven-zh.pdf). This is a written proof, pending Lean verification and external peer review.
+* **Eight.** A [computer-assisted proof draft](papers/eight/README.md) gives $R_8=1.263359169297372\ldots$, the unique root above one of $432R^6-853R^4+536R^2-439=0$, and shows that the 2008 Morandi arrangement is unique up to isometry and relabeling. [Interactive diagram](https://caolvchong218.github.io/?n=8#triangles) · [Chinese PDF](papers/eight/eight-zh.pdf) · [Arithmetic checks](papers/eight/run_checks.py). Pending external review and Lean verification.
 * **Larger counts.** [Explore 60 configurations](https://caolvchong218.github.io/triangle-atlas.html#n=366) or [verify the coordinates](constructions/README.md). Fifty-six improve on a fixed Packing Arena snapshot and four extend beyond 1,000. [Translated lattices](constructions/lattice.md) give additional explicit constructions up to 10,000. These are feasible upper bounds.
 
 ## Three and four triangles in Lean

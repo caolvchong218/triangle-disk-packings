@@ -2,9 +2,10 @@
 
 [English](README.md) · [互动演示](https://caolvchong218.github.io/#triangles) · [Lean 主定理](TrianglePacking/Explicit.lean) · [证明路线](docs/formal-scope.md) · [文献检索记录](docs/literature.md)
 
-## 七块的证明与更大规模的构型
+## 七块、八块与更大规模的构型
 
 - **七块。** 最小半径为 $R_7=1/(2\sin(\pi/7))$。取等时只能沿圆内接正七边形的七条边向内作等边三角形，允许整体旋转、镜像和重新编号。[中文图解证明](papers/seven/seven-zh.pdf) · [英文证明](docs/seven.md)。这是书面证明，尚未经 Lean 验证或外部同行评审。
+- **八块。** 最小半径 $R_8=1.263359169297372\ldots$ 是 $432R^6-853R^4+536R^2-439=0$ 唯一大于 1 的根。计算机辅助证明稿给出了全局最优性和唯一性，取等时只能得到 Morandi 在 2008 年找到的摆法，允许整体旋转、镜像和重新编号。[互动图](https://caolvchong218.github.io/?n=8#triangles) · [八页中文图解](papers/eight/eight-zh.pdf) · [完整英文证明与核验程序](papers/eight/README.md)。尚未经 Lean 验证或外部同行评审。
 - **大规模装填。** [打开 60 组交互图集](https://caolvchong218.github.io/triangle-atlas.html#n=366) · [核对坐标和原始记录](constructions/README.md)。相对于固定版本的 Packing Arena 存档，有 56 个块数的半径得到改进，另外四组超过 1000 块。[三角网格构造](constructions/lattice.md)还覆盖 2027 块和 10000 块。这些结果只证明相应半径可行。
 
 ## 三块和四块的 Lean 证明

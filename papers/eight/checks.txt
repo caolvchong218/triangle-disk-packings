@@ -1,0 +1,18 @@
+[explicit_check.py]
+Exact witness: 24 edges, 24 vertices, 28 separating-axis checks, 13 touching pairs.
+[extra_bounds.py]
+Verified 69 rational comparisons: 2 pi bounds, 34 large-side estimates, 33 group estimates.
+[ringspan.py]
+Verified. Angle exclusions, projection exclusions, splits: 14748 31611 46358
+Verified exclusion of a central largest side level >= .398.
+Cap upper bound at .070: 1112617399
+One excursion with all levels >= .277: 844693751
+Pairs of bins, largest sum, maximizing bins: 9293 1852339464 (397, 229, 238)
+Enlarged span bound, 5G: 3948339464 3965000000
+Verified that the two smaller groups together have at most five pieces.
+[gap_groups.py]
+One wing. Exclusions, successes: 963 514
+Two wings. Exclusions, failed projections, successes: 17828 22464 98828
+[explicit_chain_check.py]
+All 47 strict numerical checks passed.
+All arithmetic checks passed. See README.md for the geometric argument.

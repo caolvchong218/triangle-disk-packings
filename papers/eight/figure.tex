@@ -1,0 +1,33 @@
+\begin{tikzpicture}[scale=3.63,line join=round]
+% Coordinates rounded only for the illustration. See explicit.md.
+\def\radius{1.2633591693}
+\coordinate (P) at (0,.2941799188);
+\coordinate (A) at (0,-.5718454849);
+\coordinate (D) at (0,-1.0423731696);
+\foreach \k/\side in {1/r,-1/l}{
+  \coordinate (M\side) at ({\k*.5},.2941799188);
+  \coordinate (T\side) at ({\k*.5},1.1602053226);
+  \coordinate (E\side) at (\k,.2941799188);
+  \coordinate (Q\side) at ({\k*.2822213075},-.0830238413);
+  \coordinate (B\side) at ({\k*.9719315431},-.8071093273);
+  \coordinate (C\side) at ({\k*1.2541528506},.1522400010);
+}
+\draw[muted,line width=.85pt] (0,0) circle(\radius);
+\foreach \side in {l,r}{
+  \draw[fill=jade!13,draw=jade,thick] (Q\side)--(B\side)--(D)--cycle;
+  \draw[fill=blue!12,draw=blue,thick] (Q\side)--(C\side)--(B\side)--cycle;
+  \draw[fill=jade!13,draw=jade,thick] (P)--(T\side)--(E\side)--cycle;
+}
+\draw[fill=blue!12,draw=blue,thick] (P)--(Tr)--(Tl)--cycle;
+\draw[fill=clay!15,draw=clay,thick] (A)--(Mr)--(Ml)--cycle;
+\foreach \i/\x/\y/\col in {1/.41/-.65/jade,2/-.41/-.65/jade,3/-.84/-.245/blue,4/.84/-.245/blue,5/0/-.26/clay,6/0/.86/blue,7/.5/.58/jade,8/-.5/.58/jade}
+  \node[\col] at (\x,\y) {\sffamily\bfseries\large \i};
+\foreach \point in {Tr,Tl,Br,Bl,Cr,Cl} \fill[ink] (\point) circle(.019);
+\draw[ink,fill=white] (0,0) circle(.014);
+\node[right,inner sep=2pt] at (0,0) {\footnotesize $O$};
+\foreach \point/\pos/\label in {D/below/D,A/below/A,Mr/above/M,Br/below right/B_-,Cr/right/B_+}{
+  \node[\pos,inner sep=2pt,ink] at (\point) {\small $\label$};
+}
+\foreach \x/\y/\letter in {0/.41/P,.63/1.205/T,1.086/.35/E,.412/-.105/Q}
+  \node[ink] at (\x,\y) {\small $\letter$};
+\end{tikzpicture}

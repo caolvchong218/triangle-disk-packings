@@ -1,0 +1,294 @@
+\documentclass[UTF8,11pt,a4paper,fontset=windows]{ctexart}
+\usepackage[margin=22mm,top=21mm,bottom=20mm,headheight=15pt,headsep=6mm,footskip=10mm]{geometry}
+\usepackage{amsmath,amssymb,fancyhdr,tikz}
+\usetikzlibrary{arrows.meta}
+\definecolor{ink}{HTML}{172E47}
+\definecolor{muted}{HTML}{506A81}
+\definecolor{jade}{HTML}{00766F}
+\definecolor{blue}{HTML}{1558AC}
+\definecolor{clay}{HTML}{B74727}
+\usepackage[colorlinks,urlcolor=blue,linkcolor=jade,bookmarksopen=true]{hyperref}
+\hypersetup{pdftitle={圆盘内八个单位等边三角形的最优性与唯一性},pdfauthor={OpenAI Codex}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{muted}\sffamily 离散几何\quad / \quad 圆盘装填}
+\fancyhead[R]{\small\color{muted}\sffamily 八块的最小覆盖圆\quad 2027.01.02}
+\fancyfoot[L]{\small\color{muted}\sffamily OpenAI Codex\quad / \quad 计算机辅助证明稿}
+\fancyfoot[R]{\small\color{muted}\thepage\quad / \quad 8}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength{\parindent}{0pt}\sloppy\raggedbottom
+\newcommand{\setting}[3]{\fontsize{#1}{#2}\selectfont\setlength{\parskip}{#3pt}
+\setlength{\abovedisplayskip}{#3pt}\setlength{\belowdisplayskip}{#3pt}
+\setlength{\abovedisplayshortskip}{#3pt}\setlength{\belowdisplayshortskip}{#3pt}}
+\newcommand{\topic}[3]{\pdfbookmark[1]{#3}{#1}{\fontsize{#2}{25}\selectfont\bfseries #3\par}\vspace{4pt}}
+\newcommand{\subj}[1]{\par\vspace{4pt}{\color{jade}\bfseries #1}\par}
+\newcommand{\donepage}[1]{\par\typeout{PART#1 HEIGHT \the\pagetotal / \the\textheight}\clearpage}
+\newcommand{\angl}{^{\circ}}
+\newcommand{\baseurl}{https://github.com/caolvchong218/triangle-disk-packings/tree/main/papers/eight}
+\newcommand{\source}[2]{\href{https://github.com/caolvchong218/triangle-disk-packings/blob/main/papers/eight/#1}{#2}}
+\newcommand{\eb}{\boldsymbol e}
+\begin{document}\color{ink}\linespread{1}
+\setting{11.8}{19.5}{7.6}
+\topic{main}{18.7}{八个等边三角形的最小覆盖圆与摆法唯一性}
+{\color{jade}\bfseries 定理}\quad 在闭圆盘内摆放八个边长为 $1$ 的实心等边三角形。各块可任意平移和旋转，内部两两不交，边与顶点可以接触。最小半径 $R$ 是下列方程唯一大于 $1$ 的根：
+\[
+ \boxed{\,432R^6-853R^4+536R^2-439=0\,}\qquad R=1.263359169297372\ldots
+\]
+达到这个半径时，允许整盘旋转、镜像和重新编号，摆法唯一。
+\begin{center}
+\scalebox{1.12}{\input{figure.tex}}
+
+{\small\color{clay}中心块 5}\qquad{\small\color{blue}主块 3、4、6}\qquad{\small\color{jade}侧翼 1、2、7、8}\qquad{\small 六个实心点在圆周上}
+\end{center}
+
+\subj{为什么要看中间的那一块？}
+先不假定对称。给每一块配一个经过修正的方位角。如果八块都靠外，每两块的角距都大于 $0.793$ 弧度，整圈就不够了。因此有一块包住圆心。沿它的三条边把其余七块分组，能证明只能分成 $3+2+2$，而且每组恰有一块蓝色主块。
+
+四块绿色侧翼朝向三处组间空隙，必有两翼相向。它们内部不交的条件，刚好与中心三角形三条边到圆心的距离之和相抵。两边同时取等，反过来就能推出图中的对称性。
+
+{\small\color{muted}\href{https://erich-friedman.github.io/packing/triincir/}{Friedman 的图录}将这组摆法归于 Maurizio Morandi（2008 年 4 月）。本稿由 OpenAI Codex 生成，给出全局最优性与唯一性的计算机辅助论证。第 3、4、6 页用整数区间程序，\href{\baseurl}{完整证明与程序}可复核。尚未经 Lean 形式化或外部同行评审。}
+\donepage{1}
+\setting{11.95}{20.2}{8.3}
+\topic{construct}{17.5}{一　从两个菱形求出精确半径}
+取圆心为原点，记 $H=\sqrt3/2$。第一页的图中，右下两块组成一个菱形，朝外的一条边是长为 $1$ 的弦。弦的中点到圆心距离为 $b=\sqrt{R^2-1/4}$。沿半径往回退一个三角形的高，就是内顶点 $Q$，记 $d=b-H$。
+
+\subj{求出接触方程}
+设 $n$ 为这条半径的单位方向，$e$ 为它逆时针旋转 $90\angl$ 后的向量。于是 $Q=dn$，下端点 $D=Q-e$。在拟构造的对称摆法中，$D$ 的横坐标为零。记 $L=\sqrt{1+d^2}$，则
+\[
+ n=(1,-d)/L,\qquad e=(d,1)/L,\qquad D=(0,-L),\qquad B_\pm=bn\pm e/2.
+\]
+中心块取 $A=(0,d-H),\ M=(1/2,d)$ 及 $M$ 关于纵轴的镜像。其右边的外法向为 $m=(H,-1/2)$。要求 $Q$ 恰好落在这条边上，便有
+\[
+ m\cdot Q=\frac{H-d}{2}
+ \;\Longleftrightarrow\;
+ (H-d)L=d(\sqrt3+d)
+ \;\Longleftrightarrow\; 2d\cos\gamma=H-d,
+ \qquad\gamma=30\angl-\arctan d .
+\]
+令 $x=d/H$。两端均为正，平方化简即得
+\[
+ 18x^3+5x^2+8x-4=0,\qquad R^2=1+\frac32x+\frac34x^2.
+\]
+三次式在正半轴严格递增，根在 $(0.33968,0.33970)$ 内。消去 $x$ 得第一页的六次方程，其中 $x=(62R^2-56)/(36R^2+69)$。六次式看成关于 $R^2$ 的三次式，在 $[1,\infty)$ 上导数为正，故 $R>1$ 的根唯一。
+
+{\small\color{muted}这个六次方程还能确定最小多项式。令 $y=R^2$，关于 $y$ 的三次式模 $13$ 无根，故在有理数域上不可约。$y$ 的域范数为 $439/432$，不是有理数的平方，因此 $y$ 在 $\mathbb Q(y)$ 中也不是平方，$R$ 的次数恰为六。}
+
+\subj{核实这八块确实放得下}
+记 $F$ 为关于纵轴的反射。令 $P=(0,d),\,T=(1/2,b),\,E=(1,d)$。上方三块为 $PTF(T)$、$PTE$ 和后者的镜像。下方四块为 $QB_-D$、$QB_-B_+$ 及它们的镜像。再加上中心块 $AMF(M)$。由 $H^2+1/4=1$，每条边都长 $1$。$T,B_\pm$ 及其镜像在圆上，其余顶点模长至多为 $L<R$。
+
+上方三块拼成梯形，位于 $y\ge d$。两个菱形分居纵轴两侧，最高点的纵坐标为 $(1/2-bd)/L<d$。右侧菱形除 $Q$ 外的三个顶点沿 $m$ 的投影均大于 $m\cdot Q$，因为 $-m\cdot e=(1/2-Hd)/L>0$ 且 $H(m\cdot n)>|m\cdot e|/2$。这就排除了与中心块的重叠。
+
+{\color{muted}\small \source{explicit_check.py}{精确坐标核验}在 $\mathbb Q(x,H)$ 里完成。下文固定上述 $R$，任一更小圆盘也放入同心的半径 $R$ 的圆盘中。往后只要推出摆法必如图，就同时得到最优性与唯一性。}
+\donepage{2}
+\setting{11.7}{19.3}{7.1}
+\topic{angular}{17.5}{二　为什么一定有一块包住圆心？}
+\subj{沿边分离}
+两块三角形 $U,V$ 内部不交，必有其中一条边的延长线把它们分在两侧，允许相切。看差多边形 $U-V$，原点不在它的内部，因此有一条边的外侧闭半平面含原点。这条边是 $U,V$ 两个支撑面的差，其中至少一个是边，便给出所需分离线。单位等边三角形的任意方向宽度至少为 $H$（把方向转到离一条边的法向至多 $30\angl$，宽度为 $\cos(30\angl-|\theta|)$）。因此分离线到圆心的距离至多 $R-H<.398$。
+
+\subj{给三角形配一个角度}
+一条边的外法向为单位向量 $\nu$ 时，称边上点的投影 $\nu\cdot X$ 为边高。设重心为 $C$，内切圆半径 $r_0=H/3$。选边高最大的一条边，记其边高为 $\ell$、外法向的角度为 $N$。如有并列，任选后固定。以此法向为横轴，三顶点及重心为
+\[
+ P^\pm=(\ell,z\pm1/2),\qquad A=(\ell-H,z),\qquad C=(\ell-r_0,z).
+\]
+由于 $C$ 的方向离该法向至多 $60\angl$，取稍大的上界 $\bar R=1.2634$ 得
+\[
+ \ell\ge r_0+|C|/2,\qquad
+ \frac{1/2+|z|}{\sqrt3}\le\ell\le\sqrt{\bar R^2-(1/2+|z|)^2},\qquad
+ |z|\le H\bar R-1/2<.595 .
+\]
+法向 $N$ 本身不能区分沿边方向的错位。以弧度计，给它加上一个奇函数修正：
+\[
+ \omega=N+f(z),\qquad f(z)=z(.86+.4|z|+.4z^2).
+\]
+{\bfseries 角距引理}\quad 两块若均有 $\ell\ge.398$，则它们的 $\omega$ 在圆周上的距离严格大于 $G=.793$。
+
+假设角距至多 $G$。最大边高的边不能分离。交换、反射后，可设分离法向为第 $i$ 块的 $N_i+120\angl$。取 $x=z_i,\ y=z_j$，选取 $D=2\pi/3-(N_j-N_i)$ 的代表元，使
+\[
+ 2\pi/3-G\le D+f(x)-f(y)\le2\pi/3+G .
+\]
+在分离法向上投影还要求
+\[
+ H(1/2+x)-\ell_i/2\ \le\
+ \min\left\{\ell_j\cos D+y\sin D-|\sin D|/2,\;(\ell_j-H)\cos D+y\sin D\right\}.
+\]
+\source{gap.py}{整数区间核验}从 $[-.595,.595]^2\times[-.5,4.5]$ 开始。将 $\ell$ 的上下界代入，左端再与 $H-\bar R$ 取大。若角度不符，或投影左端下界大于右端上界，排除整盒。其余沿最长维平分，两支都保留公共端点。共分裂 $46\,358$ 次，全部排除。
+
+{\small\color{muted}这里和后两次区间核验都以 $10^{-9}$ 为基本单位，用整数向外取整。正弦、余弦按区间中点的 30 次泰勒式计算。各项取整误差与余项合计小于 17 个单位，再加上到两端的较大距离。因两函数导数绝对值至多为 $1$，这给出了整个区间的界。}
+
+因 $8G>2\pi$，必有一块 $I$ 满足 $\ell<.398$，从而 $|C|<.219<r_0$，圆心落在其内部。第二块不可能也含圆心，余下七块都适用角距引理。
+\donepage{3}
+\setting{11.75}{19.3}{7.0}
+\topic{span}{17.5}{三　两条边最多分走五块}
+中心块 $I$ 的三条边高都是正数，按 $A\ge C\ge B$ 排列。将 $I$ 从圆心分为三个三角形，按面积相加，得 $A+B+C=H$。由上页，每条边高都在 $(.070,.398)$ 内。
+
+\subj{分组规则}
+把每一外围块与 $I$ 沿边分开，令分离法向从 $I$ 指向外围块。若分离边属于 $I$，就归到这条边。若属于外围块，就归到法向最近的中心边。并列时任选。称一个圆盘与一个半平面的交集为圆缺。
+
+设归到边高 $B$ 的一块，其分离法向朝边高 $A$ 的方向转了 $u\in[0,\pi/3]$。这个方向上 $I$ 在两边的交点处达到最大投影，故该块所在圆缺的门槛至少为
+\[
+ K_{A,B}(u)=B\cos u+\frac{2A+B}{\sqrt3}\sin u\ \ge B .
+\]
+这里 $B$ 的系数为 $\sin(2\pi/3-u)/H\ge1$。分离边属于 $I$ 时取 $u=0$ 即可。任何可容纳整块的圆缺门槛至多为 $\bar R-H<.398$。
+
+\subj{把圆缺门槛换成角度界}
+若一块完全位于 $x\ge k>0$，沿用上页的 $N,z,\ell$。其重心横坐标为正，可取 $|N|<5\pi/6$。将三个顶点投影至横轴得到
+\[
+ k\le \ell\cos N-z\sin N-\max\{H\cos N,|\sin N|/2\}.
+\]
+用此式给 $k\ge b/1000$ 时的 $|\omega|$ 求上界 $U[b]$。将 $N,z$ 分别按 $.002,.001$ 划分，逐格计算右端上界，记录该格内 $\omega$ 的上界。反射即得负向界。弱化门槛后保留所有较强门槛的结果，得单调表 $U$，有 $U[70]<1.24$。
+
+设 $a\ge b$ 为 $1000A,1000B$ 的整数下界。记 $D(a,b)$ 为 $.2$ 与下式所有可行值的共同上界：
+\[
+ u+U[\lfloor 1000K_{a/1000,b/1000}(u)\rfloor],\qquad 0\le u\le\pi/3 .
+\]
+此处 $K$ 单调递增，故按 $.003$ 分格，门槛取左端下界，转角取右端上界。
+
+\subj{放进同一段圆弧}
+置 $B,C$ 两法向为 $0,2\pi/3$。取 $b=\lfloor1000B\rfloor,\ c=\lfloor1000C\rfloor,\ a=\max(c,866-b-c-2)$。两组的角度都能放进 $[-D(a,b),\,2\pi/3+D(a,c)]$。例如 $B$ 组向外转时由 $D(a,b)$ 控制，向内转时上端不超过 $\pi/3+1.24<2\pi/3+.2$，下端至少为 $-U[b]$。另一组同理。
+
+\source{ringspan.py}{整数核验}覆盖 $9\,293$ 对格子，两个 $D$ 之和至多 $1.852339464$，弧长小于 $3.94834<5G$。若有六块，五个间隔之和就已超过它。故最大边高 $A$ 的一组至少有两块。
+
+{\small\color{muted}这里不需要预先知道七块的环绕次序。只要属于这两组，各块角度就能选在同一个区间内。按实数从小到大排好后，相邻差至少是圆周角距。}
+\donepage{4}
+\setting{11.35}{18.3}{5.8}
+\topic{largest}{17.5}{四　最大边高不能超过 \texorpdfstring{$d$}{d}}
+反设最大边高 $a>d$，取其外法向为横轴。下面证明同组两块之间找不到分离边，与上页矛盾。记 $P_*=(d,0)$ 和 $Y(X)=\sqrt{R^2-X^2}$。
+
+\subj{情形一　中心块提供分离边}
+取该组一块最左顶点 $(x_0,y_0)$，另两顶点为它加上 $\eb(\tau\pm30\angl)$，其中 $\eb(t)=(\cos t,\sin t)$ 且 $|\tau|\le60\angl$。设 $\alpha=\arcsin(1/(2R))\in(23\angl,24\angl)$。若 $|\tau|\le\alpha$，将最左点在转过 $\tau$ 的坐标系中写为 $(v,z)$。由凹函数切线，
+\[
+ v\le Y(1/2+|z|)-H\le d-|z|\tan\alpha,\qquad x_0\le d\cos\tau\le d,
+\]
+矛盾。又 $\cos(30\angl-|\tau|)\le R-x_0<R-d<\cos14\angl$，故 $|\tau|>44\angl$。令 $b=60\angl\operatorname{sgn}\tau-\tau$，有 $|b|<16\angl$。内侧两端及外顶点为
+\[
+ E^\pm=(l\pm\tfrac12\sin b,w\pm\tfrac12\cos b),\qquad F=(l+H\cos b,w-H\sin b).
+\]
+这里 $F_x=x_0+\cos(30\angl-|b|)$。在 $X=d+\cos(30\angl-|b|)$ 处，平方得 $Y(X)\le\sin(30\angl-|b|)$。再用 $Y'(X)\le-2(H+d)$，得
+\[
+ |F_y|\le\sin(30\angl-|b|)-2(H+d)(x_0-d).
+\]
+因此 $E^-_y<-\sqrt3(E^-_x-d)$、$E^+_y>\sqrt3(E^+_x-d)$。例如 $E^-_x=x_0+\max(0,-\sin b)$，而 $E^-_y\le-2H\max(0,-\sin b)-2(H+d)(x_0-d)$。
+
+\subj{情形二　外围块提供分离边}
+以分离法向为横轴，记相对转角 $\delta$，$u=|\delta|$。邻边高至少 $H-2a$，故
+\[
+ .398>k\ge a\cos u+(1-\sqrt3a)\sin u,\qquad k\ge a .
+\]
+右式在 $14\angl,60\angl$ 均超过 $.398$，由凹性 $u<14\angl$。此坐标下 $E^\pm=(k,z\pm1/2),F=(k+H,z)$，$|z|\le Y(k+H)<1/2$。相对 $P_*$ 两端横位移均为 $t=k-d\cos u>.486\sin u$。它们分居 $P_*$ 上下，纵向距离下界为
+\[
+ \tfrac12-Y(k+H)-d\sin u\ \ge\
+ \left(p-\frac{.295(1+p\tan(u/2))}{.486}\right)t .
+\]
+这里用 $\tfrac12-Y(k+H)\ge p(k-d)$。当 $u\le8\angl$，切线给 $p=2.32$，括号大于 $1.60$。否则 $k>.359,\ Y(k+H)<.31$，有理化给 $p=2.85$，括号大于 $2$。
+
+\subj{两种情形合并}
+任一块非内侧边的法向偏角绝对值在 $[44\angl,76\angl]$，两块的投影都严格跨过 $P_*$ 的投影。情形二在旋转坐标中分别用 $1.60>\cot36\angl$、$2>\cot30\angl$。两种情形都有横坐标至多 $R-H$ 的内端点。内侧边的外法向偏离负横轴至多 $16\angl$，本块支撑值至少 $-.398-1.264\sin16\angl>-.75$，对方外顶点投影至多 $-1.16\cos30\angl+.5\sin30\angl<-.754$。故无分离边。于是三边高均在 $[H-2d,d]$ 内。\hfill\mbox{\source{ringmax.md}{展开计算}}
+\donepage{5}
+\setting{11.4}{18.2}{6.3}
+\topic{groups}{17.5}{五　七块外围必有一对相向的侧翼}
+取一组中心边的外法向为横轴，边高为 $s$。已知 $.2775<s<.2943$。本页的 $\omega$ 都相对于这条横轴，仍以弧度计。
+
+\subj{先认出主块}
+若中心块提供分离边，设外围块最左点为 $P$，另两顶点为 $P+\eb(\beta\pm30\angl)$，$|\beta|\le60\angl$。因 $\cos(30\angl-|\beta|)\le\bar R-.2775<\cos9\angl$，必有 $|\beta|<21\angl$ 或 $|\beta|>39\angl$。第一类称为主块。将 $P$ 在转过 $\beta$ 的坐标系中写作 $(v,z)$，凹函数二阶估计给
+\[
+ v\le\sqrt{R^2-(1/2+|z|)^2}-H\le d-.43|z|-.39z^2 .
+\]
+故 $.2775<P_x=v\cos\beta-z\sin\beta\le d\cos\beta-.36z^2$，即 $|\beta|<20\angl, |z|<.22,\ v>.19$。重心在此坐标系中为 $(v+2r_0,z)$，最大边高法向就是 $\beta$。若 $\beta,z$ 同号，还有 $|z|<.04$。两种符号均给 $|\omega|=|\beta+f(z)|<.39$。
+
+\subj{再认出侧翼}
+另一类及由外围块提供分离边的情形统称侧翼。在转过 $\alpha$ 的坐标系中，其顶点为
+\[
+ E^\pm=(k,t\pm1/2),\qquad F=(k+H,t),\qquad |\alpha|<21\angl .
+\]
+第一种取 $\alpha=\beta-60\angl\operatorname{sgn}\beta$。第二种取分离法向的偏角，中心边两端纵坐标一正一负且绝对值均超过 $.489$，故 $k\ge s\cos\alpha+.489|\sin\alpha|$，从而 $|\alpha|<21\angl$（在 $[21\angl,60\angl]$ 的两端下界均大于 $.398$）。综合两种情形得
+\[
+ \min\left\{\frac{.2775+|\sin\alpha|/2+t\sin\alpha}{\cos\alpha},
+ .2775\cos\alpha+.489|\sin\alpha|\right\}\le k\le\sqrt{\bar R^2-t^2}-H .
+\]
+\source{gap_groups.py}{区间核验}以 $|\alpha|\le.367, |t|\le\bar R$ 为初始范围，逐盒计算 $k$ 的闭区间，给出 $.27<k<.398,\ |t|<.55$。当 $t>0$，最接近重心方向的法向是 $\alpha+60\angl$，代入得 $0<\omega=\alpha+\pi/3+f(t/2-Hk-1/4)<.836$。当 $t<0$ 取反射。$t=0$ 时任选一个并列法向，符号随之确定。
+
+同组两翼不能沿内侧边分离，因为对方 $F$ 沿其外法向投影至多为 $-(H+.27)\cos42\angl+.55\sin42\angl<-.47$。交换、反射后，沿 $i$ 的 $\alpha_i+60\angl$ 方向投影 $j$ 的 $E^-$，必要条件为
+\[
+ k_i/2+H(1/2+t_i)\le k_j\cos D+(t_j-1/2)\sin D,\quad D=\pi/3+\alpha_i-\alpha_j .
+\]
+同一程序穷尽四元区间 $(\alpha_i,t_i,\alpha_j,t_j)$，推出 $\omega_i<-.558,\ \omega_j>.558$。
+
+\subj{只剩一种分组}
+每组至多一主块、一正翼、一负翼。必有一组三块，主块 $|\omega|<.836-G=.043$，两翼 $|\omega|>2G-.836=.750$。若别组也有两翼，相向两翼角差小于 $2\pi/3-.750-.558<G$，矛盾。故其余两组各一主一翼。每组中正翼的角度都在主块角度之上，负翼则在其下，否则与主块的角距就小于 $.39$。四翼朝向三处空隙，必有一对相向。
+\donepage{6}
+\setting{11.55}{19.3}{7.0}
+\topic{corewing}{17.5}{六　同组主块和侧翼能错开多远？}
+从这里开始使用精确的 $R$。每一组都以自己的中心边外法向为横轴，纵轴指向要研究的那块侧翼，必要时反射。记该边的边高为 $s$，并令
+\[
+ m=H-2d>.27764,\quad A=\arccos(s/d)<19.4\angl,\quad
+ u=d\sin A<.098,\quad P=(s,-u).
+\]
+这里的 $P,T,Q$ 取局部坐标。带角度符号的数用度数，角差乘常数时用弧度。
+
+\subj{主块内顶点必在半径为 \texorpdfstring{$d$}{d} 的小圆内}
+写主块内顶点为 $T=(X,Y)=v\,\eb(\beta)+z\,\eb(\beta+90\angl)$。前页给出 $v\le d-.43|z|$，于是
+\[
+ s\le X\le d\cos\beta-(.43\cos\beta-|\sin\beta|)|z| .
+\]
+括号为正，故 $|\beta|\le A$。当 $|\beta|\le12\angl$ 时括号大于 $.212$，得 $|z|<.08$。否则括号大于 $.073$，而 $d\cos12\angl-m<.0102$，得 $|z|<.14$。因此
+\[
+ |T|^2\le(d-.43|z|)^2+z^2\le d^2,\qquad
+ |Y|\le\sqrt{d^2-X^2}\le u-2.7(X-s). \tag{1}
+\]
+前式取等必有 $z=0,v=d$。后式用 $X=s$ 处斜率为 $-s/u<-2.7$ 的切线，$u=0$ 时直接有 $X=s$。
+
+\subj{侧翼靠近主块的端点只能在 \texorpdfstring{$P$}{P} 的右上方}
+记侧翼三点为 $Q=(x,y),\,D=Q+\eb(90\angl-a),\,B=Q+\eb(30\angl-a)$，$|a|\le21\angl$。设 $Q$ 在转过 $-a$ 的坐标系中为 $(q,b)$，则 $.27<q<.398,\ 0\le b+.5<.55$。要么整块在 $x\ge s$，要么由侧翼提供与中心块的分离边，此时
+\[
+ q\ge s\cos a+.489|\sin a|\ge s,\qquad |b+.5|\le\sqrt{R^2-(m+H)^2}<.54 .
+\]
+故后一情形 $y<.184$。两种情形下，任一内端点 $(x',y')$ 都满足 $x'>.03$，若 $|y'|\le.489$ 则 $x'\ge s$。这是因为后一情形 $x'\cos a=q+y'\sin a$，且 $x'\ge s\cos^2a-(1.04-.489\cos a)|\sin a|$。
+
+主块外边的边高超过 $R-H$。主块又有顶点横坐标至少 $s+H>1.14$，纵坐标绝对值小于 $.55$，沿 $\eb(-a)$ 投影大于 $.398$，故侧翼内边也不能分离。剩余法向为 $\pm120\angl+\beta$ 或 $\pm120\angl-a$。由 (1)，必有某个 $0<\lambda\le\tan51\angl<1.24$，使侧翼各点满足同一个选项：
+\[
+ y'\ge Y+\lambda(x'-X)\ge-u+\lambda(x'-s)
+ \quad\text{或}\quad
+ y'\le Y-\lambda(x'-X)\le u-\lambda(x'-s).
+\]
+第二种给 $D_y\le.098+1.24(.295-.03)<.489$。但 $D_y=-q\sin a+(b+1)\cos a>.324$，则 $D_x\ge s$，反得 $D_y\le u$，矛盾。第一种给 $y>-.489$，结合上面的 $y$ 界或整块条件，有 $x\ge s$，于是 $y\ge-u$。写 $Q=P+(w,v_1)$，便有 $w,v_1\ge0$。
+
+{\small\color{muted}几何上，$P$ 是中心边所在直线与半径为 $d$ 的圆的下交点。主块内顶点 $T$ 在小圆内。侧翼若从 $P$ 向左或向下越过边界，就无法与主块和中心块同时分离。}
+\donepage{7}
+\setting{11.35}{18.3}{6}
+\topic{equality}{17.5}{七　两翼之间的不等式为何只能取等？}
+\subj{角度偏差能换来多少平移}
+令 $h=A-a$。因 $P+\eb(30\angl-a)$ 两坐标为正，且 $B$ 在圆盘内，展开 $|B|^2\le R^2$ 得
+\[
+ 0\le(s+\cos(30\angl-a))w+(\sin(30\angl-a)-u)v_1
+ \le d\big(\cos30\angl-\cos(30\angl+h)\big).
+\]
+因此 $h\ge0$，右端至多 $.295\sin71\angl\,h$。第一项系数大于 $.906$，若 $a<0$ 第二项系数还大于 $.402$，给出 $v_1\le.70h$。于是
+\[
+ w\le.31h,\qquad q=d\cos h+w\cos a-v_1\sin a\le d+.57h . \tag{2}
+\]
+若 $h=0$，则 $Q=P$。由上页的分离线 $-u\ge-u+(2.7-\lambda)(X-s)$，故 $T=P$ 且 $\beta=-A$。
+
+\subj{投影到另一翼的内边}
+对相向的两组 $i,j$ 分别使用上页坐标，两横轴成 $120\angl$，两纵轴均指向组间。交换后设第 $i$ 翼提供分离边。法向 $60\angl-a_i$ 的边高 $q_i/2+H(b_i+1)>.398$，不能分离。另一法向 $-60\angl-a_i$ 上，$B_j$ 的投影至多 $-.906\cos21\angl+.881\sin21\angl<-.52$，低于 $H-R$，也不行。这里只用 $(B_j)_x>.906,\ 0<(B_j)_y<.881$。只余内边，投影 $D_j$ 给
+\[
+ q_i\ge x_j\cos t+y_j\sin t+\cos(30\angl+a_i+a_j),\qquad t=120\angl+a_i . \tag{3}
+\]
+若 $a_i\le-10\angl$，由 $x_j\le R-\cos51\angl<.635,\ y_j\ge-.098$，右端至少 $-.635\sin20\angl-.098+\cos40\angl>.398$，矛盾。故 $20\angl<b_*=30\angl+a_i<50\angl$。
+
+把 (3) 右侧的 $Q_j,a_j$ 换成 $P_j,A_j$ 只会使它变小或不变。事实上，
+\[
+ \cos(b_*+a_j)-\cos(b_*+A_j)
+ =2\sin(h_j/2)\sin(b_*+(a_j+A_j)/2)\ge.4h_j\sin b_* .
+\]
+因为 $h_j<41\angl$，首因子至少 $.97h_j$，另一因子至少 $\sin(b_*-10.5\angl)>.47\sin b_*$。而 $w_j\cos t$ 的损失至多 $.31h_j\sin b_*$，$v_{1,j}\sin t\ge0$。故 $h_j>0$ 时严格。
+
+\subj{以中心块的边高和收尾}
+记 $\Psi(t)=d\cos t+\sin t$。在 $[110\angl,159\angl]$ 上 $\Psi'<-.61$。由 (2)、(3) 有
+\[
+ d+.57h_i\ge q_i\ge\Psi(120\angl+a_i+A_j)\ge\Psi(120\angl+A_i+A_j)+.61h_i.
+\]
+因 $\Psi(120\angl+2\gamma)=d$，有 $A_i+A_j\ge2\gamma$。第三边高至多 $d$，第 2 页的恒等式给出
+\[
+ \boxed{H-d\le s_i+s_j\le2d\cos((A_i+A_j)/2)\le2d\cos\gamma=H-d.}
+\]
+严格凹性迫使 $A_i=A_j=\gamma$，且 $h_i=h_j=0$。由 (1)、(2) 的等号条件，两个主块的 $z$ 都是零，故两主块的修正角偏差均为 $\gamma>13\angl$，故不在三块组。余组 $s=d,A=0$，主块由 (1) 确定。任一翼若 $a<0$，整块条件给 $w\ge-\sin a>.31h$，否则 $q\ge d$ 给 $b\le0,\ y<.143$，从而 $w\ge(.489-y)|\tan a|>.31h$，均与 (2) 矛盾。故 $a=0$。将该组转至正上，右下主块方向为 $-30\angl+\gamma=-\arctan d$。八块恰如首页，且触圆。证毕。\hfill\source{chain.md}{逐式复核}\donepage{8}
+\end{document}
