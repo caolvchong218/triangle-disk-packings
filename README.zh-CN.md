@@ -8,7 +8,7 @@
 
 半径仅比最小值大 $\varepsilon$ 时，将整盘对齐并重新编号后，每个顶点偏离正多边形构型中相应位置的距离均为 $O(\varepsilon)$，且线性阶不能改进。本文由 OpenAI Codex 生成，尚待人工审阅和外部同行评审，未用 Lean 验证。时间戳覆盖英文稿及此前的仓库快照，中文译稿随后加入。
 
-**[圆盘内八个等边三角形的最优装填与唯一性](papers/eight/article/eight-zh.pdf)** · [英文稿](papers/eight/article/eight.pdf) · [源码与复现说明](papers/eight/article/README.md)
+**[圆盘内八个等边三角形的最优装填与唯一性](papers/eight/article/eight-zh.pdf)** · [英文稿](papers/eight/article/eight.pdf) · [源码与复现说明](papers/eight/article/README.md) · [公开版本记录与时间戳](records/eight-v1/README.md)
 
 从任意摆法出发，文稿证明圆心必在一块内部，其余七块只能按 $3+2+2$ 分组。相向两翼的角度约束和中心块的三条边高之和共同迫使等号成立，唯一确定了 Morandi 在 2008 年找到的构型。证明、程序和论文由 OpenAI Codex 生成，尚待人工审阅和外部同行评审，未用 Lean 验证。
 

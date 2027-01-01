@@ -1,0 +1,30 @@
+{
+  "repository": "https://github.com/caolvchong218/triangle-disk-packings",
+  "activity_source": "https://api.github.com/repos/caolvchong218/triangle-disk-packings/activity?per_page=100",
+  "note": "Selected fields from GitHub repository activity. Server events on main document the public history of the files. Dates of discovery and priority are outside the scope of this record.",
+  "activity": [
+    {
+      "id": 57948906471,
+      "activity_type": "push",
+      "timestamp": "2027-01-01T16:51:24Z",
+      "ref": "refs/heads/main",
+      "before": "4e082b93cd9ccdc9e49c324ae971182cb4b91a60",
+      "after": "3811e34a0deeb3fb571c5451f5a6fc7db9c31024",
+      "subject": "Eight triangles, public proof notes and reproducible checks",
+      "permalink": "https://github.com/caolvchong218/triangle-disk-packings/tree/3811e34a0deeb3fb571c5451f5a6fc7db9c31024/papers/eight"
+    },
+    {
+      "id": 57953483750,
+      "activity_type": "push",
+      "timestamp": "2027-01-01T17:26:40Z",
+      "ref": "refs/heads/main",
+      "before": "8d3e620af095758ba3a87f37c56ecb574ca0b683",
+      "after": "4156ad3ffa778bdf958d7590ec96cc41845bd2a0",
+      "subject": "Eight triangles, standalone English and Chinese manuscripts, v1",
+      "permalink": "https://github.com/caolvchong218/triangle-disk-packings/tree/4156ad3ffa778bdf958d7590ec96cc41845bd2a0/papers/eight/article"
+    }
+  ],
+  "snapshot_commit": "4156ad3ffa778bdf958d7590ec96cc41845bd2a0",
+  "snapshot_path": "papers/eight",
+  "subtree": "60c436fb565c9808fed139675171851c1175d09a"
+}

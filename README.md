@@ -10,7 +10,7 @@ When the radius grows by $\varepsilon$ from the minimum, every vertex stays with
 
 ## Working paper on eight triangles
 
-**[Optimal packing of eight equilateral triangles in a disk](papers/eight/article/eight.pdf)** · [中文](papers/eight/article/eight-zh.pdf) · [Sources and reproduction](papers/eight/article/README.md)
+**[Optimal packing of eight equilateral triangles in a disk](papers/eight/article/eight.pdf)** · [中文](papers/eight/article/eight-zh.pdf) · [Sources and reproduction](papers/eight/article/README.md) · [Publication history and timestamp](records/eight-v1/README.md)
 
 The computer-assisted argument derives the optimal radius and determines all equality cases for the arrangement credited to Maurizio Morandi in 2008. The two manuscripts include the geometric proof and explain how to reproduce the interval bounds. OpenAI Codex generated the proof, programs and paper. Human review and independent peer review are pending. There is no Lean verification.
 
