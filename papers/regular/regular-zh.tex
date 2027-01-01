@@ -1,0 +1,236 @@
+\documentclass[UTF8,11pt,a4paper,fontset=windows]{ctexart}
+\usepackage[margin=24mm,top=23mm,bottom=23mm,headheight=15pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,tikz,fancyhdr}
+\definecolor{ink}{HTML}{163F58}
+\definecolor{sea}{HTML}{086A66}
+\definecolor{ochre}{HTML}{9C4724}
+\usepackage[colorlinks=true,allcolors=sea]{hyperref}
+\hypersetup{pdftitle={圆盘内六个和七个等边三角形装填的线性稳定性},pdfauthor={}}
+\newcommand{\pos}[1]{(#1)_{+}}
+\newcommand{\unit}{\mathbf e}
+\newcommand{\degr}{^{\circ}}
+\newcommand{\Rcrit}{R_*}
+\newcommand{\reg}{\mathcal H}
+\newcommand{\pack}{\mathcal P}
+\newcommand{\dd}{\operatorname{dist}}
+\pdfstringdefDisableCommands{\def\quad{ }}
+\newcommand{\topic}[2]{\pdfbookmark[1]{#2}{#1}{\fontsize{16}{24}\selectfont\bfseries #2\par}\vspace{3pt}}
+\newcommand{\sub}[1]{\par\textbf{\color{sea}#1}\quad}
+\newcommand{\finish}[1]{\par\typeout{PART#1 HEIGHT \the\pagetotal / \the\textheight}\clearpage}
+\newcommand{\setting}[3]{\fontsize{#1}{#2}\selectfont\setlength{\parskip}{#3pt}
+\setlength{\abovedisplayskip}{#3pt}\setlength{\belowdisplayskip}{#3pt}
+\setlength{\abovedisplayshortskip}{#3pt}\setlength{\belowdisplayshortskip}{#3pt}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}离散几何\quad / \quad 圆盘内的等边三角形}
+\fancyhead[R]{\small\color{ink}公开工作稿\quad v1\quad 2027.01.02}
+\fancyfoot[L]{\small\color{ink}\href{https://github.com/caolvchong218/triangle-disk-packings/tree/8c9e0db5f0f032c548cf4375dc22d98f5195acea/papers/regular}{英文原稿与源码}}
+\fancyfoot[R]{\small\color{ink}\thepage\quad / \quad 6}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength{\parindent}{0pt}\sloppy\raggedbottom
+\begin{document}\linespread{1}
+\setting{11.75}{19.4}{6.6}
+\begin{center}
+{\fontsize{18}{26}\selectfont\bfseries 圆盘内六个和七个等边三角形装填的线性稳定性\par}
+{\small\color{ink}Linear stability for six and seven equilateral triangles in a disk}
+\end{center}
+\sub{摘要}七个边长为 $1$ 的等边三角形，内部两两不交，能放进多小的圆盘？本文证明，最小半径恰为单位边长正七边形的外接圆半径。取等时，七块只能以正七边形的边为底向内摆放。对于六块和七块，我们还证明了一个线性稳定性定理。若半径仅比最小值大 $\varepsilon$，则经过一次整体旋转和重新编号，每个顶点偏离相应标准位置的距离都为 $O(\varepsilon)$，且这个阶不能改进。证明的关键在于给每块分配一段角区间，并定量估计它偏离标准朝向所要多占的角度。
+\par{\small\textbf{关键词}\quad 有限装填，等边三角形，几何稳定性，极值几何}
+
+\topic{intro}{1\quad 两种正多边形构型}
+记 $B_r$ 为以原点为圆心、半径为 $r$ 的闭圆盘。每块都是边长为 $1$ 的闭等边三角形，可以独立平移和旋转。允许边和顶点接触，要求内部两两不交。定义
+\[
+ R_n=\frac1{2\sin(\pi/n)},\qquad n=6,7 .
+\]
+在外接圆半径为 $R_n$ 的正 $n$ 边形的每条边上向内作等边三角形，所得装填记为 $\reg_n$。由于边心距 $\frac12\cot(\pi/n)$ 不小于三角形的高 $H=\sqrt3/2$，各块均留在各自的扇区中。
+\begin{center}
+\begin{tikzpicture}[scale=1.96,line join=round]
+\foreach \n/\xx in {6/0,7/3.55}{
+ \begin{scope}[shift={(\xx,0)}]
+ \pgfmathsetmacro{\a}{180/\n}
+ \pgfmathsetmacro{\r}{.5/sin(\a)}
+ \pgfmathsetmacro{\tip}{max(0,\r*cos(\a)-sqrt(3)/2)}
+ \draw[ink,thin] (0,0) circle(\r);
+ \foreach \j in {1,...,\n}{
+ \pgfmathsetmacro{\b}{90+2*\j*\a}
+ \ifodd\j\def\shadecol{sea}\else\def\shadecol{ink}\fi
+ \draw[draw=\shadecol,fill=\shadecol!8,line width=.65pt] (\b-\a:\r)--(\b+\a:\r)--(\b:\tip)--cycle;
+ }
+ \foreach \j in {1,...,\n}{\fill[ink] (90+2*\j*\a-\a:\r) circle(.022);}
+ \filldraw[draw=ochre,fill=white,line width=.65pt] (0,0) circle(.03);
+ \end{scope}
+}
+\end{tikzpicture}
+
+\par{\small\color{ink}图 1\quad 同一比例下的两种装填。六块时相邻块共用一条边，七块时只共用一个顶点。}
+\end{center}
+Friedman 的图录 [2] 将七块的构型追溯至 1997 年。McCartin [3，第 44 页] 给出了八块的例子。圆中三角形的数值实验见 Nakajima（2026，\href{https://arxiv.org/abs/2610.14463}{arXiv:2610.14463}，表 7）。在七个正方形的相关问题中，Vu-Le 为避开圆心的各块分配方向并给出角距下界（\href{https://palomar-registry.org/entry?id=PALOMAR-2026-10-02-000002&version=2}{Palomar 2026-10-02-000002，第 2 版}）。这里，三角形的角距下界还包含一个控制倾斜程度的项。球面上等球冠装填的稳定性可参见 [1]。
+
+定义 $\dd(\pack,\reg_n)$ 如下。对整盘施行一次固定圆心的正交变换，将三角形一一配对，再在每对三角形中将顶点一一配对。取所有对应顶点间距离的最大值，再对以上选择取最小值。
+\finish{1}
+\setting{11.9}{20.7}{8.4}
+\sub{定理 1}当 $n=6,7$ 时，最小装填半径为 $R_n$，任何最优装填均与 $\reg_n$ 全等。存在常数 $C_n,\eta_n>0$，使得对 $0\le\varepsilon\le\eta_n$ 以及 $B_{R_n+\varepsilon}$ 内的任意 $n$ 块装填 $\pack$，均有
+\[
+ \dd(\pack,\reg_n)\le C_n\varepsilon.
+\]
+反过来，对每个 $\varepsilon>0$，都存在 $B_{R_n+\varepsilon}$ 内的装填与 $\reg_n$ 相距至少 $\varepsilon$。
+
+我们将证明，每块相对于标准方向的倾斜都要多占一段角度。最优半径下，整圈角度恰好用尽。在稍大的圆盘中，多出的角度可以先控制每一块的倾斜，再控制平移。
+
+\topic{translation}{2\quad 径向平移与角度的选取}
+记内切圆半径 $\rho=H/3$，令 $\Rcrit=H+\rho=2/\sqrt3$。证明中取
+\[
+ 1\le r<\Rcrit,\qquad a=\arcsin(1/(2r)).
+\]
+这个区间包含 $R_7$。由七倍角公式，$x=\sin^2(\pi/7)$ 满足 $64x^3-112x^2+56x-7=0$。该多项式在 $[0,3/16]$ 上严格递增，右端值为 $-1/64$，故 $x>3/16$。我们将用到
+\begin{equation}
+ 25\degr<a\le30\degr,\qquad r-H<\rho,\qquad r-H<r/4 .
+\end{equation}
+第一式可由正弦在 $[0,30\degr]$ 上的凹性推出。由 $\sin5\degr\ge1/12$ 得 $\sin25\degr\le1/2-H/12<\sqrt3/4$。除明确标有度数的角外，所有角度及其估计均用弧度。
+
+\sub{引理 2}装填至少含两块时，可让每块沿其重心的径向向外平移，直至首次触圆。若平移距离为 $t_i$，则任意两块 $i,j$ 在平移后都有一条分离轴，沿此轴的投影间隙至少为
+\begin{equation}
+ \frac{\Rcrit-r}{r}(t_i+t_j).
+\end{equation}
+\sub{证明}两三角形 $T_i,T_j$ 可沿其中一条边的延长线分开。事实上，原点不在差多边形 $T_i-T_j$ 的内部。否则任取两块的内点 $X_i,X_j$，对充分小的 $\lambda>0$ 有 $-\lambda(X_i-X_j)=Y_i-Y_j$，其中 $Y_k\in T_k$。两内点 $(Y_k+\lambda X_k)/(1+\lambda)$ 将重合。于是差多边形有一条边的不等式在原点处取等或不成立。该边是两个支撑面的差，至少一个支撑面是边，这给出分离线。
+
+写作 $m\cdot X\le k\le m\cdot Y$，其中 $X\in T_i,Y\in T_j,|m|=1$。任何方向都与某条无向边成至多 $30\degr$ 的角，故每块在该方向上的宽度至少为 $H$。于是 $|k|\le r-H$。考察以重心 $C_i,C_j$ 为圆心的内切圆，有
+\begin{equation}
+ m\cdot C_i\le k-\rho\le-(\Rcrit-r)<0<\Rcrit-r\le k+\rho\le m\cdot C_j.
+\end{equation}
+因此重心非零，沿 $C_i/|C_i|$ 平移保持分离，已触圆者不动。由 $|C_i|\le r$ 及 (3) 即得 (2)。\hfill$\square$
+\finish{2}
+\setting{11.9}{20.2}{7.7}
+\topic{angle}{2\quad 径向平移与角度的选取（续）}
+以下考虑平移后的装填。写 $\unit(u)=(\cos u,\sin u)$。对每块，选取最接近重心方向的外法向，记其方位角为 $N$。并列时任选后固定，反射时将所作选择一并反射。将坐标轴转过 $N$，重心和三顶点可写成
+\begin{equation}
+ C=(\ell-\rho,z),\qquad P^\pm=(\ell,z\pm1/2),\qquad A=(\ell-H,z).
+\end{equation}
+此坐标系中 $C$ 的方向角 $\xi$ 满足 $|\xi|\le60\degr$。若 $z\ge0$，可取 $P^+$ 为离圆心最远的顶点，因为从重心看去，三个顶点中 $P^+$ 的方向 $60\degr$ 离 $\xi$ 最近。从圆心看去，$P^+$ 的方向介于 $\xi$ 与 $60\degr$ 之间。最远顶点已在圆上，对 $z<0$ 施行反射，故有角 $v$ 使
+\[
+ \ell=r\cos v,\qquad 1/2+|z|=r\sin v,\qquad a\le v\le60\degr.
+\]
+特别地，$\ell\ge r/2$ 且 $|z|\le Hr-1/2<1/2$。定义带符号的偏角 $p$ 和分配给该块的方位角 $\omega$：
+\begin{equation}
+ p=\operatorname{sgn}(z)(v-a),\qquad \omega=N+p\pmod{2\pi}.
+\end{equation}
+这里 $|p|\le60\degr-a<35\degr$。若 $z>0$，方位角为 $\omega+a$ 的半径经过 $P^+$。若 $z<0$，方位角为 $\omega-a$ 的半径经过 $P^-$。若 $z=0$，二者同时成立。
+
+又有 $|\xi-p|\le a$。当 $z\ge0$ 时，$C=r\unit(a+p)-\unit(60\degr)/\sqrt3$，因而
+\[
+ C\cdot\unit(p+90\degr)=1/2-\sin(60\degr-p)/\sqrt3\ge0 .
+\]
+故 $p\le\xi\le a+p$。另一种情形由反射得到。
+
+\topic{cost}{3\quad 倾斜一块需要多占多少角度}
+记 $\pos{u}=\max(u,0)$。对任意两个不同的三角形 $i,j$，以 $d_{ij}\in[0,2\pi)$ 表示从 $\omega_i$ 到 $\omega_j$ 的逆时针转角。
+
+\sub{引理 3}平移后装填中的每个有序对都满足
+\begin{equation}
+ d_{ij}\ge2a+\frac{\pos{-p_i}+\pos{p_j}}{135}.
+\end{equation}
+因此圆周上各区间 $[\omega_i-a-\pos{p_i}/135,\,\omega_i+a+\pos{-p_i}/135]$ 内部两两不交。对 $B_r$ 中任意 $n\ge2$ 块装填，均有
+\begin{equation}
+ 2na+\frac1{135}\sum_{i=1}^n|p_i|\le2\pi.
+\end{equation}
+\finish{3}
+\setting{11.85}{20.4}{7.4}
+\topic{costproof}{3\quad 角距不等式的证明}
+\sub{选取分离边}对平移后的装填应用引理 2 的分离论证。选定法向 $N$ 所在的边不能分离，因为 $\ell\ge r/2>r-H$。先设第 $i$ 块提供分离边，外法向角为 $N_i+120\degr$。
+
+记 $p=p_i,q=p_j$。由 (3)，第 $j$ 块的重心在该法向上的投影为正。取 $N_j-N_i$ 的代表元 $g$，使 $30\degr<g+\xi_j<210\degr$。于是 $g>-30\degr$，且
+\begin{equation}
+ g+q-p<210\degr+a+(60\degr-a)=270\degr .
+\end{equation}
+沿分离法向投影 $P_j^-$，令 $D=120\degr-g$，必要条件为
+\begin{equation}
+ S=-\ell_i/2+H(1/2+z_i)\ \le\ F(g)=\ell_j\cos D-(1/2-z_j)\sin D .
+\end{equation}
+若 $g\le0$，则 $120\degr\le D<150\degr$，故 $F(g)\le-\ell_j/2\le-r/4<H-r\le S$，矛盾。因此 $g>0$。在第 $j$ 块的坐标系中写 $P_j^-=b\unit(-\beta)$。因 $0<1/2-z_j\le Hr$ 且 $\ell_j\ge r/2$，有 $0<\beta\le60\degr$。于是 $F(g)=b\cos(120\degr-g+\beta)$ 在 $(0,120\degr]$ 上严格递增，在全实轴上是 $r$-Lipschitz 的，因为 $b\le r$。
+
+\sub{比较临界位置的投影}令 $g_0=2a+p-q\le120\degr$。在此位置，两个分配角恰差 $2a$。取 $x=\pos{-p}$、$y=\pos{q}$、$w=2\sin(y/2)$。我们有
+\begin{equation}
+ S-F(g_0)=U-V,\qquad U=H-\cos(30\degr+x),\quad V=w\sin(30\degr-2a-p+y/2).
+\end{equation}
+为验证 (10)，从两个投影中同时减去 $L=r\sin(a+p-30\degr)$。当 $p\ge0$ 时，由 $P_i^+=r\unit(a+p)$ 得 $S=L$。当 $p<0$ 时，$S=H-r\sin(a-p+30\degr)$，由 $2r\sin a=1$ 得 $S-L=H-\cos(30\degr-p)$。两种情况均有 $S-L=U$。
+
+令 $D_0=120\degr-g_0$，则 $L=r\cos(D_0+a-q)$。若 $q\le0$，由触圆点 $P_j^-$ 得 $F(g_0)=L$。若 $q>0$，代入 $P_j^-=r\unit(a+q)-(0,1)$ 得
+\[
+ F(g_0)-L=\sin(D_0-q)-\sin D_0=2\sin(q/2)\sin(30\degr-2a-p+q/2).
+\]
+这就证明了 (10)。
+
+\sub{统一的下界}记 $s=\sin x$、$t=2a-30\degr-y/2$，由 (1) 有 $2.5\degr\le t\le30\degr$。从 $-p-t$ 到 $x-t$ 的所有角都在 $[-65\degr,35\degr]$ 内。因 $35\degr=7\pi/36<11/18$ 弧度，有 $\cos35\degr>4/5$。又由凹性 $\sin2.5\degr\ge1/24$，故 $\sin x-\sin(x-t)=s(1-\cos t)+\cos x\sin t\ge1/30$。于是
+\[
+ V\le w\sin(x-t)\le w(s-1/30),\qquad
+ U=H(1-\cos x)+s/2\ge2s^2/5+s/2 .
+\]
+第二式用了 $1-\cos x\ge s^2/2$。这两个界把两块各自的倾斜程度合并到同一个投影差中。
+\finish{4}
+\setting{11.95}{20.2}{8.3}
+由于 $0\le w\le y<11/18$，配方可得
+\begin{align*}
+ U-V&\ge\tfrac25(s-w/4)^2+
+   \left(\tfrac12-\tfrac45w\right)s+\left(\tfrac1{30}-\tfrac1{40}w\right)w\\
+ &\ge (s+w)/90\ge\tfrac4{450}(x+y).
+\end{align*}
+最后一步将 $[0,35\degr]$ 上的 $\cos u\ge4/5$ 积分即可。
+
+若 $0<g<g_0$，由单调性得 $F(g)<F(g_0)\le S$，与 (9) 矛盾。故 $g\ge g_0$，当 $g_0\le0$ 时也显然成立。利用全实轴上的 Lipschitz 估计，
+\[
+ r(g-g_0)\ge F(g)-F(g_0)\ge U-V .
+\]
+由于 $r<6/5$，结合 (8) 可得 $d_{ij}=g+q-p\ge2a+(x+y)/135$。
+
+\sub{其余分离方向}由 (8) 反向角隙大于 $90\degr$，而 (6) 的右侧至多为 $60\degr+70\degr/135$，故两个方向的结论都成立。交换标号只会交换这两个不等式。反射使角隙反向、两个偏角同时变号，也只会交换这两个不等式。这就覆盖了全部分离边。于是各角区间内部不交，绕一圈求和时每个偏角的正、负部各出现一次，得到 (7)。\hfill$\square$
+
+\topic{displacement}{4\quad 从多余的角度到顶点位移}
+\sub{定理 1 的证明}固定 $n=6$ 或 $7$，取 $R_n\le r<\Rcrit$，记 $\varepsilon=r-R_n$。应用引理 2、3。每块预留 $2a$ 后，一整圈多出来的角度为 $D=2\pi-2na$。利用 $|a'(r)|=1/(r\sqrt{4r^2-1})\le1/\sqrt3$，有
+\begin{equation}
+ 0\le D\le 2n\varepsilon/\sqrt3,\qquad \sum_i|p_i|\le135D .
+\end{equation}
+取 $\omega_i$ 在同一圈内的实数代表元，从小到大编号为 $0,\ldots,n-1$。设 $\omega_n=\omega_0+2\pi$，并令
+\[
+ d_i=\omega_{i+1}-\omega_i-2a,\qquad\theta_i=\omega_0+2\pi i/n .
+\]
+各 $d_i$ 非负，且和为 $D$。将标准构型的外法向取为 $\theta_i$，则
+\[
+ |\omega_i-\theta_i|=\left|\sum_{j<i}d_j-\frac{i}{n}D\right|\le D,\qquad
+ |N_i-\theta_i|\le D+|p_i|.
+\]
+这里对原法向选取了代表元 $N_i=\omega_i-p_i$。
+
+这里使用了一个简单事实。前 $i$ 个多余角度之和与它们按均匀分配所得的 $iD/n$，都在 $[0,D]$ 内。因而只需转动一次标准构型，使第一个法向与 $\omega_0$ 一致，就能同时控制所有三角形的方向。
+\finish{5}
+\setting{11.8}{20.2}{7.2}
+\topic{finish}{4\quad 从多余的角度到顶点位移（续）}
+将每个已移到圆周的三角形与标准构型中的对应块作如下比较。
+
+\sub{第一步}固定 $N_i$，将 (4) 中的 $(\ell_i,z_i)$ 改为 $(r\cos a,0)$。每个顶点的位移均为 $2r\sin(|p_i|/2)\le r|p_i|$，这正是改变偏角时对应的弦长。
+
+\sub{第二步}将方向转至 $\theta_i$，每个顶点的位移至多为 $r(D+|p_i|)$。
+
+\sub{第三步}将外边到圆心的距离从 $\sqrt{r^2-1/4}$ 改为 $\sqrt{R_n^2-1/4}$。由函数在 $[1,\infty)$ 上的导数上界，这一步的位移至多为 $2\varepsilon/\sqrt3$。由 (11)，每个顶点的总位移不超过
+\[
+ E=271rD+2\varepsilon/\sqrt3 .
+\]
+
+标准构型中相邻两块共用一个外顶点，因此平移后装填中相应的两个顶点至多相距 $2E$。沿任意分离轴的投影间隙均不超过这段距离。对每块和它的一个邻居使用 (2)，便有 $t_i\le2rE/(\Rcrit-r)$。将一开始向外平移的各块移回原处，得到
+\begin{equation}
+ \dd(\pack,\reg_n)\le\left(1+\frac{2r}{\Rcrit-r}\right)E .
+\end{equation}
+例如，令 $\eta_n=(\Rcrit-R_n)/2$、$\bar r=R_n+\eta_n$。由 (11)、(12) 可取
+\[
+ C_n=\left(1+\frac{2\bar r}{\Rcrit-\bar r}\right)\frac{542n\bar r+2}{\sqrt3}.
+\]
+当 $\varepsilon=0$，(12) 右端为零，所以 $B_{R_n}$ 中的任意装填都是标准构型。其外顶点在圆周上，更小的同心圆盘就不可能容纳这样的装填。
+
+最后，将 $\reg_n$ 的一块沿径向向外平移 $\varepsilon$。它仍在原来的扇区中，也仍在 $B_{R_n+\varepsilon}$ 内。其重心到原点的距离比任何标准重心都大 $\varepsilon$。由于重心是三个顶点的平均值，任何配对中，最大的顶点位移都至少为 $\varepsilon$。这就证明了线性阶不能改进。\hfill$\square$
+
+\sub{说明}本文为解析证明，无需数据集。OpenAI Codex 生成了角距估计、稳定性分析、文稿与按坐标作图的代码，也参与了文献检索及证明复核。本文为待人工审阅的工作稿，未经 Lean 验证或外部同行评审。此前的\href{https://github.com/caolvchong218/triangle-disk-packings/blob/3811e34a0deeb3fb571c5451f5a6fc7db9c31024/docs/seven.md}{七块证明}未包含定量稳定性估计。
+
+{\small\color{ink}\textbf{参考文献}\par
+[1] K. Böröczky, K. J. Böröczky, A. Glazyrin, Á. Kovács. \href{https://doi.org/10.1007/978-3-319-78434-2_2}{Stability of the simplex bound for packings by equal spherical caps determined by simplicial regular polytopes}. \emph{Discrete Geometry and Symmetry}, 234 (2018), 31--60.\par
+[2] E. Friedman. \href{https://erich-friedman.github.io/packing/triincir/}{\emph{Triangles in Circles}}. Erich's Packing Center，第 6、7 项，2027 年 1 月 2 日访问。\par
+[3] B. J. McCartin. \href{https://www.m-hikari.com/mccartin-2.pdf}{\emph{Mysteries of the Equilateral Triangle}}. Hikari, 2010.}
+\finish{6}
+\end{document}

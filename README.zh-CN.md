@@ -2,6 +2,12 @@
 
 [English](README.md) · [互动演示](https://caolvchong218.github.io/#triangles) · [Lean 主定理](TrianglePacking/Explicit.lean) · [证明路线](docs/formal-scope.md) · [文献检索记录](docs/literature.md)
 
+## 工作论文
+
+**[圆盘内六个和七个等边三角形装填的线性稳定性](papers/regular/regular-zh.pdf)** · [英文原稿](papers/regular/regular.pdf) · [LaTeX](papers/regular/regular.tex) · [公开版本记录与时间戳](records/regular-v1/README.md)
+
+半径仅比最小值大 $\varepsilon$ 时，将整盘对齐并重新编号后，每个顶点偏离正多边形构型中相应位置的距离均为 $O(\varepsilon)$，且线性阶不能改进。本文由 OpenAI Codex 生成，尚待人工审阅和外部同行评审，未用 Lean 验证。时间戳覆盖英文稿及此前的仓库快照，中文译稿随后加入。
+
 ## 七块、八块与更大规模的构型
 
 - **七块。** 最小半径为 $R_7=1/(2\sin(\pi/7))$。取等时只能沿圆内接正七边形的七条边向内作等边三角形，允许整体旋转、镜像和重新编号。[中文图解证明](papers/seven/seven-zh.pdf) · [英文证明](docs/seven.md)。这是书面证明，尚未经 Lean 验证或外部同行评审。

@@ -1,0 +1,4 @@
+SHA256SUMS -text
+github-activity.json -text
+*.tsq binary
+*.tsr binary
