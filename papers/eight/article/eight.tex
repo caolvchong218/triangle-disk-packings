@@ -1,0 +1,435 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,tikz,booktabs}
+\usepackage[margin=26mm,top=23mm,bottom=23mm]{geometry}
+\definecolor{ink}{HTML}{172E47}
+\definecolor{muted}{HTML}{506A81}
+\definecolor{jade}{HTML}{00766F}
+\definecolor{blue}{HTML}{1558AC}
+\definecolor{clay}{HTML}{B74727}
+\usepackage[colorlinks=true,allcolors=ink]{hyperref}
+\hypersetup{pdftitle={Optimal packing of eight equilateral triangles in a disk},pdfauthor={}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\e}{\mathbf e}
+\newcommand{\dg}{^{\circ}}
+\newcommand{\Rc}{\overline R}
+\newcommand{\archive}{https://github.com/caolvchong218/triangle-disk-packings/tree/3811e34a0deeb3fb571c5451f5a6fc7db9c31024/papers/eight}
+\newcommand{\program}[2]{\href{https://github.com/caolvchong218/triangle-disk-packings/blob/3811e34a0deeb3fb571c5451f5a6fc7db9c31024/papers/eight/#1}{\texttt{#2}}}
+\setlength{\emergencystretch}{1em}
+\allowdisplaybreaks[1]
+\raggedbottom
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Optimal packing of eight equilateral triangles\\[3pt] in a disk\par}
+\medskip
+{\small\itshape Public working draft, version 1 \quad / \quad 2 January 2027 (UTC+8)\par}
+\end{center}
+\begin{abstract}
+We give a computer-assisted proof that eight independently oriented unit equilateral triangles with disjoint interiors require a disk of radius at least $1.263359169297372\ldots$, an algebraic number of degree six. We also characterize every packing at equality. The extremal arrangement, found by Maurizio Morandi in 2008, consists of a central triangle, a trapezoid of three triangles and two rhombi. The argument starts from an arbitrary packing. A correction to the direction of a side normal gives a uniform angular separation estimate and forces one triangle to contain the disk center. We assign the remaining seven triangles to its sides and show that the only possible group sizes are three, two and two. Integer interval calculations certify the angular inequalities needed for this reduction. The final bound is analytic. Four adjacent triangles impose a lower bound on a sum of angles, while the central triangle gives the same upper bound. Equality determines every piece.
+\end{abstract}
+\noindent\textbf{Keywords.} Finite packing, equilateral triangle, discrete geometry, uniqueness, interval arithmetic.
+
+\section{The problem}
+
+A packing consists of closed equilateral triangles of side one, contained in a closed disk and having pairwise disjoint interiors. Each triangle may be translated and rotated independently. Edges and vertices may touch.
+
+\begin{theorem}\label{main}
+A disk accommodates eight such triangles if and only if its radius is at least $R$, the unique root greater than one of
+\begin{equation}\label{sextic}
+ 432R^6-853R^4+536R^2-439=0.
+\end{equation}
+At radius $R$ the packing in Figure~\ref{fig:packing} is unique up to a common isometry and relabeling.
+\end{theorem}
+
+Friedman \cite{Friedman} credits the arrangement to Maurizio Morandi in April 2008. It also appears in McCartin \cite[p.~44, Fig.~2.20(d)]{McCartin}. Nakajima \cite[Table~7]{Nakajima} included triangles in a circle in a numerical study. A \href{https://github.com/Darkstorme697/PackingArena-Verify/blob/0543a2a6c79e78a96f5ec66b5d7b75659a24642d/data/records/triincir/8.json}{Packing Arena certificate} credited to Yanis Gomes gives a feasible radius of $1.263359169298$. The issue here is to bound every arrangement, including packings with entirely different contacts.
+
+There are useful precedents for squares. Montanher et al.~\cite{Montanher} used interval methods to enclose optimal packings of three squares. Vu-Le \cite{VuLe} used angular separation for seven squares and a central piece reduction for eight. For triangles we use a direction corrected by tangential displacement. This permits low-dimensional interval estimates even though there are eight freely moving pieces.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=3.03,line join=round]
+% Coordinates rounded only for the illustration. The exact values are in Section 2.
+\def\radius{1.2633591693}
+\coordinate (P) at (0,.2941799188);
+\coordinate (A) at (0,-.5718454849);
+\coordinate (D) at (0,-1.0423731696);
+\foreach \k/\side in {1/r,-1/l}{
+  \coordinate (M\side) at ({\k*.5},.2941799188);
+  \coordinate (T\side) at ({\k*.5},1.1602053226);
+  \coordinate (E\side) at (\k,.2941799188);
+  \coordinate (Q\side) at ({\k*.2822213075},-.0830238413);
+  \coordinate (B\side) at ({\k*.9719315431},-.8071093273);
+  \coordinate (C\side) at ({\k*1.2541528506},.1522400010);
+}
+\draw[muted,line width=.85pt] (0,0) circle(\radius);
+\foreach \side in {l,r}{
+  \draw[fill=jade!13,draw=jade,thick] (Q\side)--(B\side)--(D)--cycle;
+  \draw[fill=blue!12,draw=blue,thick] (Q\side)--(C\side)--(B\side)--cycle;
+  \draw[fill=jade!13,draw=jade,thick] (P)--(T\side)--(E\side)--cycle;
+}
+\draw[fill=blue!12,draw=blue,thick] (P)--(Tr)--(Tl)--cycle;
+\draw[fill=clay!15,draw=clay,thick] (A)--(Mr)--(Ml)--cycle;
+\foreach \i/\x/\y/\col in {1/.41/-.65/jade,2/-.41/-.65/jade,3/-.84/-.245/blue,4/.84/-.245/blue,5/0/-.26/clay,6/0/.86/blue,7/.5/.58/jade,8/-.5/.58/jade}
+  \node[\col] at (\x,\y) {\sffamily\bfseries\normalsize \i};
+\foreach \point in {Tr,Tl,Br,Bl,Cr,Cl} \fill[ink] (\point) circle(.019);
+\draw[ink,fill=white] (0,0) circle(.014);
+\node[right,inner sep=2pt] at (0,0) {\footnotesize $O$};
+\foreach \point/\pos/\label in {D/below/D,A/below/A,Mr/above/M,Br/below right/B_-,Cr/right/B_+}{
+  \node[\pos,inner sep=2pt,ink] at (\point) {\footnotesize $\label$};
+}
+\foreach \x/\y/\letter in {0/.444/P,.63/1.205/T,1.086/.35/E,.473/-.131/Q}
+  \node[ink] at (\x,\y) {\footnotesize $\letter$};
+\end{tikzpicture}
+\caption{The Morandi arrangement. Piece 5 contains the center $O$. Pieces 3, 4 and 6 are called cores, and 1, 2, 7 and 8 are wings. Filled dots mark six distinct points on the circle.}
+\label{fig:packing}
+\end{figure}
+
+\section{An exact realization}\label{construction}
+
+Let $H=\sqrt3/2$ be the altitude, $\rho=H/3$ the inradius and $\e(t)=(\cos t,\sin t)$. Use radians unless a degree sign is displayed. Let $x$ be the positive root of $18x^3+5x^2+8x-4=0$ and put
+\[
+ d=Hx,\quad L=\sqrt{1+d^2},\quad b=H+d,\quad R=\sqrt{b^2+1/4},
+ \qquad \gamma=30\dg-\arctan d .
+\]
+The cubic increases on the positive axis and changes sign between $.33968$ and $.33970$. By squaring positive quantities and using the cubic we obtain
+\begin{equation}\label{balance}
+ (H-d)L=d(\sqrt3+d),\qquad 2d\cos\gamma=H-d .
+\end{equation}
+The second identity uses $\cos\gamma=(H+d/2)/L$. With $y=R^2=1+3x/2+3x^2/4$, elimination gives $x=(62y-56)/(36y+69)$ and \eqref{sextic}. The cubic in $y$ increases on $[1,\infty)$, is negative at 1 and has no root modulo 13. It is irreducible over $\mathbb Q$. The norm of $y$ in its cubic field is $439/432$, which is not a rational square. Thus $R$ has degree six.
+
+Write $F(X,Y)=(-X,Y)$ and let $J$ be counterclockwise rotation through $90\dg$. Set
+\[
+\begin{gathered}
+ A=(0,d-H),\quad P=(0,d),\quad M=(1/2,d),\quad T=(1/2,b),\quad E=(1,d),\\
+ n=(1,-d)/L,\quad e=Jn,\quad Q=dn,\quad B_\pm=bn\pm e/2,\quad D=Q-e=(0,-L).
+\end{gathered}
+\]
+The central triangle is $A,M,FM$. Above it are $P,T,FT$ and the two copies of $P,T,E$ related by $F$. Below it are $Q,B_-,D$ and $Q,B_-,B_+$ and their reflections. The choice of $n$ places $D$ on the symmetry axis. Requiring $Q$ to lie on the right side of the central piece gives precisely \eqref{balance}.
+
+All edge lengths are one since $H^2+1/4=1$. The six points $T,B_\pm$ and their reflections have norm $R$. All other vertices have norm at most $L<R$. The upper trapezoid lies in $Y\ge d$. Each lower rhombus has maximum ordinate $(1/2-bd)/L<d$ and meets the vertical axis only at $D$. For the right central side use the normal $\nu=(H,-1/2)$. Then $\nu\cdot Q=(H-d)/2$, and the offsets from $Q$ to $D,B_-,B_+$ have positive projections on $\nu$ since $-\nu\cdot e=(1/2-Hd)/L>0$ and $H\nu\cdot n>|\nu\cdot e|/2$. Reflection gives separation on the left. Thus the packing is feasible.
+
+For the rest of the proof put \emph{any} packing of eight triangles in the disk of radius $R$ centered at the origin $O$. A smaller concentric disk is included in this one. We use the auxiliary radius $\Rc=1.2634>R$ only in coarse estimates. All terminating decimals in inequalities denote exact rationals. In particular,
+\begin{equation}\label{const}
+ .29417<d<.29419,\qquad .27764<m:=H-2d<.27770,\qquad \Rc-H<.398 .
+\end{equation}
+
+\section{The central piece}
+
+For an outward unit normal $u$ the \emph{level} of a side of a triangle $T$ is $h_T(u)=\max_{X\in T}u\cdot X$. Two triangles with disjoint interiors can be separated along a side of one of them. Indeed, $0$ is not interior to their difference polygon $T-T'$. Otherwise for interior points $X,X'$ and some $\lambda>0$ we could write $-\lambda(X-X')=Y-Y'$ with $Y\in T$, $Y'\in T'$. The points $(Y+\lambda X)/(1+\lambda)$ and $(Y'+\lambda X')/(1+\lambda)$ would coincide in both interiors. Thus an edge inequality of $T-T'$ fails or is tight at $0$. Its edge is a difference of exposed faces, at least one a side, giving the separation. Every triangle here has width at least $H$ in any direction, since some unoriented edge makes an angle at most $30\dg$ with that direction. Hence any separating line has distance at most $R-H$ from $O$.
+
+For each triangle choose a side of largest level $\ell$ and denote its outer normal angle by $N$. Keep any tie choice fixed and transport it under reflections. In the frame with first axis $\e(N)$ the centroid and vertices are
+\[
+ C=(\ell-\rho,z),\qquad P^\pm=(\ell,z\pm1/2),\qquad A=(\ell-H,z).
+\]
+The chosen normal is within $60\dg$ of the radial direction of $C$ when $C\ne O$. Thus $\ell\ge\rho+|C|/2$ and $|z|\le\sqrt3(\ell-\rho)$. The more distant endpoint $P^\pm$ gives
+\begin{equation}\label{frame}
+ \frac{1/2+|z|}{\sqrt3}\le\ell\le\sqrt{\Rc^2-(1/2+|z|)^2},\qquad
+ |z|\le H\Rc-1/2<.595 .
+\end{equation}
+To account for tangential displacement define
+\begin{equation}\label{angle}
+ \omega=N+f(z)\pmod{2\pi},\qquad f(z)=z(.86+.4|z|+.4z^2).
+\end{equation}
+
+\begin{lemma}\label{gap}
+Two triangles with largest levels at least $.398$ have assigned angles at circular distance greater than $G=.793$. Consequently exactly one triangle $I$ has all levels below $.398$, and $O$ lies in its interior.
+\end{lemma}
+\begin{proof}
+Suppose the circular distance is at most $G$. Neither chosen side can separate. By exchanging and reflecting the two triangles we may take the separator to have normal $N_i+120\dg$. The function $f$ is odd, so reflection preserves the distance. Put $x=z_i,\ y=z_j$ and choose the lift $D=2\pi/3-(N_j-N_i)$ for which
+\begin{equation}\label{gapangle}
+ 2\pi/3-G\le D+f(x)-f(y)\le2\pi/3+G .
+\end{equation}
+The separating level must satisfy
+\begin{equation}\label{gapproj}
+\begin{split}
+ H-\Rc\le S&=H(1/2+x)-\ell_i/2\\
+ &\le\min\{\ell_j\cos D+y\sin D-|\sin D|/2,\ (\ell_j-H)\cos D+y\sin D\}.
+\end{split}
+\end{equation}
+The two upper bounds are projections of an endpoint and of the opposite vertex of $j$. The integer interval check in Section~\ref{verification} excludes \eqref{frame}, \eqref{gapangle} and \eqref{gapproj} together with $\ell_i,\ell_j\ge.398$.
+
+Since $8G>2\pi$, some triangle has $\ell<.398$, hence $|C|<2(.398-\rho)<\rho$. Its open incircle contains $O$. No other triangle can even contain $O$ on its boundary, since its interior would approach $O$.
+\end{proof}
+
+\section{The three sides of the central triangle}\label{groups}
+The positive levels of $I$ sum to $H$ by area. For each other piece choose a separating side against $I$, orienting the separating normal from $I$ towards the piece. Assign the piece to the side of $I$ whose outward normal is closest to this direction. If $I$ supplies the separator, this assigns the piece to that very side. If the other triangle supplies it, we use the \emph{negative} of its outward normal. Any tie may be resolved arbitrarily.
+
+\subsection{Two groups fit in a short arc}
+Consider a piece assigned to a side of level $B$. Suppose its separating normal turns by $u\in[0,\pi/3]$ towards the side of level $A$. The common vertex of the two sides attains the support in this direction. The piece therefore lies in a cap with threshold at least
+\begin{equation}\label{cap}
+ K_{A,B}(u)=B\cos u+\frac{2A+B}{\sqrt3}\sin u\ \ge B .
+\end{equation}
+Indeed the coefficient of $B$ equals $\sin(2\pi/3-u)/H\ge1$. A cap containing a whole triangle has threshold at most $R-H<.398$.
+
+For $70\le b\le397$, let $U[b]$ bound the magnitude of the assigned angle relative to the normal of a cap $X_1\ge b/1000$ containing an outer triangle ($\ell\ge.398$). The nonincreasing table in Section~\ref{verification} has $U[70]<1.24$. For integer lower bounds $a\le1000A,\ b\le1000B$ with $70\le b\le a\le397$, write $D(a,b)$ for the computed upper bound on $.2$ and on
+\[
+ u+U[\lfloor1000K_{a/1000,b/1000}(u)\rfloor]
+\]
+over all feasible $u$. This bounds the excursion towards $A$, including a central separator at $u=0$.
+
+Order the three levels $A\ge C\ge B$. Place the normals of $B,C$ at $0,2\pi/3$ by reflection if necessary. Put
+\[
+ b=\lfloor1000B\rfloor,\quad c=\lfloor1000C\rfloor,\quad a=\max(c,866-b-c-2).
+\]
+Here $a\le1000A$ by $A+B+C=H$, and $b\ge70$ by Lemma~\ref{gap}. Both groups admit lifts of all their angles to the interval
+\begin{equation}\label{span}
+ [-D(a,b),\,2\pi/3+D(a,c)].
+\end{equation}
+In fact a $B$-piece turning towards $A$ lies between $-D(a,b)$ and $1.24$. One turning towards $C$ lies between $-U[b]\ge-D(a,b)$ and $\pi/3+1.24<2\pi/3+.2$. Reflection treats the other endpoint. The bound $D(a,b)+D(a,c)\le1.852339464$ verified in Section~\ref{verification} gives length less than $3.94834<5G$. Six pieces would require five intervening gaps each greater than $G$. Thus the group at the largest level has at least two members.
+
+\subsection{A large side cannot take two pieces}
+
+\begin{lemma}\label{large}
+If a largest level $a$ of $I$ exceeds $d$, at most one piece can be assigned to that side. Hence every central level lies in $[m,d]$.
+\end{lemma}
+\begin{proof}
+Take the normal at level $a$ as the first axis, assume $a>d$ and put $P_*=(d,0)$, $Y(X)=\sqrt{R^2-X^2}$. We show that two assigned pieces cannot be separated. Each has an inner side with endpoints $E^\pm$ and opposite vertex $F$, described in the following two cases.
+
+\emph{A central separator.}
+The piece lies in $X_1\ge a$. Write its other vertices relative to a leftmost vertex $(x_0,y_0)$ as $\e(\tau\pm30\dg)$ with $|\tau|\le60\dg$. Put $\alpha=\arcsin(1/(2R))\in(23\dg,24\dg)$. If $|\tau|\le\alpha$, write the leftmost point in axes rotated through $\tau$ as $(v,z)$. Concavity gives
+\[
+ v\le Y(1/2+|z|)-H\le d-|z|\tan\alpha,\qquad x_0\le d\cos\tau\le d,
+\]
+impossible. Also $\cos(30\dg-|\tau|)\le R-x_0<R-d<\cos14\dg$, so $|\tau|>44\dg$. Set $b=60\dg\operatorname{sgn}\tau-\tau$. Then $|b|<16\dg$ and for some $l,w$,
+\[
+ E^\pm=(l\pm\tfrac12\sin b,w\pm\tfrac12\cos b),\qquad F=(l+H\cos b,w-H\sin b).
+\]
+Here $F_x=x_0+\cos(30\dg-|b|)$. At $X=d+\cos(30\dg-|b|)$ squaring gives $Y(X)\le\sin(30\dg-|b|)$ since $R^2=1+2Hd+d^2$. On $[H+d,R)$ one has $Y'\le-2(H+d)$. Thus, including the endpoint by continuity,
+\[
+ |F_y|\le\sin(30\dg-|b|)-2(H+d)(x_0-d).
+\]
+This gives
+\begin{equation}\label{bracket}
+ E^-_y<-\sqrt3(E^-_x-d),\qquad E^+_y>\sqrt3(E^+_x-d).
+\end{equation}
+Indeed $E^-_x=x_0+\max(0,-\sin b)$ and $E^-_y\le-2H\max(0,-\sin b)-2(H+d)(x_0-d)$. Reflect for $E^+$.
+
+\emph{A separator supplied by the piece.}
+Write $\delta$ for the turn of the separating normal and $u=|\delta|$. The adjacent central level is at least $H-2a$. Thus by \eqref{cap} the threshold $k$ satisfies
+\[
+ .398>k\ge a,\qquad k\ge a\cos u+(1-\sqrt3a)\sin u.
+\]
+The last expression is concave on $[0,60\dg]$. At $60\dg$ it equals $H-a>.468$, and at $14\dg$ it is at least $d\cos14\dg+(1-\sqrt3d)\sin14\dg>.40$. Hence $u<14\dg$.
+
+In axes rotated through $\delta$, $E^\pm=(k,z\pm1/2)$ and $F=(k+H,z)$ with $|z|\le Y(k+H)<1/2$. Relative to $P_*$ these endpoints have coordinates
+\[
+ (t,z\pm1/2+d\sin\delta),\qquad t=k-d\cos u>(1-\sqrt3d)\sin u .
+\]
+In particular $t>.486\sin u$. If $1/2-Y(k+H)\ge p(k-d)$, then
+\begin{equation}\label{vertical}
+ 1/2-Y(k+H)-d\sin u\ge
+ \left(p-\frac{.295(1+p\tan(u/2))}{.486}\right)t ,
+\end{equation}
+since $k-d=t-d(1-\cos u)$. For $u\le8\dg$, the tangent at $H+d$ allows $p=2.32$ and the parenthesis exceeds $1.60$. For $8\dg\le u<14\dg$,
+\[
+ k\ge d\cos8\dg+(1-\sqrt3d)\sin8\dg>.359,
+\]
+by monotonicity of the expression with $d$ on this range. Hence $Y(k+H)<.31$. Rationalizing $1/2-Y(k+H)$ allows $p=2.85$, since $(2H+d+k)/(.5+Y(k+H))>2.85$. Now the parenthesis exceeds $2$. In both ranges $E^\pm$ strictly straddle the horizontal through $P_*$ in the rotated frame.
+
+\emph{Excluding every separating side.}
+The non-inner outward normals of either piece make absolute angles between $44\dg$ and $76\dg$ with the first axis. On any such direction the two endpoints of each piece project strictly to either side of the projection of $P_*$. For the first case use \eqref{bracket} and $\cot44\dg<\sqrt3$. In the second case the absolute angle in the rotated frame lies in $[36\dg,84\dg]$ or $[30\dg,90\dg]$ in the respective ranges. Use \eqref{vertical}, $1.60>\cot36\dg$ and $2>\cot30\dg$.
+
+An inner outward normal is within $16\dg$ of the negative first axis. Its owner has a vertex of first coordinate at most $R-H$, since $x_0\le R-H$ in the first case and the segment $E^-E^+$ in the second contains the rotated point $(k,0)$. Its support is therefore at least $-.398-1.264\sin16\dg>-.75$. The other piece has an outer vertex $F$ with first coordinate above $1.16$ and absolute ordinate at most $.5$ in axes rotated by at most $14\dg$. Its projection on this normal is at most $-1.16\cos30\dg+.5\sin30\dg<-.754$. Thus an inner side cannot separate either. This contradiction proves the first assertion. By \eqref{span} a largest side takes at least two pieces, so $a\le d$. Subtracting the two other levels from $H$ gives the lower bound $m$.
+\end{proof}
+\section{One core per side}
+
+Use the central normal of an assigned group as the first axis. Its level $s$ satisfies $.2775<s<.2943$. In this section measure $\omega$ relative to this axis.
+
+If the central triangle supplies the separator, let $T=(X,Y)$ be a leftmost point among the three vertices. The other two are $T+\e(\beta\pm30\dg)$ with $|\beta|\le60\dg$. Since $\cos(30\dg-|\beta|)\le\Rc-.2775<\cos9\dg$, either $|\beta|<21\dg$ or $|\beta|>39\dg$. Call the first kind a \emph{core}. Call the second kind, and every piece supplying its own separator against $I$, a \emph{wing}.
+
+\subsection{The inner vertex of a core}
+For this side set
+\begin{equation}\label{local}
+ A=\arccos(s/d)<19.4\dg,\qquad u=d\sin A<.098,\qquad P=(s,-u).
+\end{equation}
+These and subsequent point names refer to the local frame. Write $T=v\e(\beta)+z\e(\beta+90\dg)$. The disk constraint and the tangent at $|z|=0$ give
+\[
+ v\le\sqrt{R^2-(.5+|z|)^2}-H\le d-.43|z|,\qquad
+ s\le X\le d\cos\beta-(.43\cos\beta-|\sin\beta|)|z|.
+\]
+The coefficient of $|z|$ is positive, so $|\beta|\le A$. Up to $12\dg$ it exceeds $.212$, giving $|z|<.08$. Above $12\dg$ it exceeds $.073$ and $d\cos12\dg-m<.0102$, giving $|z|<.14$. Thus $v>0$ from $X\ge m$, and
+\[
+ |T|^2\le(d-.43|z|)^2+z^2\le d^2,
+\]
+with equality only at $z=0,v=d$. Consequently
+\begin{equation}\label{tangent}
+ |Y|\le\sqrt{d^2-X^2}\le u-2.7(X-s).
+\end{equation}
+This is the tangent estimate at $X=s$, since $s/u>2.7$ when $u>0$. For $u=0$ we have $X=s$.
+
+The centroid has coordinates $(v+2\rho,z)$ in the rotated frame. Its nearest outward normal is at $\beta$, so $\omega=\beta+f(z)$. For opposite signs the magnitude is bounded by the larger of $|\beta|$ and $|f(z)|$. For like signs $s\le X\le v\cos\beta\le d-.43|z|$, giving $|z|<.04$. In both cases
+\begin{equation}\label{core}
+ |\omega|<.39 .
+\end{equation}
+
+\subsection{Wings and their signs}
+In axes rotated through $\alpha$, the vertices of a wing are
+\begin{equation}\label{wing}
+ E^\pm=(k,t\pm1/2),\qquad F=(k+H,t),\qquad |\alpha|<21\dg .
+\end{equation}
+For a central separator take $\alpha=\beta-60\dg\operatorname{sgn}\beta$. The inner endpoints satisfy $k\cos\alpha-t\sin\alpha-|\sin\alpha|/2\ge s$. For a wing supplying the separator, take $\alpha$ to be the turn of its reversed outward normal. In this case
+\begin{equation}\label{own}
+ k\ge s\cos\alpha+.489|\sin\alpha|.
+\end{equation}
+Indeed the two central endpoints have opposite ordinates of magnitudes at least $1/2-(d-m)/\sqrt3>.489$ by \eqref{cap}. For $21\dg\le|\alpha|\le60\dg$ the right side of \eqref{own} exceeds $.398$ by concavity and the endpoint values, contradicting $k\le\Rc-H$. This proves the stated angle bound. Combining the two cases,
+\begin{equation}\label{window}
+ \min\left\{\frac{.2775+|\sin\alpha|/2+t\sin\alpha}{\cos\alpha},
+ .2775\cos\alpha+.489|\sin\alpha|\right\}\le k\le \sqrt{\Rc^2-t^2}-H .
+\end{equation}
+
+\begin{lemma}\label{wings}
+Every wing has $.27<k<.398$, $|t|<.55$ and $0<|\omega|<M=.836$. The sign of $\omega$ agrees with the sign of $t$ when $t\ne0$. Two wings in one group have opposite signs and both have $|\omega|>.558$.
+\end{lemma}
+\begin{proof}
+The first two bounds follow by the single-wing check of \eqref{window} in Section~\ref{verification}. In the wing frame the centroid is $(k+\rho,t)$, so the nearest outward normal is $\alpha+60\dg$ when $t>0$, and $\alpha-60\dg$ when $t<0$. At $t=0$ either tied choice is possible. For the positive branch the transverse component is $t/2-Hk-1/4$, whence
+\begin{equation}\label{wingangle}
+ \omega=\alpha+\pi/3+f(t/2-Hk-1/4).
+\end{equation}
+The same check bounds this expression strictly between $0$ and $M$ for $t\ge0$. Reflection handles the other branch, including the other tie choice.
+
+The inner side of a wing cannot separate it from another wing in that group. Its support is $-k>-.398$, while the other's vertex $F$ projects to at most $-(H+.27)\cos42\dg+.55\sin42\dg<-.47$. After reflection and exchange the separating normal is therefore $\e(\alpha_i+60\dg)$. Testing $E^-_j$ gives
+\begin{equation}\label{pairw}
+ k_i/2+H(1/2+t_i)\le k_j\cos D+(t_j-1/2)\sin D,\qquad
+ D=\pi/3+\alpha_i-\alpha_j .
+\end{equation}
+The two-wing check of \eqref{window} and \eqref{pairw} forces $t_i<0<t_j$ and $\omega_i<-.558<.558<\omega_j$.
+\end{proof}
+
+\subsection{The forced pattern}
+The three angular windows of half-width $M$ are disjoint. Each group has at most one core by \eqref{core} and $2(.39)<G$, and at most one wing of either sign by Lemma~\ref{wings}. At least one group is a triple. Its core lies between its wings, since a wing lying between zero and the core angle would be too close to the core. Hence the two extreme angles have magnitudes greater than $2G-M=.750$, and the core has
+\begin{equation}\label{triple}
+ |\omega_{\rm core}|<M-G=.043.
+\end{equation}
+If another group had two wings, its wing facing the triple and the triple's facing wing would have a gap less than $2\pi/3-.750-.558<G$. Thus the remaining groups each have a core and one wing. Count a positive wing towards the next group and a negative wing towards the previous one. Four wings face three intervening sectors. In at least one sector two wings face each other, with a core on either side.
+
+\section{The sharp inequality}
+
+\subsection{A core and a positive wing}
+Consider any group containing a core and a wing. Reflect the local frame if necessary so that the chosen wing is positive. Retain $P=(s,-u)$ and the core vertex $T$ from \eqref{local}. Put $a=-\alpha$, $q=k$ and $b=t-1/2$ in \eqref{wing}. The wing vertices in the original local axes are
+\[
+ Q=(x,y)=q\e(-a)+b\e(90\dg-a),\quad
+ D=Q+\e(90\dg-a),\quad B=Q+\e(30\dg-a).
+\]
+We have $.27<q<.398$ and $0\le b+1/2<.55$. Either the wing lies in $x\ge s$, or its own side separates and $q\ge s\cos a+.489|\sin a|\ge s$ by \eqref{own}. In the latter case $b+1/2\le\sqrt{R^2-(H+m)^2}<.54$. Each inner endpoint $(x',y')$ then satisfies
+\[
+ x'\cos a\ge s\cos a+.489|\sin a|+y'\sin a,\qquad
+ x'\ge s\cos^2a-(1.04-.489\cos a)|\sin a|>.03 .
+\]
+Also $y=-q\sin a+b\cos a<.184$ in that case. Thus in both cases the inner endpoints have $x'>.03$, and $x'\ge s$ whenever $|y'|\le.489$.
+
+\begin{lemma}\label{cost}
+Write $Q=P+(w,r)$ and $h=A-a$, measured in radians. Then
+\[
+ w,r,h\ge0,\qquad w\le.31h,\qquad q\le d+.57h .
+\]
+If $h=0$ then $Q=T=P$, $v=d$, $z=0$ and $\beta=-A$.
+\end{lemma}
+\begin{proof}
+The core side opposite $T$ has level $v+H>R-H$. The wing's inner side cannot separate either. A core vertex has abscissa at least $s+H>1.14$ by taking the more horizontal edge from $T$. Its absolute ordinate is below $.55$, so its projection on $\e(-a)$ exceeds $.398>q$.
+
+The remaining possible normals from core to wing have angles $\theta=\pm120\dg+\beta$ or $\pm120\dg-a$. Thus $0<\lambda=|\cot\theta|\le\tan51\dg<1.24$. Every wing vertex satisfies the same one of the following alternatives, using \eqref{tangent}:
+\[
+ y'\ge Y+\lambda(x'-X)\ge-u+\lambda(x'-s)
+ \quad\text{or}\quad
+ y'\le Y-\lambda(x'-X)\le u-\lambda(x'-s).
+\]
+The second would give $D_y\le.098+1.24(.295-.03)<.489$. But $D_y\ge .5\cos21\dg-.398\sin21\dg>.324$, so $D_x\ge s$ and then $D_y\le u<.098$, a contradiction. The first gives $y>-.489$. In the own-side case we also have $y<.184$. Thus $x\ge s$ in either case and $y\ge-u$.
+
+Both coordinates of $P+\e(30\dg-a)$ are positive. Since $w,r\ge0$ and $B$ lies in the disk,
+\[
+ d^2+1+2d\cos(30\dg+h)\le R^2=d^2+1+2d\cos30\dg .
+\]
+As $9\dg\le30\dg+h<71\dg$, this gives $h\ge0$. Expanding the same disk constraint yields
+\begin{align*}
+ (s+\cos(30\dg-a))w+(\sin(30\dg-a)-u)r
+ &\le d\big(\cos30\dg-\cos(30\dg+h)\big)\\
+ &\le .295\sin71\dg\,h .
+\end{align*}
+The coefficient of $w$ exceeds $.906$, so $w\le.31h$. For $a<0$ that of $r$ exceeds $.402$, giving $r\le.70h$. Therefore $q=d\cos h+w\cos a-r\sin a\le d+.57h$ for either sign of $a$.
+
+If $h=0$, both displacements vanish. The separating inequality at $Q=P$ gives $-u\ge Y+\lambda(s-X)\ge-u+(2.7-\lambda)(X-s)$. Thus $X=s$, $Y=-u$, and equality in $|T|\le d$ gives the remaining claims.
+\end{proof}
+
+\subsection{Two facing wings}
+Take the two adjacent groups $i,j$ found above. Identify a point $(x,y)$ in the $i$ frame with the same global coordinates, and a point $(x,y)$ in the $j$ frame with
+\[
+ x\e(120\dg)+y\e(30\dg).
+\]
+Both transverse axes point into the common sector. After exchanging the groups and reflecting if necessary, suppose wing $i$ supplies a separator against wing $j$.
+
+The normal $\e(60\dg-a_i)$ has support $q_i/2+H(b_i+1)>.398$. The normal $\e(-60\dg-a_i)$ has projection on $B_j$ equal to
+\[
+ -\cos a_i\,(B_j)_x-\sin a_i\,(B_j)_y
+ \le-.906\cos21\dg+.881\sin21\dg<-.52<H-R ,
+\]
+where the coordinates on the right are local to $j$. Here $(B_j)_x>.906$ follows from Lemma~\ref{cost}, and $0<(B_j)_y<.881$ follows from the same lemma and the disk constraint. Neither normal can separate. Testing $D_j$ against the remaining inner side gives
+\begin{equation}\label{inner}
+ q_i\ge x_j\cos t+y_j\sin t+\cos(30\dg+a_i+a_j),\qquad t=120\dg+a_i .
+\end{equation}
+If $a_i\le-10\dg$, then $x_j\le R-\cos51\dg<.635$ and $y_j\ge-.098$ make the right side at least $-.635\sin20\dg-.098+\cos40\dg>.398$. Hence $20\dg<b_*:=30\dg+a_i<50\dg$.
+
+We quantify the effect of replacing the second wing by its limiting position. Since $h_j<41\dg$,
+\begin{align*}
+ \cos(b_*+a_j)-\cos(b_*+A_j)
+ &=2\sin(h_j/2)\sin\big(b_*+(a_j+A_j)/2\big)\\
+ &\ge .4h_j\sin b_* .
+\end{align*}
+Indeed $2\sin(h_j/2)\ge .97h_j$ and the other sine is at least $\sin(b_*-10.5\dg)$. The ratio of this last sine to $\sin b_*$ increases with $b_*$ and exceeds $\sin9.5\dg/\sin20\dg>.47$. The loss from $w_j\cos t$ is at most $.31h_j\sin b_*$ by Lemma~\ref{cost}, and $r_j\sin t\ge0$. Writing $\Psi(T)=d\cos T+\sin T$, we get from \eqref{inner}
+\[
+ d+.57h_i\ge q_i\ge \Psi(120\dg+a_i+A_j)+.09h_j\sin b_* .
+\]
+On $[110\dg,159\dg]$, $\Psi'(T)=\cos T-d\sin T<-.61$ since $\Psi''=-\Psi<0$ there and $\Psi'(110\dg)<-.61$. This gives the key estimate
+\begin{equation}\label{sharp}
+ \boxed{\ d-\Psi(120\dg+A_i+A_j)\ \ge\ .04h_i+.09h_j\sin b_*\ \ge\ 0\ } .
+\end{equation}
+In this interval $\Psi(T)=d$ precisely at $180\dg-2\arctan d$. Therefore $A_i+A_j\ge2\gamma$. Yet the third level is at most $d$, and \eqref{balance} gives
+\[
+ H-d\le s_i+s_j=d(\cos A_i+\cos A_j)
+ \le2d\cos\big((A_i+A_j)/2\big)\le2d\cos\gamma=H-d .
+\]
+Strict concavity of cosine gives $A_i=A_j=\gamma$. The third level is $d$. Now \eqref{sharp} forces $h_i=h_j=0$, so Lemma~\ref{cost} fixes both core and wing pairs.
+
+\subsection{The remaining three pieces}
+Neither of these two groups can be the triple. Its core would violate \eqref{triple}, since $z=0$ and $|\beta|=\gamma>13\dg$. In the remaining group $s=d$, so $A=0$, $T=(d,0)$ and $\beta=0$. Take either wing, reflecting to make it positive. Then $a\le0$. If $a<0$ and the wing is in the cap $x\ge d$, the condition $D_x\ge d$ gives $w\ge-\sin a>.31h$. In the own-side case $q\ge d$ implies $b+1/2\le1/2$, so $y\le q|\sin a|<.143$. The inequality for the inner endpoint $Q$ then gives $w\ge(.489-y)|\tan a|>.31h$. Both contradict Lemma~\ref{cost}. Hence $a=0$ and $Q=(d,0)$ for both wings.
+
+Rotate the triple normal vertically upwards. The other two levels are equal, so the central triangle has vertices $(0,d-H)$ and $(\pm1/2,d)$. The right group normal has azimuth $-30\dg$ with its transverse axis pointing clockwise. Its core points along $-30\dg+\gamma=-\arctan d$, giving the direction $n$ of Section~\ref{construction}. The shared vertex is $dn$ and the wing runs from $dn$ to $dn-Jn$. The left group is its reflection. These are precisely the pieces in Figure~\ref{fig:packing}. Since six distinct vertex positions on the circle are forced, the same packing cannot lie in a smaller concentric disk. This proves Theorem~\ref{main} subject to the checks below.
+
+\section{Verification of the finite inequalities}\label{verification}
+
+The following details specify the exhaustive tests. The \href{\archive}{accompanying programs} use only the Python standard library. From the repository root run
+\begin{center}\texttt{python -ISB papers/eight/run\_checks.py}\end{center}
+with Python 3.10 or later. No optimization output or candidate contact graph is input to the tests.
+
+\paragraph{Arithmetic.}
+Use closed intervals on a grid of step $10^{-9}$, retaining products on the finer grid of step $10^{-18}$ where convenient. Bound products by endpoint products, round quotients outwards and use integer square root plus one unit for upper bounds. Use $.866025403<H<.866025404$ by squaring, and $3.14159<\pi<3.14160$ by Machin's formula and alternating series. For each sine or cosine on $[l,r]\subset[-4.5,4.5]$, round the midpoint down to $p$ on the grid. Evaluate the degree-30 Maclaurin polynomial at $p$, rounding each signed term down. Enlarge both ways by $r-p+17\cdot10^{-9}$. There are at most 15 inexact terms, the Taylor remainder is at most $4.5^{31}/31!<10^{-9}$ and both functions are 1-Lipschitz. Use monotonicity for $f$. In a subdivision test, a box that is neither excluded nor proved is bisected along a longest coordinate, keeping the common boundary in both children. An unresolved box of one grid unit would stop the verification with an error.
+
+\paragraph{Angular separation (\program{gap.py}{gap.py}).}
+Enlarge \eqref{gapangle} to $[1.300,2.889]$, so $|z|\le.595$ gives $-.5\le D\le4.5$. Start with $[-.595,.595]^2\times[-.5,4.5]$ in $(x,y,D)$. For each transverse interval take the minimum of $|z|$ there to bound $\ell$ both ways in \eqref{frame}, with the additional lower bound $.398$. Discard a box if the interval for $D+f(x)-f(y)$ misses the enlarged range, or if a lower bound for $S$ (including $H-\Rc$) exceeds the smaller upper projection in \eqref{gapproj}. After 46,358 splits, these tests discard 14,748 and 31,611 boxes respectively.
+
+\paragraph{Two adjacent groups (\program{ringspan.py}{ringspan.py}).}
+In the cap $X_1\ge k\ge.070$ the centroid has positive first coordinate, hence we can take $|N|\le5\pi/6<2.620$. Projecting the three vertices gives
+\[
+ k\le\ell\cos N-z\sin N-\max\{H\cos N,|\sin N|/2\}.
+\]
+Divide $[-2.620,2.620]\times[-.595,.595]$ in $(N,z)$ into $2620\times1190$ rectangles of widths $.002,.001$. Compute an upper bound $M'$ for the right side as above. If $M'\ge.070$, record the upper bound of $N+f(z)$ at index $\min(398,\lfloor1000M'\rfloor)$. Take maxima at each index and then over all higher indices as well. Every eligible rectangle contributes at its threshold and below. Reflection gives the other sign. This yields $U[70]\le1.112617399$.
+
+For $a\ge b$ the function $K_{a/1000,b/1000}$ increases on $[0,\pi/3]$ since its derivative has the sign of $(2a+b)/\sqrt3-b\tan u$. Take intervals of width $.003$ starting at zero and ending with $[1.047,1.050]$, using monotonicity only up to $\pi/3$. At each left endpoint compute a lower bound for $1000K$, round down to an integer and take the maximum with $b$. If the index is at least 398, the interval is impossible. Otherwise add the right endpoint to $U$ at this index. The maximum of these sums and $.2$ is $D(a,b)$. For $70\le b\le c\le397$ form $a$ as in Section~\ref{groups}. Skip only $a\ge398$ or $a+b+c>866.025404$. The 9,293 retained pairs give a maximum sum $1.852339464$, attained in the calculation at $(a,b,c)=(397,229,238)$.
+
+\paragraph{Wings (\program{gap_groups.py}{gap\_groups.py}).}
+For one wing start with $(\alpha,t)\in[-.367,.367]\times[0,\Rc]$. Compute the interval for $k$ in \eqref{window} using $.9\le\cos\alpha\le1$. Discard empty intervals. Accept only if $k>.27$, $t<.55$ and \eqref{wingangle} is strictly between $0$ and $.836$ throughout. This gives 963 exclusions and 514 accepted boxes. For two wings take the four products using either $[-.55,0]$ or $[0,.55]$ for each $t$, keeping the same tilt ranges. Discard a box for an empty $k$ interval or when the lower left side of \eqref{pairw} exceeds the upper right side. Accept only if $t_i<0<t_j$ and both signed branches have magnitude greater than $.558$ throughout. There are 17,828 empty cases, 22,464 projection exclusions and 98,828 accepted boxes.
+
+\paragraph{Additional checks.}
+The script \program{explicit_check.py}{explicit\_check.py} verifies the construction algebraically, including all 28 pairs. The scripts \program{extra_bounds.py}{extra\_bounds.py} and \program{explicit_chain_check.py}{explicit\_chain\_check.py} check auxiliary scalar inequalities by rational bounds. The \href{https://github.com/caolvchong218/triangle-disk-packings/blob/3811e34a0deeb3fb571c5451f5a6fc7db9c31024/papers/eight/checks.txt}{reference transcript} lists the counts.
+
+\paragraph{Provenance.}
+OpenAI Codex generated the mathematical argument, programs and manuscript. This article develops the \href{\archive}{previously posted proof notes for eight triangles}. It is a working draft awaiting human review and independent peer review. The proof has no Lean formalization. We make no priority claim.
+
+\begin{thebibliography}{9}
+\bibitem{Friedman} E.~Friedman, \href{https://erich-friedman.github.io/packing/triincir/}{\emph{Triangles in Circles}}, entry 8, online packing catalog.
+\bibitem{McCartin} B.~J.~McCartin, \href{https://www.m-hikari.com/mccartin-2.pdf}{\emph{Mysteries of the Equilateral Triangle}}, Hikari, 2010.
+\bibitem{Montanher} T.~Montanher, A.~Neumaier, M.~C.~Mark\'ot, F.~Domes and H.~Schichl, \href{https://doi.org/10.1007/s10898-018-0711-5}{Rigorous packing of unit squares into a circle}, \emph{J. Global Optim.} \textbf{73} (2019), 547--565.
+\bibitem{Nakajima} Y.~Nakajima, \href{https://arxiv.org/abs/2610.14463}{Soft-to-Rigid: Shape Continuation as an Alternative Search for Packing Congruent Shapes}, arXiv:2610.14463, 2026.
+\bibitem{VuLe} T.-A.~Vu-Le, \href{https://palomar-registry.org/entry?id=PALOMAR-2026-10-02-000002&version=2}{Optimal packings of one to eight unit squares in a disk}, Palomar, version 2, 2026. \href{https://github.com/vltanh/lean4-squares-in-circles/tree/d330fa3256eaf0dd6149917b71b9d5561d7ca9c0}{Lean files}.
+\end{thebibliography}
+\end{document}
