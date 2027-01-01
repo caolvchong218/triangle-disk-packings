@@ -1,0 +1,71 @@
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\definecolor{ink}{HTML}{19344A}
+\definecolor{aqua}{HTML}{007C7A}
+\definecolor{amber}{HTML}{B05720}
+\definecolor{slate}{HTML}{4E6475}
+\definecolor{blue}{HTML}{305E9B}
+\definecolor{pale}{HTML}{E9F5F3}
+\newcommand{\packing}[1]{%
+\begin{tikzpicture}[scale=#1, line join=round, line cap=round,
+  every node/.style={font=\small,color=ink,inner sep=2pt}]
+  \pgfmathsetmacro{\qq}{5-2*sqrt(6)}
+  \pgfmathsetmacro{\HH}{sqrt(3)/2}
+  \pgfmathsetmacro{\ttt}{\HH*\qq}
+  \pgfmathsetmacro{\RR}{\HH+\ttt}
+  \coordinate (P) at (-.5*\qq,\ttt);
+  \coordinate (Q) at (.5-.5*\qq,\ttt-\HH);
+  \coordinate (U) at (1-.5*\qq,\ttt);
+  \coordinate (V) at (-.5-.5*\qq,\ttt-\HH);
+  \coordinate (A) at (0,\RR);
+  \coordinate (L) at (-.5,\ttt);
+  \coordinate (M) at (.5,\ttt);
+  \draw[ink!75,line width=.8pt,fill=ink!2] (0,0) circle (\RR);
+  \filldraw[fill=aqua!13,draw=aqua,line width=1.05pt] (A)--(L)--(M)--cycle;
+  \filldraw[fill=blue!13,draw=blue,line width=1.05pt] (V)--(P)--(Q)--cycle;
+  \filldraw[fill=amber!15,draw=amber,line width=1.05pt] (U)--(P)--(Q)--cycle;
+  \draw[ink,line width=1pt] (P)--(Q);
+  \draw[dashed,slate] (-.94949,\ttt)--(L);
+  \node at (0,.44) {\color{aqua}$A$};
+  \node at (-.07,-.50) {\color{blue}$B$};
+  \node at (.47,-.20) {\color{amber}$C$};
+  \foreach \p/\d in {A/above,U/right,V/below left,P/above left,Q/below right}
+    {\fill[ink] (\p) circle (.15mm);}
+  \node[above] at (A) {$W$}; \node[right] at (U) {$U$};
+  \node[below left] at (V) {$V$}; \node[above left] at (P) {$P$};
+  \node[below right] at (Q) {$Q$};
+  \fill[ink] (0,0) circle (.145mm);
+  \node[below left] at (0,0) {$O$};
+  \node[below] at (-.05,\ttt-\HH) {$1$};
+\end{tikzpicture}}
+\newcommand{\basefig}{%
+\begin{tikzpicture}[scale=3.4,line join=round,>=Stealth, every node/.style={font=\small,inner sep=2pt,text=ink}]
+\draw[aqua,line width=1pt,fill=aqua!9] (-.28,0)--(.72,0)--(.22,-.8660254)--cycle;
+\draw[densely dashed,slate] (.22,-.8660254)--(.22,0);
+\draw[->,ink] (0,0)--(0,.45) node[right] {$n$};
+\draw[slate] (0,.045)--(.045,.045)--(.045,0);
+\draw[ink!60,densely dashed] (0,.27)--(.22,-.8660254);
+\fill[ink] (0,.27) circle (.145mm) node[left] {$O$};
+\node[below left] at (0,0) {$D$}; \node[right] at (0,.165) {$x$};
+\node[below] at (.22,-.8660254) {$Z$};
+\node[above left] at (-.28,0) {$X$};\node[above right] at (.72,0) {$Y$};
+\node[above] at (.22,0) {$M$};
+\node[right] at (.22,-.48) {$H$};
+\draw[<->,amber] (-.28,.115)--(0,.115) node[above,midway] {$\ell$};
+\end{tikzpicture}}
+\newcommand{\normalsfig}{%
+\begin{tikzpicture}[scale=1.72,>=Stealth,line cap=round,every node/.style={text=ink,font=\small,inner sep=2pt}]
+\draw[ink!25] (0,0) circle(1);
+\draw[->,aqua,very thick] (0,0)--(0:1) node[right] {$n_A$};
+\draw[->,amber,very thick] (0,0)--(60:1) node[above right] {$n_C$};
+\draw[->,blue,very thick] (0,0)--(221:1) node[below left] {$n_B$};
+\draw[densely dashed,slate] (180:1)--(0,0)--(240:1);
+\draw[thick,blue] (180:1) arc (180:240:1);
+\draw[slate] (0:.48) arc (0:60:.48);
+\node at (30:.70) {$60^\circ$};
+\draw[amber] (221:.60) arc(221:240:.60);
+\node at (230:.78) {$w$};
+\fill[ink] (0,0) circle(.26mm);
+\node[left] at (180:1) {$180^\circ$};
+\node[below] at (240:1) {$240^\circ$};
+\end{tikzpicture}}

@@ -1,0 +1,152 @@
+\documentclass[UTF8,11pt,a4paper,fontset=windows]{ctexart}
+\usepackage[margin=23mm,top=22mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,fancyhdr}
+\input{figures.tex}
+\usepackage[colorlinks,urlcolor=blue,linkcolor=aqua,bookmarksopen=true]{hyperref}
+\hypersetup{pdftitle={三个单位等边三角形的最小包围圆},pdfauthor={OpenAI Codex}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{slate}\sffamily 离散几何\quad / \quad 圆盘内的三角形}
+\fancyhead[R]{\small\color{slate}\sffamily 证明稿\quad 2027.01.01}
+\fancyfoot[L]{\small\color{slate}三个单位等边三角形的最小包围圆}
+\fancyfoot[R]{\small\color{slate}\thepage\quad / \quad 4}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4.6pt}
+\linespread{1.13}
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\newcommand{\hd}[1]{\par\vspace{5pt}{\color{aqua}\large\bfseries #1}\par}
+\newcommand{\st}[1]{\par\noindent{\color{ink}\bfseries #1}\enspace}
+\newcommand{\titlepagex}[2]{\pdfbookmark[1]{#2}{#1}{\fontsize{20}{27}\selectfont\bfseries\color{ink} #2}\par\vspace{2pt}}
+\newcommand{\ang}{\mathop{\rm ang}}
+\newcommand{\supp}{h}
+\newcommand{\degx}{^{\circ}}
+\begin{document}\color{ink}
+\titlepagex{result}{三个单位等边三角形的最小包围圆}
+边长都是 $1$，每个三角形都可以任意平移和旋转。允许边界相碰，内部不能重叠。圆盘至少要多大？
+\begin{center}
+{\color{aqua}\LARGE $\displaystyle R_{\min}=3(\sqrt3-\sqrt2)=0.953511735587\ldots$}\par
+\vspace{1.2mm}
+\packing{3.75}
+\end{center}
+\vspace{-3mm}
+\textbf{定理}\quad 上图给出最小半径。除去整体旋转、镜像和重新编号，达到最小半径的摆法只有这一种。这个圆盘放不下第四个单位等边三角形。
+\hd{为什么这个半径放得下}
+设 $H=\sqrt3/2$ 是三角形的高。让下面两块共用一条边 $PQ$，且圆心 $O$ 在线段 $PQ$ 上。记 $OP=q$，上面一块的底边高度为 $t=Hq$，顶点为 $W=(0,H+t)$。取
+\[
+ P=(-q/2,t),\quad Q=((1-q)/2,t-H),\quad U=P+(1,0),\quad V=Q-(1,0).
+\]
+下面两块为 $PQU$ 和 $PQV$，上面一块的底边端点是 $(\pm 1/2,t)$。让最外面的三个点 $W,U,V$ 落在同一个以原点为圆心的圆上，得到
+\[
+ H^2(1+q)^2=1-q+q^2
+ \quad\Longleftrightarrow\quad q^2-10q+1=0.
+\]
+所以 $q=5-2\sqrt6$，$R=H(1+q)=3(\sqrt3-\sqrt2)$。其余顶点都在圆内，因为 $q,1-q,\sqrt{1/4+t^2}$ 都小于 $R$。
+
+\hd{为什么不能再小}
+以下固定半径 $R$，从任意一种摆法出发。先证明如果没有一块把圆心包在内部，就有两块必须以一种特殊方式相遇。再排除圆心落在某一块内部的可能。最后证明那次特殊相遇已经把三块的位置全部确定，且有顶点碰到圆周。
+\vfill
+{\small\color{slate}摆法由 Erich Friedman 于 1997 年给出。下文证明最优性与唯一性。文末列出记录与检索范围。}
+\newpage
+\titlepagex{outer}{一条边能让出多大的角度}
+用一条直线贴住三角形，沿垂直于直线的方向看它离圆心有多远。具体地，记 $h_T(u)=\max_{X\in T}X\cdot u$，其中 $u$ 是单位向量。它就是从圆心看去，三角形 $T$ 在方向 $u$ 上伸到的最远坐标，允许为负。三条边的外法向相隔 $120\degx$，对应的三个坐标之和恒为高 $H$。角度计算使用弧度，带 $\degx$ 的数值表示度数。
+
+\st{分离事实}两个内部不交的三角形，总有一方的一条边所在的直线将它们隔开。事实上，所有差向量 $X-Y$ 构成凸多边形，原点不在其内部，必有一条边使原点位于相应的外侧闭半平面。差多边形的这条边来自至少一个原三角形的边，因为取最大投影时两边不可能都只给出一个点。故存在一方的边外法向 $u$，使 $h_T(u)+h_{T'}(-u)\le0$。
+
+\hd{圆心不在内部的三角形，简称外块}
+\begin{minipage}[c]{.656\linewidth}
+取一条外法向为 $n$ 且 $h_T(n)=-x\le0$ 的边 $XY$。从 $O$ 向该边作垂线，垂足为 $D$，中点为 $M$，对顶点为 $Z$。由 $OZ\le R$，
+\[
+ 0\le x\le t,\quad DM\le\sqrt{R^2-(H+x)^2}.
+\]
+在 $[-t,t]$ 上令 $g(x)=\tfrac12-\sqrt{R^2-(H+x)^2}$。因 $g(0)=q>0$，$D$ 在边内，$DX,DY\ge g(x)$。于是对任意与 $n$ 夹角为 $\theta$ 的单位向量 $u$，
+\[
+ h_T(u)\ge -x\cos\theta+g(x)\sin\theta. \tag{1}
+\]
+\end{minipage}\hfill\begin{minipage}[c]{.325\linewidth}\centering\basefig\end{minipage}
+
+以下只需两个直线下界。$g$ 是凸函数，$g'(0)=H/(1/2-q)>13/6$。由切线及柯西不等式，
+\[
+ g(x)\ge q+\tfrac{13}6 x,\qquad
+ g(x)-\tfrac92 x\ge\tfrac12+\tfrac92H-R\sqrt{1+(9/2)^2}>0. \tag{2}
+\]
+当 $60\degx\le\theta\le120\degx$，式 (1) 右端至少为 $Hg(x)-x/2\ge t$。另外两个边外法向的坐标均至少为 $Hg(x)+x/2\ge t$。二者之间的方向也有坐标至少 $t$，因为共同顶点上的投影是这两个坐标的正组合，系数为 $\sin(120\degx-\lambda)/H,\sin\lambda/H$，和至少为 $1$。故 $n$ 唯一，另有边坐标等于 $t$ 仅当 $x=0$ 且一端离 $D$ 恰为 $q$。
+
+\hd{两块之间的角度}
+若外块 $E,F$ 的参数为 $x,y$，用 $n_E$ 分开它们，记为 $E\to F$，则 $h_F(-n_E)\le x\le t$。令 $d(y)=\min(10y,0.32)$。\textbf{除下页的特殊对以外}，我们有
+\[
+ \boxed{\ \ang(n_E,n_F)\ \ge\ 120\degx+d(y)\ }. \tag{3}
+\]
+验证如下。令 $d=d(y)$。有 $\sin(\pi/3-d)\ge H-0.64d>0.661$，
+$\cos(\pi/3-d)\le0.78$，由 $\sin d\le d,\ \cos d\ge1-d^2/2$ 即得。故在 $\theta=\pi/3-d$，(1) 右端至少为
+\[
+ t+y\left(0.661\cdot13/6-0.78-6.4q\right)\ge t
+\]
+且 $y>0$ 时严格大于 $t$。式 (1) 右端随 $\theta$ 在 $[0,\pi/3]$ 上递增。$\theta>60\degx$ 时唯一要另看的等号是 $\theta=120\degx$，此时应将这对归入下页所述的特殊情形。
+\newpage
+\titlepagex{central}{排除圆心落在三角形内部}
+\st{先把例外说清楚}外块在任意方向的最远坐标至少为 $-x\ge-t$，且等于 $-t$ 必须 $x=t$ 并沿 $n$。因此若用另一条边分离，或上页出现 $\theta=120\degx$ 的等号，必有一块参数为 $0$，另一块为 $t$，前者的第二条边与后者的基边重合于同一直线，两法向 $n_E,n_F$ 相隔 $60\degx$。称其为\textbf{特殊对}。其余配对称为\textbf{普通对}，满足 (3)，角恰为 $120\degx$ 必须 $x=t,y=0$。
+
+\st{反设}有一块 $I$ 将 $O$ 包在内部。另外两块 $E,F$ 的参数 $x,y$ 都为正，否则某块的边经过 $O$，内部就会重叠。故 $E,F$ 是普通对，重标后取 $E\to F$。选分别从 $I$ 指向 $E,F$ 的分离法向 $u,v$。令
+\[
+ p=h_I(u)\le-h_E(-u)\le x,\qquad r=h_I(v)\le-h_F(-v)\le y.
+\]
+两数为正。若 $\alpha=\ang(u,-n_E)$，由 (1) 得 $p+g(x)\sin\alpha\le x\cos\alpha$，所以 $\alpha<\pi/2$。除以 $\cos\alpha$，用 $\alpha\le\tan\alpha$，同理处理 $\beta=\ang(v,-n_F)$，可得
+\[
+ \alpha\le\frac{x-p}{g(x)}\le\frac29,\qquad
+ \beta\le\frac{y-r}{g(y)}\le\frac29. \tag{4}
+\]
+因此 $\ang(u,v)\ge 120\degx+d(y)-\alpha-\beta$。
+\hd{把两个分离方向对应到两条不同的边}
+设 $I$ 三条边的坐标为 $a,b,c$，其中 $c$ 最大。三数都为正。由上页的正弦组合，最小者至多为 $p\le t$，故 $c\ge(H-t)/2$。把另两个边外法向放在 $0$ 与 $120\degx$。$u,v$ 偏出这段弧的角度 $e$ 均小于 $0.21$，因为向 $c$ 偏出去时，投影至少为 $c\sin e/H$，而 $\sin e\le Ht/c<0.2$，$e\in[0,120\degx]$。
+
+这段扩大的弧短于半圆。两方向相距至少 $120\degx-4/9$，故分别离两端至多 $4/9+0.21<60\degx$。让 $a,b$ 分别对应 $u,v$ 所靠近的那条边。在这个角度内，正弦组合中对应项的系数至少为 $1$，故 $p\ge a,r\ge b$。于是 $c\ge H-2t$，向外偏 $e$ 带来的投影增量至少为 $c\sin e/H\ge e/2$。所以
+\[
+ \ang(u,v)\le120\degx+2(p-a)+2(r-b).
+\]
+结合 (4) 与 $g\le1/2$，得到
+\[
+ d(y)\le \frac{x-a}{g(x)}+\frac{y-b}{g(y)}. \tag{5}
+\]
+\hd{两个互补的上界}
+把坐标为 $b$ 的边放在直线 $Y=b$ 上，让相邻边的方程为 $HX-Y/2=a$。交点的横坐标为 $(2a+b)/\sqrt3$，正是它到垂足的距离。对顶点的纵坐标为 $b-H$，因此
+\[
+ \frac{2a+b}{\sqrt3}\ge\tfrac12-\sqrt{R^2-(H-b)^2}=g(-b)\ge q-g'(0)b .
+\]
+因 $Hg'(0)<2$，有
+$a+\tfrac52 b\ge t$，同理 $b+\tfrac52 a\ge t$。再用 $0<a\le x\le t$，可得 $(x-a)/g(x)\le(2/9)(1-a/x)\le(2/9)(1-a/t)$。对另一项同理，或直接用 $g(y)\ge q$。这样，(5) 右端同时不超过
+\[
+ \frac29\left(2-\frac{a+b}{t}\right)\le\frac{20}{63}<0.32,
+ \qquad \frac{2(t-a)}{9t}+\frac{y-b}{q}
+ \le\frac{5b}{9t}+\frac{y-b}{q}<10y.
+\]
+这里用了 $a+b\ge 4t/7$ 和 $0<b\le y$。这与 $d(y)=\min(10y,0.32)$ 矛盾。故三块都是外块。
+\newpage
+\titlepagex{rigidity}{等号把三块全部固定}
+\hd{一定会出现一对特殊的三角形}
+三条单位向量不可能两两相隔超过 $120\degx$。如果三个配对全是普通对，则三个夹角只能全是 $120\degx$，每一对的两个参数都必须是 $0$ 与 $t$。三个数不可能两两不同又只取两个值。因此存在特殊对。
+
+把特殊对中参数为 $t$ 的一块叫 $A$，参数为 $0$ 的一块叫 $C$。因为 $A$ 中与该边相对的顶点距圆心至少为 $H+t=R$，所以它已经碰到圆周。这就证明了\textbf{半径不能再小}。下面进一步说明最优摆法唯一。
+
+\begin{minipage}[c]{.59\linewidth}
+\hd{第三块只剩一个方向}
+旋转并在必要时反射，使 $n_A,n_C$ 的方向角分别为 $0\degx,60\degx$。$C$ 的另一个坐标为 $t$ 的外法向指向 $180\degx$，离垂足近的端点在这一侧。
+
+设第三块为 $B$，参数为 $z$。$B,C$ 若是特殊对，$n_B$ 就与 $n_A$ 同向，$A,B$ 不可能分开。$A,B$ 若是特殊对，则 $B,C$ 的参数均为 $0$ 且夹角至多 $120\degx$，也不可能。
+\end{minipage}\hfill\begin{minipage}[c]{.39\linewidth}\centering\normalsfig\end{minipage}
+
+因此 $n_B$ 同 $n_A,n_C$ 的夹角都至少是 $120\degx$。写其方向角为 $240\degx-w$，其中 $0\le w\le60\degx$。对 $A,B$ 应用 (3)，无论朝哪边分离，由 $z\le t$ 都得 $w\ge d(z)$。
+
+\st{若 $C\to B$}由 $h_B(-n_C)\le0$ 得 $g(z)\tan w\le z$。若 $z>0$，则 $w\le z/g(z)<\min(10z,0.32)$，矛盾。
+
+\st{若 $B\to C$}因 $C$ 的短端是 $q(-H,1/2)$，方向 $-n_B$ 从 $n_C$ 向长端偏 $w$。长端离垂足 $1-q$，故 $(1-q)\sin w\le z$。由 $\sin w\ge 2w/\pi$ 得 $w\le2z$，若 $z>0$，因 $2z\le 2t<0.32$，仍与 $w\ge d(z)$ 矛盾。
+
+两种情况都只能 $z=w=0$。此时 $n_B$ 和 $n_C$ 反向。$A,B$ 的夹角为 $120\degx$，所以 $A\to B$，且 (1) 在 $60\degx$ 处取等，$B$ 的短端也与圆心相距 $q$，并与 $C$ 的短端同向。两块共用整条边。$A$ 的对顶点在圆周上，底边中点必是垂足。转回第一页的坐标，恰好得到图中的摆法。若还能摆入第四块，则每三块中恰有一块参数为 $t$，而每块属于三个三元组，这要求 $3$ 整除 $4$，不可能。\hfill$\square$
+
+\hd{问题出处与复核范围}
+{\small
+\href{https://erich-friedman.github.io/packing/triincir/}{Erich Friedman，Triangles in Circles，第 3 项}给出 1997 年的摆法。
+\href{https://www.mathelounge.de/1036652/drei-dreiecke-in-einem-kreis/}{Mathelounge 于 2023 年的公开讨论}追问该摆法的最优性。
+\href{https://minmaxarena.com/en/problems/triangles-in-disc}{MinMax Arena P84} 与
+\href{https://github.com/Darkstorme697/PackingArena-Verify/blob/main/data/records/triincir/3.json}{Packing Arena 的原始记录}在 2027 年 1 月 1 日查询时均未列出本例最优性证明。
+
+本文由 OpenAI Codex 推导并交叉检查，未经过独立同行评审。检索不能排除已有等价证明。所有有限小数均作精确有理数使用。数值不等式可由 $0.86602<H<0.86603$、$0.10102<q<0.10103$ 直接核对。}
+\end{document}

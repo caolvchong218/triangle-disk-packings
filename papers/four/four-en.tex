@@ -1,0 +1,282 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,top=23mm,bottom=23mm,headheight=15pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,mathtools,booktabs,fancyhdr,tikz}
+\usepackage{newtxtext,newtxmath}
+\usetikzlibrary{arrows.meta,calc}
+\definecolor{ink}{HTML}{19344A}
+\definecolor{aqua}{HTML}{007C7A}
+\definecolor{amber}{HTML}{B05720}
+\definecolor{slate}{HTML}{4E6475}
+\definecolor{blue}{HTML}{305E9B}
+\definecolor{pale}{HTML}{E9F5F3}
+\usepackage[colorlinks,urlcolor=blue,linkcolor=aqua,bookmarksopen=true]{hyperref}
+\pdfstringdefDisableCommands{\def\quad{ }}
+\hypersetup{pdftitle={The smallest disk containing four unit equilateral triangles},pdfauthor={OpenAI Codex},pdfsubject={Discrete geometry and optimal packing}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{slate}\sffamily Discrete geometry\quad / \quad Triangles in a disk}
+\fancyhead[R]{\small\color{slate}\sffamily Proof draft\quad 1 January 2027}
+\fancyfoot[L]{\small\color{slate}\sffamily OpenAI Codex\enspace$\cdot$\enspace Four unit equilateral triangles}
+\fancyfoot[R]{\small\color{slate}\sffamily\thepage\quad / \quad \pageref*{lastpage}}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\linespread{1.055}\raggedbottom
+\newcommand{\hd}[1]{\par\vspace{4pt}{\color{aqua}\large\bfseries #1}\par}
+\newcommand{\st}[1]{\par{\color{ink}\bfseries #1}\enspace}
+\newcommand{\thetitle}[2]{\pdfbookmark[1]{#2}{#1}{\fontsize{19}{23}\selectfont\bfseries\color{ink}#2}\par\vspace{3pt}}
+\newcommand{\dg}{^{\circ}}
+\newcommand{\half}{\tfrac12}
+\newcommand{\ang}{\mathop{\rm ang}}
+\newcommand{\figpack}{%
+\begin{tikzpicture}[scale=3.77,line cap=round,line join=round,every node/.style={font=\small,inner sep=1.3pt}]
+\pgfmathsetmacro{\ww}{.13229695665527}
+\pgfmathsetmacro{\hh}{sqrt(3)/2}
+\pgfmathsetmacro{\rr}{\hh*(1+\ww)}
+\pgfmathsetmacro{\qq}{\ww*(1-\ww)/(3-\ww)}
+\pgfmathsetmacro{\uu}{\hh*\qq}
+\pgfmathsetmacro{\ttt}{\hh*\ww}
+\pgfmathsetmacro{\vv}{\ww/2-\qq}
+\coordinate (P) at (\uu,-\qq/2);
+\coordinate (Q) at (\uu-\hh,.5-\qq/2);
+\coordinate (C) at (\uu,1-\qq/2);
+\coordinate (D) at (\uu-\hh,-.5-\qq/2);
+\coordinate (A) at (\rr,0);
+\coordinate (B) at (\ttt,\vv-1);
+\draw[ink,line width=.8pt] (0,0) circle (\rr);
+\draw[blue!85!ink,fill=blue!10,line width=.75pt] (\ttt,.5)--(\ttt,-.5)--(A)--cycle;
+\draw[amber,fill=amber!12,line width=.75pt] (\ttt,\vv)--(\ttt-\hh,\vv-.5)--(B)--cycle;
+\draw[aqua,fill=aqua!8,line width=.75pt] (P)--(Q)--(C)--cycle;
+\draw[aqua,fill=aqua!17,line width=.75pt] (P)--(Q)--(D)--cycle;
+\draw[ink,line width=.5pt] (P)--(Q);
+\foreach \X in {A,B,C,D} {\fill[amber] (\X) circle (.017);}
+\foreach \X in {P,Q} {\fill[ink] (\X) circle (.012);}
+\fill[ink] (0,0) circle (.012);
+\draw[slate,thin] (0,0)--(-.13,-.005) node[left,ink] {$O$};
+\node[below right=2.5pt,yshift=-3.5pt] at (Q) {$Q$};
+\draw[slate,thin] (P)--(-.045,.115) node[above,ink] {$P$};
+\node[blue] at (.41,0) {$A$};
+\node[amber] at (-.18,-.48) {$B$};
+\node[aqua!85!ink] at (-.255,.49) {$C$};
+\node[aqua!85!ink] at (-.54,-.035) {$D$};
+\end{tikzpicture}}
+\begin{document}\color{ink}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\thetitle{result}{The smallest disk containing four unit equilateral triangles}
+Four equilateral triangles, each of side one, may translate and rotate independently. Their interiors must be disjoint and their boundaries may touch.
+\begin{center}
+\begin{minipage}[c]{.48\linewidth}
+\centering\figpack
+\end{minipage}\hfill
+\begin{minipage}[c]{.48\linewidth}
+\textbf{\large\color{aqua}Theorem.}\quad The least disk radius is
+\[
+ \boxed{R=\frac{\sqrt3}{2}(1+w)}
+\]
+where $w$ is the unique root in $(.13,.14)$ of
+\[
+ w^4+30w^2-72w+9=0.
+\]
+In particular $R=0.980597929091\ldots$.
+
+\smallskip
+\small\color{slate}The four marked vertices lie on the circle. The two triangles on the left share the segment $PQ$, which contains the center $O$. The drawing uses the coordinates below.
+\end{minipage}
+\end{center}
+\vspace{-2mm}
+\hd{1\quad A packing at the claimed radius}
+Put $H=\sqrt3/2$, the altitude of a unit equilateral triangle, and define
+\[
+ t=Hw,\quad q=\frac{w(1-w)}{3-w},\quad u=Hq,\quad p_*=w-q/2,\quad v=w/2-q.
+\]
+The quartic decreases on $(.13,.14)$ and direct substitution brackets its zero between $.13229695665526$ and $.13229695665528$. Thus $0<u<t$ and $q,p_*\in(0,1/2)$. By expanding the numerators,
+\[
+ 4(q^2-q+1)-3(1+w)^2=\frac{w^4+30w^2-72w+9}{(3-w)^2},
+ \qquad (1-2p_*)^2=1-10q+q^2.
+\]
+Consequently
+\[
+ R^2=H^2+(1/2-q)^2=(H+u)^2+(1/2-p_*)^2,\qquad t=u/2+Hp_*.
+ \tag{1}
+\]
+With $P=(u,-q/2)$ and $Q=(u-H,1/2-q/2)$, take the following vertices.
+\[
+\begin{array}{c@{\qquad}lll}
+ A&(t,1/2)&(t,-1/2)&(R,0)\\
+ B&(t,v)&(t-H,v-1/2)&(t,v-1)\\
+ C&P&Q&(u,1-q/2)\\
+ D&P&Q&(u-H,-1/2-q/2)
+\end{array}
+\]
+All sides have length one. The line $X=t$ separates $A$ from the other three triangles. The line $-X/2+HY=-u$ separates $B$ from $C,D$, which lie on opposite sides of $PQ$. The last vertex of each row has squared norm $R^2$ by (1), using $v=-Hu+p_*/2$. The other vertices lie inside the disk by direct substitution.
+
+\hd{How the lower bound works}
+The position of each triangle relative to the disk center singles out a side unless the triangle surrounds that center. Close pairs of side normals must occur in a particular order. We first exclude a cycle of four exterior triangles, then use the same order to exclude three exterior triangles around a fourth containing the center.
+\vfill
+{\small\color{slate}Erich Friedman recorded this arrangement in 1997. The argument below proves optimality. Sources and the scope of the claim appear on the last page.}
+\newpage
+\thetitle{geometry}{2\quad What the boundary forces on a single triangle}
+Assume for a contradiction that all four triangles lie in a disk of radius strictly less than $R$. Center it at $O=(0,0)$. All vertices then have norm strictly less than $R$. Numerical bounds written as finite decimals are rational inequalities. We use radians in linear estimates and mark degrees by $\dg$.
+\hd{Supports and separating sides}
+For a unit vector $d$, let $h_T(d)=\max_{Z\in T}d\cdot Z$. The three supports at the outward side normals of a triangle sum to $H$, since the normals sum to zero and the inradius is $H/3$.
+
+Two triangles $T,S$ with disjoint interiors admit a separating line along a side of one of them. Indeed, weak separation of the two open interiors places the difference polygon $T-S$ in a closed half-plane whose boundary contains the origin. Hence the origin lies outside the interior of $T-S$. At least one edge half-plane of this polygon has the origin on or beyond its boundary. Its outward normal $d$ satisfies $h_T(d)+h_S(-d)\le0$. At least one of the two supporting faces is a side, since the difference of two singletons cannot be an edge. We will distinguish which triangle supplies this separating side.
+\hd{Triangles with the center outside or on the boundary}
+Call $T$ \emph{exterior} if $O$ does not lie strictly inside it. Choose a side normal $n$ with $h_T(n)=-x\le0$. We call $x$ the depth. In the frame $(n,e)$, where $e$ is $n$ rotated counterclockwise by $90\dg$, the opposite vertex is $(-H-x,z)$ and the side endpoints are $(-x,z\pm1/2)$.
+
+\begin{minipage}[c]{.62\linewidth}
+For $-u\le s\le t$ define
+\[
+ g(s)=\tfrac12-\sqrt{R^2-(H+s)^2},\qquad
+ f(s)=s/2+H g(s).
+\]
+By (1), $g(0)=q$, $f(0)=u$ and $f(u)=t$. The bound on the opposite vertex implies
+\[
+ 0\le x<t,\qquad p:=1/2-|z|>g(x)>0.
+\]
+The perpendicular foot lies inside the side. The distances to its endpoints are $p$ and $1-p$. The other two side supports are $s_0=x/2+Hp> f(x)$ and $x/2+H(1-p)\ge H/2$.
+\end{minipage}\hfill
+\begin{minipage}[c]{.35\linewidth}\centering
+\begin{tikzpicture}[scale=4.08,>=Stealth,font=\small,line cap=round,line join=round]
+\coordinate (V) at (-.95,.25);\coordinate (L) at (-.084,-.25);\coordinate (U) at (-.084,.75);
+\draw[aqua,fill=pale,thick] (V)--(U)--(L)--cycle;
+\draw[slate,->] (-1.03,0)--(.19,0) node[right] {$n$};
+\draw[slate,->] (0,-.32)--(0,.85) node[above] {$e$};
+\draw[slate,dashed] (V)--(-.084,.25);
+\draw[amber,{Bar}-{Bar}] (-.15,0)--node[midway,left] {$p$}(-.15,-.25);
+\draw[ink,thick] (-.084,0)--(-.084,.75);
+\fill (0,0) circle (.012) node[below right] {$O$};
+\fill (-.084,0) circle (.012) node[above left] {$F$};
+\node[left] at (V) {$V$};
+\node[above left] at (U) {$U$};
+\node[below left] at (L) {$L$};
+\end{tikzpicture}
+\par{\footnotesize\color{slate}Here $OF=x$, $FL=p$ and $FU=1-p$.}
+\end{minipage}
+
+Thus $n$ is the unique \emph{principal normal}. Every support is at least $-x$ since $(-x,0)$ lies on the side. The side of support $s_0$ is called secondary when $p<1/2$. Its normal is $120\dg$ from $n$ toward the shorter endpoint. A support of at least $H/2$ cannot separate two exteriors because $H/2>t$.
+\hd{Bounds used below}
+Substitution of the bracket for $w$ gives
+\[
+\begin{gathered}
+ .11457<t<.11458,\quad .04002<q<.04004,\quad .03466<u<.03468,\\
+ .11226<g(u)<.11230,\quad 2.12<f'(0)=1/2+H^2/(1/2-q)<2.14.
+\end{gathered}
+\]
+The function $g$ is increasing and convex, as $g'(x)=(H+x)/\sqrt{R^2-(H+x)^2}$ is positive and increasing for $-u\le x<t$. Convexity of $f$ gives $f(x)-x\ge u+1.12x$ for $0\le x<t$, and $f(.056)-.056>t$ by squaring. We also use
+\[
+ x-u<.20g(x),\qquad x<.34g(x). \tag{2}
+\]
+Indeed $x-\lambda g(x)\le R\sqrt{1+\lambda^2}-H-\lambda/2$ by Cauchy--Schwarz. Substitute $\lambda=.20,.34$.
+\newpage
+\thetitle{arrows}{3\quad The order of two nearby exterior normals}
+Write $\gamma$ for the smaller angle between two principal normals. When $\gamma<120\dg$, direct an arrow from the smaller depth $x$ to the larger $y$. The following argument shows the depths are distinct. For the shorter tangent length $p$ at the tail of the arrow, we claim
+\[
+ \boxed{x<.056,\quad p<.165,\quad y>u+1.12x,\quad
+ \gamma>48\dg,\quad \gamma\le85\dg\ \Longrightarrow\ x<u.} \tag{3}
+\]
+If the arrow turns counterclockwise, the shorter endpoint at its tail lies in the negative tangent direction $-e$ from the foot $F$, and conversely. In particular, arrows cannot leave a normal in both cyclic directions.
+\hd{A secondary side separates the pair}
+Let the depth of its owner be $x$. We have $f(x)<s_0\le y<t$, hence $x<u$ and $p<t/H<.165$. Let $\delta$ be the angle from the opposite of the separating normal to the other principal normal, taken in $[0,180\dg]$. The other triangle's two endpoints give
+\[
+ y\cos\delta\ge s_0+g(y)\sin\delta,
+ \qquad \delta<90\dg,\qquad \tan\delta\le(y-s_0)/g(y)<.20.
+\]
+The last step uses (2). Thus $\delta<12\dg$. The opposite of the secondary normal is $60\dg$ from the principal normal on the side away from the shorter endpoint. This proves the stated orientation and $48\dg<\gamma<72\dg$. In particular no secondary separator is possible at any larger gap, even without first assuming $\gamma<120\dg$.
+\hd{A principal side separates the pair}
+Let the owner have depth $y$. The triangle of depth $x$ must have support at most $y$ in the direction opposite the owner's normal. Relative to its own principal normal the test direction has angle $\theta=180\dg-\gamma$. If $60\dg\le\theta\le120\dg$, the endpoint in that tangent direction yields
+\[
+ y\ge -x\cos\theta+p\sin\theta\ge Hp-x/2>f(x)-x.
+\]
+A longer endpoint in that direction would give at least $H/2-t/2>t$. If $\theta\ge120\dg$, use the opposite vertex instead to obtain
+\[
+ y\ge -(H+x)\cos\theta-(1/2-p)\sin\theta\ge s_0>f(x).
+\]
+If the direction were toward the longer endpoint, the opposite vertex would give at least $H/2$. This proves the orientation, since negating the other normal reverses the sign of its tangent component. The estimates give $y>u+1.12x$, $x<.056$ and $p<(t+.028)/H<.165$.
+
+For $\gamma\le58\dg$ the second estimate improves to $y\ge H\cos58\dg-(1/2-q)\sin58\dg>.068$. At $\gamma\le48\dg$ the same expression with $48\dg$ exceeds $t$. If $x\ge u$ and $60\dg\le\gamma\le85\dg$, we also have $y\ge u\cos\gamma+g(u)\sin\gamma$. This concave function has endpoint values $t$ and a number greater than $.1148>t$. This finishes (3). The proof also gives $y>u$ at $\gamma=120\dg$ when $y$ is the depth supplying the principal side.
+\hd{Two consecutive arrows in the same cyclic direction}
+For a path $L\to M\to B$ let $m$ be the middle depth. By (3), $u<m<.056$, and the initial depth is below $.02$ because $u+1.12\cdot.02>.056$. The second gap exceeds $85\dg$. The first gap must exceed $58\dg$. Otherwise a principal separator would give $m>.068$. For a secondary separator the test direction is $60\dg$ along the path from $L$, hence at least $2\dg$ beyond $M$, toward its longer endpoint by the arrow $M\to B$. This gives $m\ge s_0+.835\sin2\dg>.056$. Therefore
+\[
+ \text{a two-edge path spans more than }143\dg. \tag{4}
+\]
+Three consecutive arrows are impossible. Both middle depths would lie in $(u,.056)$, but (3) forces the second to exceed $2.12u>.056$.
+\newpage
+\thetitle{outside}{4\quad Four exterior triangles are impossible}
+Order the principal normals cyclically. Every successive gap exceeds $48\dg$. At least one gap is $\ge120\dg$, since otherwise a minimum-depth normal would have outgoing arrows in both directions. At most two gaps can be $\ge120\dg$. Call these gaps large.
+
+\st{Observation.}If a large gap has an arrow issuing from each endpoint along the other incident gap, then it exceeds $170\dg$. Otherwise only a principal separator is possible. Either test sees the other triangle's longer endpoint at an angle between $10\dg$ and $60\dg$ to its principal normal. The support is at least $.835\sin10\dg-.056>.056$, while the testing depth is smaller than $.056$.
+\begin{center}
+\begin{tikzpicture}[>=Stealth,thick,font=\small]
+\foreach \k in {0,1,2}{
+\begin{scope}[xshift=\k*4.85cm]
+\coordinate (L) at (0,0);\coordinate (M) at (1.25,0);\coordinate (N) at (2.5,0);\coordinate (K) at (3.75,0);
+\foreach \X in {L,M,N,K}{\fill[ink] (\X) circle (1.7pt);}
+\draw[amber,line width=1.1pt] (K) to[out=65,in=115,looseness=.75] (L);
+\draw[aqua,->,shorten >=4pt,shorten <=4pt] (L)--(M);
+\ifnum\k=0
+\draw[aqua,->,shorten >=4pt,shorten <=4pt] (M)--(N);
+\draw[aqua,->,shorten >=4pt,shorten <=4pt] (K)--(N);
+\node[below=4pt] at (1.875,0) {One large gap};
+\else
+\draw[amber,line width=1.1pt] (M)--(N);
+\ifnum\k=1
+\draw[aqua,->,shorten >=4pt,shorten <=4pt] (K)--(N);
+\node[below=4pt] at (1.875,0) {Opposite directions};
+\else
+\draw[aqua,->,shorten >=4pt,shorten <=4pt] (N)--(K);
+\node[below=4pt] at (1.875,0) {Same direction};
+\fi\fi
+\end{scope}}
+\end{tikzpicture}
+\par{\small\color{slate}Cyclic order diagrams. Orange links mark large gaps. Arrow lengths do not encode angles.}
+\end{center}
+\st{One large gap.}The other three arrows point toward a single peak, since two arrows cannot leave one vertex. The peak is internal by the three-edge exclusion. The observation and (4) give a total angle greater than $170\dg+143\dg+48\dg=361\dg$.
+
+\st{Two large gaps.}Both remaining gaps are below $72\dg$, so each joins a depth below $u$ to one above $u$. If these short gaps are adjacent, their common vertex must receive both arrows. The outer endpoints then have depths below $u$ and separation at most $120\dg$, contradicting the pair rule including its endpoint case.
+
+For disjoint short gaps with arrows in opposite cyclic directions, one large gap has arrows issuing from both ends. The total would exceed $170\dg+120\dg+2\cdot48\dg>360\dg$.
+
+If the arrows run in the same cyclic direction, each large gap joins a higher depth $y>u$ to a lower $x<u$ whose arrow points away from this gap. Both large gaps exceed $140\dg$. Indeed, for a gap in $[120\dg,140\dg]$ the principal test toward the lower triangle's longer endpoint sees at least $.835\sin40\dg-.056>t$. The opposite principal test gives a support at least
+\[
+ g(y)\sin40\dg-y\cos40\dg\ge g(u)\sin40\dg-u\cos40\dg>u
+\]
+because $g'(0)>1.8$ and the expression increases with $y$. This excludes both tests. The total angle would exceed $2\cdot140\dg+2\cdot48\dg>360\dg$.
+\hd{When one triangle contains the center}
+At most one triangle $I$ contains $O$ strictly. Write its positive side supports as $a,b,c$, with $c$ largest, and the normals as $n_a,n_b,n_c$. Each exterior depth $x$ is positive. Indeed, if $I$ supplies a separating side its support is positive and at most $x$. Otherwise the exterior uses its principal side and $0<h_I(-n)\le x$.
+In the $120\dg$ sector between consecutive normals $n_a,n_b$, the shared vertex gives
+\[
+ h_I(d)=\frac{a\sin(120\dg-\delta)+b\sin\delta}{H},
+ \qquad \delta=\ang(n_a,d).
+\]
+The same formula holds for the other two sectors. The coefficients sum to at least one, so $\min(a,b,c)\le x<t$ and $c\ge(H-t)/2>.375$.
+\newpage
+\thetitle{inside}{5\quad Bounding the span of the three exterior normals}
+\hd{The initial span bound}
+Reflect each exterior normal through $O$, replacing $n$ by $-n$. All three reflected normals lie in the sector from $n_a$ to $n_b$ away from $n_c$, extended by less than $19\dg$ on each side. If $I$ supplies the separator, it uses $n_a$ or $n_b$ and the deviation from that normal satisfies $\tan\delta\le x/g(x)<.34<\tan19\dg$. If the exterior supplies it, a deviation outside the sector toward $n_c$ has $c\sin\delta/H\le x<t$, giving $\delta<16\dg$ since $0\le\delta\le120\dg$.
+
+Thus the span $\gamma$ is below $158\dg$. Each consecutive gap is below $120\dg$ since the other exceeds $48\dg$. The arrows either form a path or meet at the middle. For an endpoint pointing toward the middle, an outward deviation from the sector tests the longer endpoint when $I$ supplies the separator. Indeed, if the arrow goes counterclockwise, the nearby normal of $I$ is counterclockwise from the reflected normal. Negating both leaves that turn unchanged. The test therefore uses the longer tangent by (3). The reverse orientation follows by reflection. For such an outward deviation we have
+\[
+ \tan\delta\le x/.835\quad\text{if $I$ supplies the side},\qquad
+ \sin\delta\le Hx/.375\quad\text{otherwise}.
+\]
+For a path the initial endpoint has $x<.02$, hence outward deviation below $3\dg$. This gives $\gamma<120\dg+3\dg+19\dg=142\dg$, contrary to (4).
+\hd{Two arrows meeting at the middle}
+The endpoint depths $x,y$ are below $.056$, so their outward deviations are below $8\dg$. If either depth is $\ge u$, its gap exceeds $85\dg$, giving $\gamma>133\dg$. If both depths are below $u$, their mutual separation exceeds $120\dg$ by (3) and its endpoint case. Thus $\gamma>120\dg$ in either event. If either reflected endpoint were $8\dg$ or more inside the sector, even the opposite outward deviation would leave $\gamma<120\dg$. Thus both are within $8\dg$ of their respective normals $n_a,n_b$. Hence $a\le x$ and $b\le y$ by the support formula or the side test, and $c\ge H-.112>.75$.
+
+For an outward deviation at the first endpoint, the test from $I$ gives $x\cos\delta\ge a+.835\sin\delta$. The exterior test gives $x\ge a+c\sin\delta/H$ since $\sin(120\dg-\delta)\ge H$. Using $\sin\delta\ge.99\delta$ for $\delta\le8\dg$ gives $\delta\le1.3(x-a)$ in either case. Similarly the other outward deviation is at most $1.3(y-b)$. Consequently
+\[
+ 0<\varepsilon:=\gamma-120\dg\le1.3(x-a+y-b)<1.3\cdot.112<9\dg.
+\]
+This rules out $\gamma>133\dg$, so both depths are below $u$. Only a principal separator is possible. Interchange the endpoints if needed so that its owner has depth $x$. In the frame of $n_b$ the opposite vertex of $I$ has coordinates $(b-H,z)$ with $|z|<1/2-g(-b)$. Therefore $a\ge -b/2+Hg(-b)=f(-b)\ge u-2.14b$ by convexity. Since $x<u$ and $b\le y$, we obtain $\varepsilon\le1.3(y+1.14b)\le1.3\cdot2.14y$. Testing the other exterior at angle $60\dg-\varepsilon$ gives
+\[
+ x\ge g(y)\sin(60\dg-\varepsilon)-y\cos(60\dg-\varepsilon)
+ \ge u+1.12y-.15\varepsilon>u,
+\]
+since the angular derivative has absolute value at most $g(u)+u<.15$. This contradiction proves the theorem.\hfill$\square$
+\hd{Checking the numerical inequalities}
+All comparisons with fixed angles can be verified by reducing to $[0,\pi/4]$, then using $3.14159<\pi<3.14160$ and the alternating Taylor bounds through degrees 5 and 7 for sine and 4 and 6 for cosine. For example $u\cos85\dg+g(u)\sin85\dg>.03466\sin5\dg+.11226\cos5\dg>.1148$.
+\vfill
+{\footnotesize\color{slate}
+\textbf{Sources and scope.} \href{https://erich-friedman.github.io/packing/triincir/}{Erich Friedman, Triangles in Circles, item 4} records the 1997 construction. \href{https://onlinejudge.org/external/104/p10481.pdf}{UVa 10481} uses this layout. Earlier solution equations give the same quartic. See the accompanying literature review. The \href{https://github.com/Darkstorme697/PackingArena-Verify/blob/main/data/records/triincir/4.json}{Packing Arena record} credits Yanis Gomes for numerical coordinates. No earlier optimality proof was found in the sources searched by 1 January 2027. This OpenAI Codex proof draft has not been peer reviewed. Priority remains unverified.}
+\label{lastpage}
+\end{document}

@@ -1,0 +1,166 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=23mm,bottom=24mm,headheight=14pt,headsep=7mm,footskip=11mm]{geometry}
+\usepackage{amsthm,amsmath,amssymb,fancyhdr}
+\input{figures.tex}
+\usepackage[colorlinks,urlcolor=blue,linkcolor=blue,pdfauthor={OpenAI Codex},
+pdftitle={Three unit equilateral triangles in a disk}]{hyperref}
+\newcommand{\head}[1]{\par\medskip{\large\color{aqua}\bfseries #1}\par\smallskip}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{slate}Three unit equilateral triangles in a disk}
+\fancyhead[R]{\small\color{slate}Research draft\quad 1 January 2027}
+\fancyfoot[C]{\small\color{slate}\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.2pt}
+\newcommand{\ang}{\mathop{\mathrm{ang}}}
+\newcommand{\D}{^{\circ}}
+\newcommand{\g}{g}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\begin{document}
+\color{ink}
+{\LARGE\bfseries Three unit equilateral triangles in a disk}\par
+\smallskip
+\textbf{Theorem.} The least radius of a closed disk containing three equilateral triangles of side one with pairwise disjoint interiors, allowing independent rotations, is
+\[
+   R=3(\sqrt3-\sqrt2)=0.953511735587\ldots .
+\]
+Up to orthogonal transformations about the center and relabeling, the packing at this radius is unique. The disk has capacity three.
+
+Erich Friedman's packing table [1] attributes the construction to 1997. The question of proving optimality was raised explicitly in [2]. The proof below works in the closed disk of radius $R$ throughout. It forces three boundary contacts without postulating any contacts or symmetries in advance.
+
+\begin{center}\packing{3.55}\end{center}
+\textbf{Construction.} Write $H=\sqrt3/2$, $q=5-2\sqrt6$ and $t=Hq$, so $R=H+t$. Place triangle $A$ at $W=(0,R)$ and $(\pm1/2,t)$. Set
+\[
+ P=(-q/2,t),\quad Q=((1-q)/2,t-H),\quad U=P+(1,0),\quad V=Q-(1,0).
+\]
+The other two triangles $B=PQV$ and $C=PQU$ form a rhombus below $A$.
+The shared side $PQ$ passes through the origin $O$. The relation $q^2-10q+1=0$ gives
+\[
+ |W|^2=H^2(1+q)^2=1-q+q^2=|U|^2=|V|^2.
+\]
+The other vertex norms are $q,1-q$ and $\sqrt{1/4+t^2}$, all smaller than $R$.
+
+\head{1.\quad Separating directions}
+For each triangle $T$ write $h_T(u)=\max_{X\in T}X\cdot u$ for unit $u$. A side normal is always outward. Some side of one of any two triangles with disjoint interiors separates them, allowing equality. Indeed $O$ is outside or on the boundary of their Minkowski difference, hence lies in an exterior closed half-plane of one of its edges. At least one summand exposes an edge in that direction. Thus, after ordering the triangles, $h_E(u)+h_F(-u)\le0$ for a side normal $u$ of $E$.
+
+The three side supports sum to $H$. Between successive normals at angular offsets $0$ and $120\D$, with side supports $a,b$, the common vertex gives the support
+\[
+ \frac{a\sin(120\D-\theta)+b\sin\theta}{H},\quad 0\le\theta\le120\D. \tag{1}
+\]
+The two coefficients are nonnegative and sum to at least one. Angles without degree signs are in radians. We use the shorter angular distance on the circle.
+\newpage
+\head{2.\quad An angular gap for a pair of outer triangles}
+Call a triangle \emph{outer} if $O$ is not in its interior. Choose a side normal $n$ of support $-x\le0$. We call $x$ its depth. The opposite vertex has normal coordinate $-H-x$, so $0\le x\le t$.
+\begin{center}
+\begin{minipage}{.31\linewidth}\centering\basefig\end{minipage}\hfill
+\begin{minipage}{.66\linewidth}
+Let $D$ be the perpendicular foot from $O$ on the side line, $M$ the midpoint, and $Z$ the opposite vertex. Then $DM\le\sqrt{R^2-(H+x)^2}$. Thus both endpoints extend from $D$ in opposite tangential directions by at least
+\[
+ g(x)=\tfrac12-\sqrt{R^2-(H+x)^2},\qquad g(0)=q.
+\]
+In particular, for $\theta=\ang(n,u)$,
+\[
+ h_T(u)\ge -x\cos\theta+g(x)\sin\theta. \tag{2}
+\]
+\end{minipage}
+\end{center}
+Extend $g$ by this formula to $[-t,t]$. For $0\le x\le t$ we will use
+\[
+ g(x)\ge q+\tfrac{13}{6}x,\qquad
+ g(x)-\tfrac92 x\ge \tfrac12+\tfrac92 H-R\sqrt{1+(9/2)^2}>0. \tag{3}
+\]
+The first follows by convexity and $g'(0)=H/(1/2-q)>13/6$, the second by Cauchy--Schwarz. All numerical inequalities here follow, for instance, from $0.86602<H<0.86603$ and $0.10102<q<0.10103$, with terminating decimals interpreted as rationals.
+
+For $60\D\le\theta\le120\D$, (2) gives $h_T(u)\ge Hg(x)-x/2\ge t$. Equality requires $x=0$, $\theta\in\{60\D,120\D\}$, and tangential extent exactly $q$ on the corresponding side of $D$. For $\theta>120\D$ use (1) between the two other normals, which both have support at least $t$. The inequality is then strict. In particular $n$ is unique. In all directions $h_T\ge-x$, and a value $-t$ requires $x=t$ and direction $n$.
+
+Consider two outer triangles $E,F$ with normals $n_E,n_F$ and depths $x,y$. A separating side different from the chosen side can only have support $t$ and be opposed by support $-t$. This forces depths $0,t$ and $\ang(n_E,n_F)=60\D$. Call such a pair \emph{exceptional}. This includes separation along a principal normal for which the opposite support is attained at the other triangle's secondary normal of support $t$.
+
+In every other pair, called \emph{ordinary}, label the triangles so that $n_E$ separates them, written $E\to F$. Thus $h_F(-n_E)\le x\le t$. We claim
+\[
+ \ang(n_E,n_F)\ \ge\ 120\D+d(y),\qquad d(y)=\min\{10y,0.32\}. \tag{4}
+\]
+In particular, an ordinary angle of $120\D$ requires $y=0$, $x=t$.
+
+In fact $\theta=\ang(n_F,-n_E)\le60\D$, since the only other candidate $120\D$ is exceptional. Put $d=d(y)$. For $0\le d\le0.32$, $\sin d\le d$ and $\cos d\ge1-d^2/2$ give
+\[
+ \sin(\pi/3-d)\ge H-0.64d>0.661,\qquad
+ \cos(\pi/3-d)\le 0.78.
+\]
+At $\theta=\pi/3-d$, the right side of (2) for $F$ is therefore at least
+\[
+ t+y\big(0.661\cdot13/6-0.78-6.4q\big)\ \ge\ t,
+\]
+strictly if $y>0$. This expression in (2) increases with $\theta$ up to $\pi/3$, proving (4). When $\theta=60\D$ equality forces both $x=t$ and $y=0$.
+\newpage
+\head{3.\quad No triangle can contain the center in its interior}
+Suppose one triangle $I$ contains $O$ in its interior. Both others are outer with \emph{positive} depths $x,y$, since neither can meet $O$. They form an ordinary pair, which we label $E\to F$. Choose separating unit normals $u,v$ pointing from $I$ towards $E,F$ respectively. Set
+\[
+ 0<p=h_I(u)\le-h_E(-u)\le x,\qquad
+ 0<r=h_I(v)\le-h_F(-v)\le y.
+\]
+Put $\alpha=\ang(u,-n_E)$ and $\beta=\ang(v,-n_F)$. By (2),
+$p+g(x)\sin\alpha\le x\cos\alpha$, so $\alpha<\pi/2$. Dividing by $\cos\alpha$ gives $g(x)\alpha\le g(x)\tan\alpha\le x-p$. Likewise for $\beta$. Thus
+\[
+ \alpha\le\frac{x-p}{g(x)}\le\frac29,\qquad
+ \beta\le\frac{y-r}{g(y)}\le\frac29. \tag{5}
+\]
+In particular $\ang(u,v)\ge120\D+d(y)-\alpha-\beta$.
+
+\textbf{Matching the directions to two sides.}
+Let $a,b,c$ be the side supports of $I$, with $c$ largest. They are positive, and the smallest is at most $p$ by (1), so $c\ge(H-t)/2$. Put the normals for $a,b$ at the ends of a $120\D$ arc. Both directions $u,v$ lie on this arc extended at either end by $0.21$. Indeed, an excursion $e$ toward the remaining normal satisfies $c\sin e/H\le t$ by (1), hence $\sin e\le Ht/c<0.2$ and $e<0.21$ since $0\le e\le120\D$.
+
+The extended arc has length less than $\pi$. As the two directions are separated by at least $120\D-4/9$, they lie within $4/9+0.21<60\D$ of opposite ends of the original arc. Match $a$ to $u$ and $b$ to $v$. In (1) the coefficient of the matched support is at least one, so $a\le p$ and $b\le r$. Now $c\ge H-2t$. An outward excursion $e$ increases the matched support by at least $c\sin e/H\ge e/2$. It follows that
+\[
+ \ang(u,v)\le120\D+2(p-a)+2(r-b).
+\]
+Combining the two angular bounds and using (5) and $g\le1/2$ gives
+\[
+ d(y)\le \frac{x-a}{g(x)}+\frac{y-b}{g(y)}. \tag{6}
+\]
+
+\textbf{Two bounds that contradict (6).}
+In coordinates where the two side lines of $I$ are $Y=b$ and $HX-Y/2=a$, the common vertex has abscissa $(2a+b)/\sqrt3$. The opposite vertex to the first side has ordinate $b-H$ and abscissa $(2a+b)/\sqrt3-1/2$. Hence
+\[
+ (2a+b)/\sqrt3\ge g(-b)\ge q-g'(0)b.
+\]
+Since $Hg'(0)<2$, we get $a+5b/2\ge t$, and by interchange $b+5a/2\ge t$. Thus $a+b\ge4t/7$. The first term of (6) is at most $(2/9)(1-a/t)$ by (3) and $a\le x\le t$. Bounding the second term likewise, or using $g(y)\ge q$, we bound their sum above in two ways:
+\[
+ \frac29\left(2-\frac{a+b}{t}\right)\le\frac{20}{63}<0.32,
+ \qquad
+ \frac{2(t-a)}{9t}+\frac{y-b}{q}
+ \le\frac{5b}{9t}+\frac{y-b}{q}<10y.
+\]
+Both defining alternatives for $d(y)$ are impossible.
+\newpage
+\head{4.\quad Rigidity and capacity}
+All three triangles are outer. If all pairs were ordinary, their three normals would have to be equally spaced by (4). Every pair would then have depths $0,t$ in some order, impossible for three triangles. Thus there is an exceptional pair $A,C$, of depths $t,0$ respectively. The vertex of $A$ opposite its chosen side already has normal coordinate $-H-t=-R$. In particular, no packing fits in a smaller concentric disk. Translating the disk center to the origin was arbitrary, so this proves optimality.
+
+\begin{center}
+\begin{minipage}{.58\linewidth}
+Rotate and reflect so that $n_A,n_C$ have arguments $0\D,60\D$. The secondary normal of $C$ of support $t$ points at $180\D$. The short endpoint is $q(-H,1/2)$, since $(-H,1/2)\cdot(-n_A)=H$.
+
+Write $z$ for the depth of the remaining triangle $B$. If $B,C$ were exceptional, $n_B$ would coincide with $n_A$, which is impossible. If $A,B$ were exceptional, $B,C$ would both have depth zero with angle at most $120\D$, also impossible.
+\end{minipage}\hfill\begin{minipage}{.39\linewidth}\centering\normalsfig\end{minipage}
+\end{center}
+
+Both remaining pairs are ordinary. Thus the argument of $n_B$ lies in $[180\D,240\D]$, say $240\D-w$. By (4) applied to $A,B$ in either order, $w\ge d(z)$ since $z\le t$.
+
+\textbf{If $C\to B$,} then $h_B(-n_C)\le0$, so (2) gives $g(z)\tan w\le z$. For $z>0$, this implies $w\le z/g(z)<\min(10z,0.32)$ by (3) and $q>0.1$, a contradiction.
+
+\textbf{If $B\to C$,} then $-n_B$ is at angle $w$ from $n_C$ toward the long end of the chosen side of $C$. Consequently $(1-q)\sin w\le z$. As $\sin w\ge2w/\pi$, we have $w\le2z$. For $z>0$ this gives $w<d(z)$ since $2t<0.32$, again impossible.
+
+Thus $z=w=0$. Now $n_B=-n_C$, and the ordinary angle between $A$ and $B$ is $120\D$, so $A\to B$. Equality in (2) at $60\D$ forces the short endpoint of $B$ to lie at distance $q$ from $O$, on the same ray as the short endpoint of $C$ since both maximize the projection along $-n_A$. The chosen sides of $B,C$ therefore coincide in full. The opposite vertex of $A$ lies on the circle along $-n_A$, so its base midpoint is fixed as well. This recovers the displayed packing up to the stated symmetries.
+
+Finally, every triple has exactly one depth-$t$ member. In a packing of four triangles the four triples would therefore count four such incidences, but each depth-$t$ triangle belongs to three triples. This is impossible. \hfill$\square$
+
+\head{Sources and scope}
+{\small
+[1] Erich Friedman, \href{https://erich-friedman.github.io/packing/triincir/}{\emph{Triangles in Circles}}, entry 3, construction dated 1997.
+
+[2] Rumar, \href{https://www.mathelounge.de/1036652/drei-dreiecke-in-einem-kreis/}{\emph{Drei Dreiecke in einem Kreis}}, Mathelounge, October 9--10, 2023.
+
+[3] \href{https://minmaxarena.com/en/problems/triangles-in-disc}{MinMax Arena P84} and the \href{https://github.com/Darkstorme697/PackingArena-Verify/blob/main/data/records/triincir/3.json}{Packing Arena record for three triangles}, consulted January 1, 2027. Neither listed an optimality proof at the time of the search.
+
+\medskip
+\color{slate}This proof was generated and cross-checked by OpenAI Codex. It has not undergone external peer review. The literature search does not establish priority.}
+\end{document}

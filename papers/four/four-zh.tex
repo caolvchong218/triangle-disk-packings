@@ -1,0 +1,276 @@
+\documentclass[UTF8,11pt,a4paper,fontset=windows]{ctexart}
+\usepackage[margin=23mm,top=22mm,bottom=22mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,fancyhdr}
+\input{figures.tex}
+\usepackage[colorlinks,urlcolor=blue,linkcolor=aqua,bookmarksopen=true]{hyperref}
+\hypersetup{pdftitle={四个单位等边三角形的最小包围圆},pdfauthor={OpenAI Codex}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{slate}\sffamily 离散几何\quad / \quad 圆盘内的三角形}
+\fancyhead[R]{\small\color{slate}\sffamily 证明稿\quad 2027.01.01}
+\fancyfoot[L]{\small\color{slate}四个单位等边三角形的最小包围圆}
+\fancyfoot[R]{\small\color{slate}\thepage\quad / \quad 5}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4.6pt}
+\linespread{1.13}
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\newcommand{\hd}[1]{\par\vspace{5pt}{\color{aqua}\large\bfseries #1}\par}
+\newcommand{\st}[1]{\par\noindent{\color{ink}\bfseries #1}\enspace}
+\newcommand{\titlepagex}[2]{\pdfbookmark[1]{#2}{#1}{\fontsize{20}{27}\selectfont\bfseries\color{ink} #2}\par\vspace{2pt}}
+\newcommand{\ang}{\mathop{\rm ang}}
+\newcommand{\supp}{h}
+\newcommand{\degx}{^{\circ}}
+
+\begin{document}\color{ink}
+\titlepagex{start}{四个单位等边三角形的最小包围圆}
+每个三角形都可以独立旋转和平移。边长为 $1$，允许边界相碰，要求内部两两不交。
+
+\begin{minipage}[c]{.47\linewidth}
+\centering \begin{tikzpicture}[scale=3.77,line cap=round,line join=round,every node/.style={font=\small,inner sep=1.3pt}]
+\pgfmathsetmacro{\ww}{.13229695665527}
+\pgfmathsetmacro{\hh}{sqrt(3)/2}
+\pgfmathsetmacro{\rr}{\hh*(1+\ww)}
+\pgfmathsetmacro{\qq}{\ww*(1-\ww)/(3-\ww)}
+\pgfmathsetmacro{\uu}{\hh*\qq}
+\pgfmathsetmacro{\ttt}{\hh*\ww}
+\pgfmathsetmacro{\vv}{\ww/2-\qq}
+\coordinate (P) at (\uu,-\qq/2);
+\coordinate (Q) at (\uu-\hh,.5-\qq/2);
+\coordinate (C) at (\uu,1-\qq/2);
+\coordinate (D) at (\uu-\hh,-.5-\qq/2);
+\coordinate (A) at (\rr,0);
+\coordinate (B) at (\ttt,\vv-1);
+\draw[ink,line width=.8pt] (0,0) circle (\rr);
+\draw[blue!85!ink,fill=blue!10,line width=.75pt] (\ttt,.5)--(\ttt,-.5)--(A)--cycle;
+\draw[amber,fill=amber!12,line width=.75pt] (\ttt,\vv)--(\ttt-\hh,\vv-.5)--(B)--cycle;
+\draw[aqua,fill=aqua!8,line width=.75pt] (P)--(Q)--(C)--cycle;
+\draw[aqua,fill=aqua!17,line width=.75pt] (P)--(Q)--(D)--cycle;
+\draw[ink,line width=.5pt] (P)--(Q);
+\foreach \X in {A,B,C,D} {\fill[amber] (\X) circle (.017);}
+\foreach \X in {P,Q} {\fill[ink] (\X) circle (.012);}
+\fill[ink] (0,0) circle (.012);
+\draw[slate,thin] (0,0)--(-.13,-.005) node[left,ink] {$O$};
+\node[below right=2.5pt,yshift=-3.5pt] at (Q) {$Q$};
+\draw[slate,thin] (P)--(-.045,.115) node[above,ink] {$P$};
+\node[blue] at (.41,0) {$A$};
+\node[amber] at (-.18,-.48) {$B$};
+\node[aqua!85!ink] at (-.255,.49) {$C$};
+\node[aqua!85!ink] at (-.54,-.035) {$D$};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{.50\linewidth}
+{\large\bfseries\color{aqua}定理}\quad 圆盘的最小半径为
+\[
+ \boxed{R=\frac{\sqrt3}{2}(1+w)} ,
+\]
+其中 $w$ 是区间 $(0.13,0.14)$ 内下列方程的唯一实根
+\[
+ w^4+30w^2-72w+9=0.
+\]
+因此 $R=0.980597929091\ldots$。
+
+图中四个橙点恰在圆上。左边两块共用一整条边 $PQ$，圆心 $O$ 落在这条边上。以下先给出构造，再证明任何摆法都不能缩小半径。
+\end{minipage}
+
+\hd{给出四块的精确坐标}
+设 $H=\sqrt3/2$ 是三角形的高。用 $w$ 定义
+\[
+ t=Hw,\qquad q=\frac{w(1-w)}{3-w},\qquad u=Hq,\qquad
+ p_*=w-q/2,\qquad v=w/2-q .
+\]
+四次多项式在指定区间严格递减，代入有理数可得
+$0.13229695665526<w<0.13229695665528$。通分展开可核对
+\[
+ 4(q^2-q+1)-3(1+w)^2=\frac{w^4+30w^2-72w+9}{(3-w)^2},
+ \qquad (1-2p_*)^2=1-10q+q^2.
+\]
+因此四次方程保证了下面的等距关系
+\[
+ R^2=H^2+(1/2-q)^2=(H+u)^2+(1/2-p_*)^2,\qquad t=u/2+Hp_* . \tag{1}
+\]
+令 $P=(u,-q/2),\,Q=(u-H,1/2-q/2)$，四块的顶点依次如下。
+\[
+ \renewcommand{\arraystretch}{1.24}
+ \begin{array}{c@{\qquad}lll}
+ A&(t,1/2)&(t,-1/2)&(R,0)\\
+ B&(t,v)&(t-H,v-1/2)&(t,v-1)\\
+ C&P&Q&(u,1-q/2)\\
+ D&P&Q&(u-H,-1/2-q/2)
+ \end{array}
+\]
+每条边都长 $1$。直线 $X=t$ 把 $A$ 与另外三块分开，直线 $-X/2+HY=-u$ 把 $B$ 与 $C,D$ 分开，$C,D$ 分居 $PQ$ 两侧。每行最后一点到原点的距离都是 $R$，由 (1) 及 $v=-Hu+p_*/2$ 可验，其余顶点直接代入都落在圆内。
+
+\hd{证明思路}
+把每个没有包住圆心的三角形换成一个方向。相邻方向靠得太近时，距离圆心较近的三角形，其短端朝向就被确定了。这个限制使我们能按方向的圆周次序逐类排除更小的圆盘。
+\newpage
+\titlepagex{local}{每块三角形选一个方向}
+反设四块可以放在半径严格小于 $R$ 的圆盘里。把圆心移到原点 $O$，所有顶点的模都严格小于 $R$。以下带度数符号的量采用角度制，线性估计中未标度数的角一律用弧度。
+
+\hd{只需要考察沿边的分隔线}
+对单位向量 $d$，用 $h_T(d)=\max_{Z\in T}d\cdot Z$ 表示三角形 $T$ 在这个方向伸到的最远坐标。三条边的单位外法向相隔 $120\degx$，相应的三个坐标之和为 $H$，因为三个外法向之和为零，内切圆半径为 $H/3$。
+
+两个三角形内部不交时，一定可以沿其中一块的某条边把它们分开。理由是所有差向量组成的凸多边形 $T-S$ 没有把原点包在内部，故至少有一条边使原点在其外侧或边线上。设该边外法向为 $d$，则 $h_T(d)+h_S(-d)\le0$。两个原三角形中至少有一个沿相应方向取最大值的部分是边，因为两个单点之差不可能形成一条边。
+
+\hd{圆心在外部或边界上的情形}
+称这样的三角形为外块。取一条外法向为 $n$、满足 $h_T(n)=-x\le0$ 的边，记 $e$ 为 $n$ 逆时针转 $90\degx$ 得到的向量。在坐标架 $(n,e)$ 中，边的两端为 $(-x,z\pm1/2)$，对顶点为 $(-H-x,z)$。
+
+\begin{minipage}[c]{.604\linewidth}
+对 $-H\le s\le t$ 定义
+\[
+ g(s)=\tfrac12-\sqrt{R^2-(H+s)^2},\quad
+ f(s)=s/2+H g(s).
+\]
+由 (1) 有 $g(0)=q,f(0)=u,f(u)=t$。对顶点必须落在圆内，所以
+\[
+ 0\le x<t,\quad p:=1/2-|z|>g(x)>0.
+\]
+垂足 $F$ 在边内，到两端的距离为 $p$ 和 $1-p$。另外两条边的最远坐标分别为
+\[
+ s_0=x/2+Hp> f(x),\quad x/2+H(1-p)\ge H/2 .
+\]
+\end{minipage}\hfill
+\begin{minipage}[c]{.38\linewidth}\centering \begin{tikzpicture}[scale=4.08,>=Stealth,font=\small,line cap=round,line join=round]
+\coordinate (V) at (-.95,.25);\coordinate (L) at (-.084,-.25);\coordinate (U) at (-.084,.75);
+\draw[aqua,fill=pale,thick] (V)--(U)--(L)--cycle;
+\draw[slate,->] (-1.03,0)--(.19,0) node[right] {$n$};
+\draw[slate,->] (0,-.32)--(0,.85) node[above] {$e$};
+\draw[slate,dashed] (V)--(-.084,.25);
+\draw[amber,{Bar}-{Bar}] (-.15,0)--node[midway,left] {$p$}(-.15,-.25);
+\draw[ink,thick] (-.084,0)--(-.084,.75);
+\fill (0,0) circle (.012) node[below right] {$O$};
+\fill (-.084,0) circle (.012) node[above left] {$F$};
+\node[left] at (V) {$V$};
+\node[above left] at (U) {$U$};
+\node[below left] at (L) {$L$};
+\end{tikzpicture}\par{\small $OF=x,\,FL=p,\,FU=1-p$。}
+\end{minipage}
+
+所以 $n$ 唯一，称它为主法向。$x$ 就是这块到圆心的距离。因为 $(-x,0)$ 属于这块，任意方向的最远坐标都至少为 $-x$。当 $p<1/2$ 时，称坐标为 $s_0$ 的边为次边，其外法向从 $n$ 朝短端方向转 $120\degx$ 得到。余下的边坐标至少为 $H/2>t$，无法分隔两个外块。
+
+\hd{后面要用到的估计}
+由 $w$ 的范围得 $0.11457<t<0.11458$，$0.04002<q<0.04004$，$0.03466<u<0.03468$，$0.11226<g(u)<0.11230$，$2.12<f'(0)=1/2+H^2/(1/2-q)<2.14$。由凸性和直接代入，对 $0\le x<t$ 有
+\[
+ f(x)-x\ge u+1.12x,\qquad f(0.056)-0.056>t.
+\]
+柯西不等式给出 $x-\lambda g(x)\le R\sqrt{1+\lambda^2}-H-\lambda/2$。分别取 $\lambda=0.20,0.34$ 得
+\[
+ x-u<0.20 g(x),\qquad x<0.34 g(x). \tag{2}
+\]
+\newpage
+\titlepagex{arrows}{夹角小于 120 度时，给两块之间画箭头}
+设两个外块的主法向夹角为 $\gamma<120\degx$。下面证明两块到圆心的距离不同。把距离记为 $x<y$，从距离小的向距离大的画箭头，起点那块的短端长度记作 $p$。我们要证明
+\[
+ \boxed{\quad x<0.056,\quad p<0.165,\quad y>u+1.12x,\quad \gamma>48\degx.\quad} \tag{3}
+\]
+另外，若 $\gamma\le85\degx$，则 $x<u$。若箭头从起点逆时针指向终点，那么短端必在起点主法向的顺时针侧，反过来也一样。因此\textbf{同一块不能同时向顺时针、逆时针两侧发出箭头}。
+
+\hd{沿次边分隔}
+先把提供次边的那块的距离记作 $x$。必有 $f(x)<s_0\le y<t$，于是 $x<u$ 且 $p<t/H<0.165$。设次边外法向的反方向与另一块主法向夹角为 $\delta$。用另一块的两端投影，得
+\[
+ y\cos\delta\ge s_0+g(y)\sin\delta,\qquad
+ \delta<90\degx,\qquad \tan\delta\le\frac{y-s_0}{g(y)}<0.20.
+\]
+最后一步用了 (2)。故 $\delta<12\degx$。次边外法向的反方向恰是主法向背离短端转 $60\degx$，所以短端朝向符合要求，由 $y>f(x)\ge u+2.12x$ 可知 (3) 的距离条件也成立。此时 $48\degx<\gamma<72\degx$。这个推论对任何次边分隔都成立。
+
+\hd{沿主法向对应的边分隔}
+先把提供这条边的那块的距离记作 $y$。取它的主法向的反方向，考察距离为 $x$ 的那块在这个方向上的投影。该方向与后者主法向夹角为 $\theta=180\degx-\gamma$。若 $60\degx\le\theta\le120\degx$，看这一侧的端点可得
+\[
+ y\ge -x\cos\theta+p\sin\theta\ge Hp-x/2>f(x)-x .
+\]
+若用到的是长端，下界会变成至少 $H/2-t/2>t$，不可能。若 $\theta\ge120\degx$，则看对顶点，
+\[
+ y\ge -(H+x)\cos\theta-(1/2-p)\sin\theta\ge s_0>f(x).
+\]
+若测试方向朝长端，对顶点投影将至少为 $H/2$。所以测试方向朝短端。它与终点的主法向互为反向，故短端在箭头转向的另一侧。综上 $y>u+1.12x$，$x<0.056$，$p<(t+0.028)/H<0.165$。即使 $\gamma=120\degx$，仍有 $y>u$。
+
+当 $\gamma\le58\degx$ 时，对顶点的估计加强为 $y\ge H\cos58\degx-(1/2-q)\sin58\degx>0.068$。把 $58\degx$ 换成 $48\degx$ 就超过了 $t$。若 $x\ge u$ 且 $60\degx\le\gamma\le85\degx$，则 $y\ge u\cos\gamma+g(u)\sin\gamma$。右边是凹函数，端点值分别是 $t$ 和大于 $0.1148$ 的数，也不可能。若 $\gamma\le60\degx$ 则用 $y>f(x)$ 即可。
+
+\hd{连续同向的两支箭头}
+设 $L\to M\to B$，中间的距离 $m$ 满足 $u<m<0.056$。由 (3) 知起点的距离小于 $0.02$，第二个间隔大于 $85\degx$。第一个间隔也必大于 $58\degx$，否则沿主法向分隔会给出 $m>0.068$。若沿次边分隔，测试方向从 $L$ 转过 $60\degx$，超出 $M$ 至少 $2\degx$。因 $M$ 也发出同向箭头，这正是它的长端，故 $m\ge s_0+0.835\sin2\degx>0.056$，矛盾。于是\textbf{两支同向箭头合计超过 $143\degx$}。三支同向箭头不可能，因为两处中间距离都在 $(u,0.056)$ 内而 $u+1.12u>0.056$。
+\newpage
+\titlepagex{cycle}{四块都在圆心外，角度不够用}
+把四条主法向按圆周顺序排列。每个间隔都超过 $48\degx$。称至少 $120\degx$ 的为大间隔。至少有一个大间隔，否则距离最小的那块要向两侧同时发出箭头。大间隔至多两个。
+
+\hd{一个有用的限制}
+若大间隔两端各有一支箭头指向背离该间隔的一侧，则这个大间隔超过 $170\degx$。否则只能沿主法向对应的边分隔。无论用哪一端提供分隔，对面那块被测到的都是长端，测试角在 $10\degx$ 至 $60\degx$ 之间。因两块距离都小于 $0.056$，而投影至少为 $0.835\sin10\degx-0.056>0.056$，矛盾。
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,thick,font=\small]
+\foreach \k in {0,1,2}{
+\begin{scope}[xshift=\k*4.85cm]
+\coordinate (L) at (0,0);\coordinate (M) at (1.25,0);\coordinate (N) at (2.5,0);\coordinate (K) at (3.75,0);
+\foreach \X in {L,M,N,K}{\fill[ink] (\X) circle (1.7pt);}
+\draw[amber,line width=1.1pt] (K) to[out=65,in=115,looseness=.75] (L);
+\draw[aqua,->,shorten >=4pt,shorten <=4pt] (L)--(M);
+\ifnum\k=0
+\draw[aqua,->,shorten >=4pt,shorten <=4pt] (M)--(N);
+\draw[aqua,->,shorten >=4pt,shorten <=4pt] (K)--(N);
+\node[below=4pt] at (1.875,0) {一个大间隔};
+\else
+\draw[amber,line width=1.1pt] (M)--(N);
+\ifnum\k=1
+\draw[aqua,->,shorten >=4pt,shorten <=4pt] (K)--(N);
+\node[below=4pt] at (1.875,0) {箭头反向};
+\else
+\draw[aqua,->,shorten >=4pt,shorten <=4pt] (N)--(K);
+\node[below=4pt] at (1.875,0) {箭头同向};
+\fi\fi
+\end{scope}}
+\end{tikzpicture}
+\par{\small\color{slate}把圆周次序展开来看。橙线是大间隔，箭头长度不代表角度大小。}
+\end{center}
+\hd{恰有一个大间隔}
+其余三个间隔都有箭头，不能有两支从同一处出发，故它们从两边指向一个共同终点。由于不可能三支同向，终点必在中间。用上面的限制和前一页的 $143\degx$ 界，四个间隔之和大于
+\[
+ 170\degx+143\degx+48\degx=361\degx,
+\]
+但整圈只有 $360\degx$。
+
+\hd{恰有两个大间隔}
+另两个间隔都小于 $72\degx$，所以每支箭头都从距离小于 $u$ 的一块指向距离大于 $u$ 的一块。
+
+\st{两个小间隔相邻}公共端点只能收到两支箭头。两侧的距离都小于 $u$，相隔却至多 $120\degx$，与上一页的结论矛盾。
+
+\st{两个小间隔不相邻，箭头沿圆周反向}必有一个大间隔两端的箭头都指向外侧。角度总和会大于 $170\degx+120\degx+2\cdot48\degx>360\degx$。
+
+\st{两个小间隔不相邻，箭头沿圆周同向}每个大间隔都连接距离 $y>u$ 和距离 $x<u$ 的两块，且较近那块的箭头背离这个大间隔。此时每个大间隔都要超过 $140\degx$。否则在 $[120\degx,140\degx]$ 中，只可能沿主法向对应的边分隔。测较近那块的长端，投影至少为 $0.835\sin40\degx-0.056>t$。反过来测较远那块，则至少为
+\[
+ g(y)\sin40\degx-y\cos40\degx\ge g(u)\sin40\degx-u\cos40\degx>u,
+\]
+因为 $g'(0)>1.8$，这个式子随 $y$ 增大。两边都分不开。于是总角度超过 $2\cdot140\degx+2\cdot48\degx>360\degx$。
+
+至此，四块都不把圆心包在内部的情形全部排除。还要检查有一块包住圆心时会怎样。
+\newpage
+\titlepagex{inside}{若有一块包住圆心}
+最多只有一个三角形 $I$ 把圆心包在内部。记三边坐标为 $a,b,c>0$，其中 $c$ 最大，外法向为 $n_a,n_b,n_c$。另外三块到圆心距离均为正。取其中一块，记距离为 $x$。若 $I$ 提供分隔边，其坐标至多为 $x$。否则外块只能用主法向分隔，故 $h_I(-n)\le x$。
+
+在 $n_a,n_b$ 之间的 $120\degx$ 扇区里，方向 $d$ 距 $n_a$ 角度为 $\delta$ 时，两边的公共顶点给出
+\[
+ h_I(d)=\frac{a\sin(120\degx-\delta)+b\sin\delta}{H}.
+\]
+另外两个扇区同理。系数和至少为 $1$，因此 $\min(a,b,c)\le x<t$，$c\ge(H-t)/2>0.375$。
+
+\hd{三个方向必须挤进不足 $158^\circ$ 的弧}
+把三个外块的主法向同时反向。它们都落在从 $n_a$ 到 $n_b$ 的短弧向两边各延长 $19\degx$ 的范围内。若 $I$ 提供分隔边，只能用 $n_a$ 或 $n_b$，偏角满足 $\tan\delta\le x/g(x)<0.34<\tan19\degx$。若外块提供分隔边，向 $n_c$ 偏出短弧的角 $\delta$ 满足 $c\sin\delta/H\le x<t$，故 $\delta<16\degx$。
+
+记三个反向法向的跨度为 $\gamma<158\degx$。两段相邻间隔各超过 $48\degx$，故都小于 $120\degx$。两支箭头只能同向，或者都指向中间。若端点朝中间发出箭头，且该端点偏出原来的短弧，$I$ 提供分隔边时测到的是长端，因为转向最近的 $I$ 的边法向与发出箭头同向，把两个向量同时反向不改变转向。因此两个分隔方式分别给出
+\[
+ \tan\delta\le x/0.835,\qquad \sin\delta\le Hx/0.375.
+\]
+若两箭头同向，起点距离小于 $0.02$，故该端向外偏角小于 $3\degx$，总跨度小于 $120\degx+3\degx+19\degx=142\degx$，与必须超过 $143\degx$ 矛盾。
+
+\hd{只剩两支箭头都指向中间}
+两端距离 $x,y<0.056$，向外偏角都小于 $8\degx$。若有一端距离至少为 $u$，则相应间隔超过 $85\degx$，总跨度 $\gamma>133\degx$。若两端均小于 $u$，由第三页知两者间隔也必须大于 $120\degx$。因此总有 $\gamma>120\degx$，每端到相应的 $n_a,n_b$ 不足 $8\degx$，否则即使另一端向外偏也凑不够 $120\degx$。用投影公式或直接看分隔边得 $a\le x,b\le y$，故 $c\ge H-0.112>0.75$。
+
+在第一端向外偏出 $\delta$ 时，两种分隔方式分别给出 $x\cos\delta\ge a+0.835\sin\delta$ 或 $x\ge a+c\sin\delta/H$。由 $\sin\delta\ge0.99\delta$，都有 $\delta\le1.3(x-a)$。另一端同理。用弧度计，
+\[
+ 0<\varepsilon=\gamma-120\degx\le1.3(x-a+y-b)<1.3\cdot0.112<9\degx .
+\]
+这排除了 $\gamma>133\degx$，故 $x,y<u$。两端只能由主法向分隔，交换后设提供者的距离为 $x$。在 $n_b$ 坐标架中看 $I$ 的对顶点，同第二页得 $a\ge f(-b)\ge u-2.14b$。由 $x<u$ 和 $b\le y$，有 $\varepsilon\le1.3(y+1.14b)\le1.3\cdot2.14y$。测试另一端在 $60\degx-\varepsilon$ 的投影，
+\[
+ x\ge g(y)\sin(60\degx-\varepsilon)-y\cos(60\degx-\varepsilon)
+ \ge u+1.12y-0.15\varepsilon>u,
+\]
+因为对角度的导数绝对值至多 $g(u)+u<0.15$。矛盾。最小半径得证。\hfill$\square$
+
+{\footnotesize\color{slate}构造见 \href{https://erich-friedman.github.io/packing/triincir/}{Friedman 第 4 项（1997）}，\href{https://github.com/Darkstorme697/PackingArena-Verify/blob/main/data/records/triincir/4.json}{公开数值坐标}归于 Yanis Gomes。\href{https://onlinejudge.org/external/104/p10481.pdf}{UVa 10481} 已采用此图，旧题解的方程能推出同一四次方程。角度常数可把角化到 $[0,\pi/4]$，用正弦五、七次与余弦四、六次泰勒式夹逼。本文由 OpenAI Codex 推导并交叉复核，未经过外部评审，不主张优先权或唯一性。}
+\end{document}

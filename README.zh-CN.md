@@ -1,0 +1,49 @@
+# 圆盘内装三个或四个单位等边三角形
+
+[English](README.md) · [Lean 主定理](TrianglePacking/Results.lean) · [证明路线](docs/formal-scope.md) · [文献检索记录](docs/literature.md)
+
+在一个闭圆盘里放入三个或四个边长为 1 的实心等边三角形。每个三角形可以独立平移、旋转，彼此内部不能重叠，顶点和边可以接触。圆盘的最小半径是多少？
+
+![左右两图分别给出三块和四块的最优摆法，空心点为圆心，实心点为圆周上的接触点](docs/two-packings.png)
+
+| 个数 | 最小半径 | 书面证明 | 逐步复核 |
+|:--:|:--|:--|:--|
+| 3 | $R_3=3(\sqrt{3}-\sqrt{2})=0.953511735587\ldots$ | [中文](papers/three/three-zh.pdf) · [English](papers/three/three.pdf) | [三块](docs/audit-three.md) |
+| 4 | $R_4=\frac{\sqrt{3}}{2}(1+w)=0.980597929091\ldots$ | [中文](papers/four/four-zh.pdf) · [English](papers/four/four-en.pdf) | [四块](docs/audit-four.md) |
+
+这里 $w$ 是下列方程在 $(0.13,0.14)$ 中的唯一实根。
+
+$$
+w^4+30w^2-72w+9=0.
+$$
+
+## 为什么不能再小一点？
+
+图中的坐标只能说明这个半径足够大。要证明它最小，还得排除所有其他摆法，包括接触关系完全不同的那些。
+
+关键的一步是证明，任意两个内部不交的三角形，总能沿其中一条边所在的直线将二者分开。这样，每一对三角形都给出一组关于边的法向和顶点投影的约束。接着看圆心落在哪里。
+
+- 如果圆心不在任何三角形内部，就把选出的法向绕圆心排序。相邻方向的夹角加起来恰为一整圈。在更小的圆盘里，各对三角形所要求的角度无法同时满足。
+- 如果圆心在某个三角形内部，另外每个三角形都必须避开它。中心三角形的三条边会限制其余三角形能占据的方向。把这些限制与它们互相分离所需的角度合起来，同样产生矛盾。
+
+[`threeAt` 和 `fourAt`](TrianglePacking/Results.lean) 同时证明了**有摆法达到所给半径**和**任意摆法都不能用更小的圆盘**。[`PackingAt`](TrianglePacking/AnyCenter.lean) 允许任意圆心，用通常的拓扑内部表述互不重叠。`noFourthAtThree` 还证明了半径为 $R_3$ 时放不下第四块。
+
+三块论文进一步讨论了最优摆法在旋转、反射和重新编号下的唯一性。这部分目前只有书面证明。四块定理中唯一的是指定区间里的根 $w$，没有断言最优摆法唯一。
+
+## 如何复核
+
+安装 [elan](https://github.com/leanprover/elan) 后，在仓库根目录运行以下命令。项目已固定 Lean 和 Mathlib 的版本。
+
+```sh
+lake exe cache get
+lake build
+lake env lean Audit.lean
+```
+
+最后一条命令会打印定义、定理和公理依赖，可与[本次检查输出](checks/audit.txt)对照。主定理只依赖 `propext`、`Classical.choice`、`Quot.sound`。单独编译三块或四块时，可以分别运行 `lake build TrianglePacking.OptimalThree` 或 `lake build TrianglePacking.OptimalFour`。
+
+## 此前已有的结果
+
+[Erich Friedman 的装填表](https://erich-friedman.github.io/packing/triincir/)把两种构型都追溯到 1997 年。[UVa 10481](https://onlinejudge.org/external/104/p10481.pdf) 也早已使用四块的摆法，从已有题解的方程可以推出同一个四次方程。截至 2027 年 1 月 1 日，[本次检索](docs/literature.md)没有找到能排除所有更小圆盘的既有证明，无法据此认定首证。
+
+证明、Lean 形式化和复核记录由 OpenAI Codex 生成。书面稿尚未经外部同行评审。

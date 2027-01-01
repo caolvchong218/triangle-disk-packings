@@ -1,0 +1,48 @@
+@[reducible] def TrianglePacking.Point : Type :=
+ℝ × ℝ
+structure TrianglePacking.Tri : Type
+number of parameters: 0
+fields:
+  TrianglePacking.Tri.a : Point
+  TrianglePacking.Tri.b : Point
+  TrianglePacking.Tri.c : Point
+constructor:
+  TrianglePacking.Tri.mk (a b c : Point) : Tri
+def TrianglePacking.UnitTri : Tri → Prop :=
+fun (T : Tri) => d2 T.a T.b = 1 ∧ d2 T.b T.c = 1 ∧ d2 T.c T.a = 1
+def TrianglePacking.d2 : Point → Point → ℝ :=
+fun (u v : Point) => (u.1 - v.1) ^ 2 + (u.2 - v.2) ^ 2
+def TrianglePacking.bary : Tri → ℝ → ℝ → ℝ → Point :=
+fun (T : Tri) (a b c : ℝ) => (a * T.a.1 + b * T.b.1 + c * T.c.1, a * T.a.2 + b * T.b.2 + c * T.c.2)
+def TrianglePacking.ClosedTri : Tri → Point → Prop :=
+fun (T : Tri) (x : Point) => ∃ (a : ℝ) (b : ℝ) (c : ℝ), 0 ≤ a ∧ 0 ≤ b ∧ 0 ≤ c ∧ a + b + c = 1 ∧ x = bary T a b c
+def TrianglePacking.PackingAt : {n : ℕ} → (Fin n → Tri) → Point → ℝ → Prop :=
+fun {n : ℕ} (T : Fin n → Tri) (c : Point) (r : ℝ) =>
+  0 ≤ r ∧
+    (∀ (i : Fin n), UnitTri (T i)) ∧
+      (∀ (i : Fin n) (x : Point), ClosedTri (T i) x → d2 x c ≤ r ^ 2) ∧
+        ∀ (i j : Fin n),
+          i ≠ j → Disjoint (interior {x : Point | ClosedTri (T i) x}) (interior {x : Point | ClosedTri (T j) x})
+def TrianglePacking.R₃ : ℝ :=
+3 * (√3 - √2)
+def TrianglePacking.R₄ : ℝ :=
+H * (1 + w₄)
+def TrianglePacking.IsRoot₄ : ℝ → Prop :=
+fun (w : ℝ) => 13 / 100 < w ∧ w < 14 / 100 ∧ quartic w = 0
+TrianglePacking.threeAt (c : Point) : IsLeast {r : ℝ | ∃ (T : Fin 3 → Tri), PackingAt T c r} (3 * (√3 - √2))
+TrianglePacking.fourAt (c : Point) :
+  ∃! w : ℝ,
+    (13 / 100 < w ∧ w < 14 / 100 ∧ w ^ 4 + 30 * w ^ 2 - 72 * w + 9 = 0) ∧
+      IsLeast {r : ℝ | ∃ (T : Fin 4 → Tri), PackingAt T c r} (√3 / 2 * (1 + w))
+TrianglePacking.noFourthAtThree (c : Point) : ¬∃ (T : Fin 4 → Tri), PackingAt T c R₃
+TrianglePacking.root₄_unique {a b : ℝ} (ha : IsRoot₄ a) (hb : IsRoot₄ b) : a = b
+TrianglePacking.upperThree : ∃ (T : Fin 3 → Tri), Packing T R₃
+TrianglePacking.upperFour : ∃ (T : Fin 4 → Tri), Packing T R₄
+TrianglePacking.lowerThree {r : ℝ} {T : Fin 3 → Tri} (p : Packing T r) : R₃ ≤ r
+TrianglePacking.lowerFour {r : ℝ} {T : Fin 4 → Tri} (p : Packing T r) : R₄ ≤ r
+'TrianglePacking.threeAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TrianglePacking.fourAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TrianglePacking.noFourthAtThree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TrianglePacking.optimalThree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TrianglePacking.optimalFour_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TrianglePacking.root₄_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
