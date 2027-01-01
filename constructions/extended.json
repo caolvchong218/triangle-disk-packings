@@ -1,0 +1,30 @@
+[
+  {
+    "n": 1001,
+    "radius": "11.96592545577",
+    "source_n": 1000,
+    "author": "August Zonkjer",
+    "deposit": "deposit-81081"
+  },
+  {
+    "n": 1002,
+    "radius": "11.98152500587",
+    "source_n": 1000,
+    "author": "August Zonkjer",
+    "deposit": "deposit-81081"
+  },
+  {
+    "n": 1008,
+    "radius": "12.04728933491",
+    "source_n": 1000,
+    "author": "August Zonkjer",
+    "deposit": "deposit-81081"
+  },
+  {
+    "n": 1024,
+    "radius": "12.26134058872",
+    "source_n": 1000,
+    "author": "August Zonkjer",
+    "deposit": "deposit-81081"
+  }
+]

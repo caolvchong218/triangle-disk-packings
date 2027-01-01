@@ -1,0 +1,506 @@
+[
+  {
+    "n": 81,
+    "previous": "3.543936216890",
+    "radius": "3.54393589427",
+    "improvement": "0.000000322620",
+    "source_n": 81,
+    "author": "August Zonkjer",
+    "deposit": "deposit-114676"
+  },
+  {
+    "n": 90,
+    "previous": "3.711317072284",
+    "radius": "3.71131398325",
+    "improvement": "0.000003089034",
+    "source_n": 90,
+    "author": "August Zonkjer",
+    "deposit": "deposit-41944"
+  },
+  {
+    "n": 95,
+    "previous": "3.820455241064",
+    "radius": "3.82045389507",
+    "improvement": "0.000001345994",
+    "source_n": 95,
+    "author": "August Zonkjer",
+    "deposit": "deposit-188782"
+  },
+  {
+    "n": 100,
+    "previous": "3.917308445848",
+    "radius": "3.91726669482",
+    "improvement": "0.000041751028",
+    "source_n": 100,
+    "author": "August Zonkjer",
+    "deposit": "deposit-88930"
+  },
+  {
+    "n": 102,
+    "previous": "3.951637050299",
+    "radius": "3.95162814946",
+    "improvement": "0.000008900839",
+    "source_n": 102,
+    "author": "August Zonkjer",
+    "deposit": "deposit-115263"
+  },
+  {
+    "n": 107,
+    "previous": "4.048409784399",
+    "radius": "4.04731889842",
+    "improvement": "0.001090885979",
+    "source_n": 107,
+    "author": "August Zonkjer",
+    "deposit": "deposit-118539"
+  },
+  {
+    "n": 128,
+    "previous": "4.401286156044",
+    "radius": "4.40128576947",
+    "improvement": "0.000000386574",
+    "source_n": 128,
+    "author": "August Zonkjer",
+    "deposit": "deposit-100625"
+  },
+  {
+    "n": 130,
+    "previous": "4.428828988325",
+    "radius": "4.42852869816",
+    "improvement": "0.000300290165",
+    "source_n": 130,
+    "author": "August Zonkjer",
+    "deposit": "deposit-124170"
+  },
+  {
+    "n": 143,
+    "previous": "4.642207828812",
+    "radius": "4.64054386216",
+    "improvement": "0.001663966652",
+    "source_n": 143,
+    "author": "August Zonkjer",
+    "deposit": "deposit-57082"
+  },
+  {
+    "n": 144,
+    "previous": "4.655481098444",
+    "radius": "4.65548041252",
+    "improvement": "0.000000685924",
+    "source_n": 144,
+    "author": "August Zonkjer",
+    "deposit": "deposit-79556"
+  },
+  {
+    "n": 180,
+    "previous": "5.179192339654",
+    "radius": "5.17895991722",
+    "improvement": "0.000232422434",
+    "source_n": 180,
+    "author": "August Zonkjer",
+    "deposit": "deposit-129309"
+  },
+  {
+    "n": 181,
+    "previous": "5.196943908993",
+    "radius": "5.19686990131",
+    "improvement": "0.000074007683",
+    "source_n": 181,
+    "author": "August Zonkjer",
+    "deposit": "deposit-129652"
+  },
+  {
+    "n": 199,
+    "previous": "5.421663743141",
+    "radius": "5.41970346695",
+    "improvement": "0.001960276191",
+    "source_n": 199,
+    "author": "August Zonkjer",
+    "deposit": "deposit-130386"
+  },
+  {
+    "n": 200,
+    "previous": "5.441762368045",
+    "radius": "5.43921697440",
+    "improvement": "0.002545393645",
+    "source_n": 200,
+    "author": "August Zonkjer",
+    "deposit": "deposit-130751"
+  },
+  {
+    "n": 205,
+    "previous": "5.517796138910",
+    "radius": "5.51639499527",
+    "improvement": "0.001401143640",
+    "source_n": 205,
+    "author": "August Zonkjer",
+    "deposit": "deposit-131185"
+  },
+  {
+    "n": 213,
+    "previous": "5.618468843447",
+    "radius": "5.61812209953",
+    "improvement": "0.000346743917",
+    "source_n": 213,
+    "author": "August Zonkjer",
+    "deposit": "deposit-100052"
+  },
+  {
+    "n": 220,
+    "previous": "5.706480185742",
+    "radius": "5.70644533058",
+    "improvement": "0.000034855162",
+    "source_n": 220,
+    "author": "August Zonkjer",
+    "deposit": "deposit-131347"
+  },
+  {
+    "n": 225,
+    "previous": "5.765481373599",
+    "radius": "5.76400112138",
+    "improvement": "0.001480252219",
+    "source_n": 225,
+    "author": "August Zonkjer",
+    "deposit": "deposit-135575"
+  },
+  {
+    "n": 229,
+    "previous": "5.816812294474",
+    "radius": "5.81679195481",
+    "improvement": "0.000020339664",
+    "source_n": 229,
+    "author": "August Zonkjer",
+    "deposit": "deposit-74972"
+  },
+  {
+    "n": 250,
+    "previous": "6.062673016988",
+    "radius": "6.06261807261",
+    "improvement": "0.000054944378",
+    "source_n": 250,
+    "author": "August Zonkjer",
+    "deposit": "deposit-108570"
+  },
+  {
+    "n": 293,
+    "previous": "6.552849016905",
+    "radius": "6.55284758167",
+    "improvement": "0.000001435235",
+    "source_n": 293,
+    "author": "August Zonkjer",
+    "deposit": "deposit-125745"
+  },
+  {
+    "n": 298,
+    "previous": "6.607876114808",
+    "radius": "6.60739397991",
+    "improvement": "0.000482134898",
+    "source_n": 298,
+    "author": "August Zonkjer",
+    "deposit": "deposit-136690"
+  },
+  {
+    "n": 331,
+    "previous": "6.977840827399",
+    "radius": "6.97418570303",
+    "improvement": "0.003655124369",
+    "source_n": 332,
+    "author": "August Zonkjer",
+    "deposit": "deposit-189115"
+  },
+  {
+    "n": 332,
+    "previous": "6.977840827399",
+    "radius": "6.97770379757",
+    "improvement": "0.000137029829",
+    "source_n": 332,
+    "author": "August Zonkjer",
+    "deposit": "deposit-189115"
+  },
+  {
+    "n": 333,
+    "previous": "6.998062990768",
+    "radius": "6.99328832342",
+    "improvement": "0.004774667348",
+    "source_n": 334,
+    "author": "August Zonkjer",
+    "deposit": "deposit-50843"
+  },
+  {
+    "n": 364,
+    "previous": "7.298934645810",
+    "radius": "7.29847337467",
+    "improvement": "0.000461271140",
+    "source_n": 364,
+    "author": "August Zonkjer",
+    "deposit": "deposit-137621"
+  },
+  {
+    "n": 366,
+    "previous": "7.329887967206",
+    "radius": "7.31520209621",
+    "improvement": "0.014685870996",
+    "source_n": 368,
+    "author": "August Zonkjer",
+    "deposit": "deposit-113969"
+  },
+  {
+    "n": 367,
+    "previous": "7.329887967206",
+    "radius": "7.32505932417",
+    "improvement": "0.004828643036",
+    "source_n": 368,
+    "author": "August Zonkjer",
+    "deposit": "deposit-113969"
+  },
+  {
+    "n": 369,
+    "previous": "7.350163849515",
+    "radius": "7.34985627932",
+    "improvement": "0.000307570195",
+    "source_n": 369,
+    "author": "August Zonkjer",
+    "deposit": "deposit-58825"
+  },
+  {
+    "n": 370,
+    "previous": "7.363185519134",
+    "radius": "7.36159372564",
+    "improvement": "0.001591793494",
+    "source_n": 371,
+    "author": "August Zonkjer",
+    "deposit": "deposit-80199"
+  },
+  {
+    "n": 398,
+    "previous": "7.625905434009",
+    "radius": "7.61934354827",
+    "improvement": "0.006561885739",
+    "source_n": 399,
+    "author": "August Zonkjer",
+    "deposit": "deposit-118031"
+  },
+  {
+    "n": 399,
+    "previous": "7.625905434009",
+    "radius": "7.62548414253",
+    "improvement": "0.000421291479",
+    "source_n": 399,
+    "author": "August Zonkjer",
+    "deposit": "deposit-118031"
+  },
+  {
+    "n": 400,
+    "previous": "7.636802074934",
+    "radius": "7.63662895167",
+    "improvement": "0.000173123264",
+    "source_n": 400,
+    "author": "August Zonkjer",
+    "deposit": "deposit-79666"
+  },
+  {
+    "n": 411,
+    "previous": "7.752330801280",
+    "radius": "7.74681383294",
+    "improvement": "0.005516968340",
+    "source_n": 412,
+    "author": "August Zonkjer",
+    "deposit": "deposit-128867"
+  },
+  {
+    "n": 413,
+    "previous": "7.766350037107",
+    "radius": "7.76499667227",
+    "improvement": "0.001353364837",
+    "source_n": 413,
+    "author": "August Zonkjer",
+    "deposit": "deposit-80107"
+  },
+  {
+    "n": 764,
+    "previous": "10.507126896189",
+    "radius": "10.50383133484",
+    "improvement": "0.003295561349",
+    "source_n": 765,
+    "author": "August Zonkjer",
+    "deposit": "deposit-173515"
+  },
+  {
+    "n": 765,
+    "previous": "10.507126896189",
+    "radius": "10.50566679045",
+    "improvement": "0.001460105739",
+    "source_n": 765,
+    "author": "August Zonkjer",
+    "deposit": "deposit-173515"
+  },
+  {
+    "n": 766,
+    "previous": "10.511503904492",
+    "radius": "10.51061453748",
+    "improvement": "0.000889367012",
+    "source_n": 766,
+    "author": "August Zonkjer",
+    "deposit": "deposit-80277"
+  },
+  {
+    "n": 767,
+    "previous": "10.524957427773",
+    "radius": "10.52480746682",
+    "improvement": "0.000149960953",
+    "source_n": 767,
+    "author": "August Zonkjer",
+    "deposit": "deposit-67238"
+  },
+  {
+    "n": 768,
+    "previous": "10.541255553478",
+    "radius": "10.53440126114",
+    "improvement": "0.006854292338",
+    "source_n": 771,
+    "author": "August Zonkjer",
+    "deposit": "deposit-44338"
+  },
+  {
+    "n": 769,
+    "previous": "10.541255553478",
+    "radius": "10.53440126114",
+    "improvement": "0.006854292338",
+    "source_n": 771,
+    "author": "August Zonkjer",
+    "deposit": "deposit-44338"
+  },
+  {
+    "n": 770,
+    "previous": "10.541255553478",
+    "radius": "10.53864692194",
+    "improvement": "0.002608631538",
+    "source_n": 771,
+    "author": "August Zonkjer",
+    "deposit": "deposit-44338"
+  },
+  {
+    "n": 772,
+    "previous": "10.549197135683",
+    "radius": "10.54426938337",
+    "improvement": "0.004927752313",
+    "source_n": 774,
+    "author": "August Zonkjer",
+    "deposit": "deposit-112164"
+  },
+  {
+    "n": 774,
+    "previous": "10.549197135683",
+    "radius": "10.54910073507",
+    "improvement": "0.000096400613",
+    "source_n": 774,
+    "author": "August Zonkjer",
+    "deposit": "deposit-112164"
+  },
+  {
+    "n": 775,
+    "previous": "10.551633341956",
+    "radius": "10.55156666763",
+    "improvement": "0.000066674326",
+    "source_n": 775,
+    "author": "August Zonkjer",
+    "deposit": "deposit-119453"
+  },
+  {
+    "n": 850,
+    "previous": "11.063819676307",
+    "radius": "11.06031963575",
+    "improvement": "0.003500040557",
+    "source_n": 852,
+    "author": "August Zonkjer",
+    "deposit": "deposit-41845"
+  },
+  {
+    "n": 851,
+    "previous": "11.063819676307",
+    "radius": "11.06108125638",
+    "improvement": "0.002738419927",
+    "source_n": 852,
+    "author": "August Zonkjer",
+    "deposit": "deposit-41845"
+  },
+  {
+    "n": 852,
+    "previous": "11.063819676307",
+    "radius": "11.06356396068",
+    "improvement": "0.000255715627",
+    "source_n": 852,
+    "author": "August Zonkjer",
+    "deposit": "deposit-41845"
+  },
+  {
+    "n": 854,
+    "previous": "11.083127633207",
+    "radius": "11.07967684682",
+    "improvement": "0.003450786387",
+    "source_n": 855,
+    "author": "August Zonkjer",
+    "deposit": "deposit-119366"
+  },
+  {
+    "n": 855,
+    "previous": "11.083127633207",
+    "radius": "11.08276411815",
+    "improvement": "0.000363515057",
+    "source_n": 855,
+    "author": "August Zonkjer",
+    "deposit": "deposit-119366"
+  },
+  {
+    "n": 856,
+    "previous": "11.102272579431",
+    "radius": "11.09856930017",
+    "improvement": "0.003703279261",
+    "source_n": 858,
+    "author": "August Zonkjer",
+    "deposit": "deposit-67753"
+  },
+  {
+    "n": 857,
+    "previous": "11.102272579431",
+    "radius": "11.09864421378",
+    "improvement": "0.003628365651",
+    "source_n": 858,
+    "author": "August Zonkjer",
+    "deposit": "deposit-67753"
+  },
+  {
+    "n": 858,
+    "previous": "11.102272579431",
+    "radius": "11.10119169532",
+    "improvement": "0.001080884111",
+    "source_n": 858,
+    "author": "August Zonkjer",
+    "deposit": "deposit-67753"
+  },
+  {
+    "n": 860,
+    "previous": "11.125196261666",
+    "radius": "11.12481683560",
+    "improvement": "0.000379426066",
+    "source_n": 860,
+    "author": "August Zonkjer",
+    "deposit": "deposit-80576"
+  },
+  {
+    "n": 861,
+    "previous": "11.128582178519",
+    "radius": "11.12613954922",
+    "improvement": "0.002442629299",
+    "source_n": 862,
+    "author": "August Zonkjer",
+    "deposit": "deposit-66644"
+  },
+  {
+    "n": 863,
+    "previous": "11.139703929648",
+    "radius": "11.13892334484",
+    "improvement": "0.000780584808",
+    "source_n": 864,
+    "author": "August Zonkjer",
+    "deposit": "deposit-120885"
+  }
+]

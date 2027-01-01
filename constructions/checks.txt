@@ -1,0 +1,67 @@
+OK certificates/81.json: n=81, R=3.54393589427, 243 edges, 243 vertices, 3240 pairs
+OK certificates/90.json: n=90, R=3.71131398325, 270 edges, 270 vertices, 4005 pairs
+OK certificates/95.json: n=95, R=3.82045389507, 285 edges, 285 vertices, 4465 pairs
+OK certificates/100.json: n=100, R=3.91726669482, 300 edges, 300 vertices, 4950 pairs
+OK certificates/102.json: n=102, R=3.95162814946, 306 edges, 306 vertices, 5151 pairs
+OK certificates/107.json: n=107, R=4.04731889842, 321 edges, 321 vertices, 5671 pairs
+OK certificates/128.json: n=128, R=4.40128576947, 384 edges, 384 vertices, 8128 pairs
+OK certificates/130.json: n=130, R=4.42852869816, 390 edges, 390 vertices, 8385 pairs
+OK certificates/143.json: n=143, R=4.64054386216, 429 edges, 429 vertices, 10153 pairs
+OK certificates/144.json: n=144, R=4.65548041252, 432 edges, 432 vertices, 10296 pairs
+OK certificates/180.json: n=180, R=5.17895991722, 540 edges, 540 vertices, 16110 pairs
+OK certificates/181.json: n=181, R=5.19686990131, 543 edges, 543 vertices, 16290 pairs
+OK certificates/199.json: n=199, R=5.41970346695, 597 edges, 597 vertices, 19701 pairs
+OK certificates/200.json: n=200, R=5.43921697440, 600 edges, 600 vertices, 19900 pairs
+OK certificates/205.json: n=205, R=5.51639499527, 615 edges, 615 vertices, 20910 pairs
+OK certificates/213.json: n=213, R=5.61812209953, 639 edges, 639 vertices, 22578 pairs
+OK certificates/220.json: n=220, R=5.70644533058, 660 edges, 660 vertices, 24090 pairs
+OK certificates/225.json: n=225, R=5.76400112138, 675 edges, 675 vertices, 25200 pairs
+OK certificates/229.json: n=229, R=5.81679195481, 687 edges, 687 vertices, 26106 pairs
+OK certificates/250.json: n=250, R=6.06261807261, 750 edges, 750 vertices, 31125 pairs
+OK certificates/293.json: n=293, R=6.55284758167, 879 edges, 879 vertices, 42778 pairs
+OK certificates/298.json: n=298, R=6.60739397991, 894 edges, 894 vertices, 44253 pairs
+OK certificates/331.json: n=331, R=6.97418570303, 993 edges, 993 vertices, 54615 pairs
+OK certificates/332.json: n=332, R=6.97770379757, 996 edges, 996 vertices, 54946 pairs
+OK certificates/333.json: n=333, R=6.99328832342, 999 edges, 999 vertices, 55278 pairs
+OK certificates/364.json: n=364, R=7.29847337467, 1092 edges, 1092 vertices, 66066 pairs
+OK certificates/366.json: n=366, R=7.31520209621, 1098 edges, 1098 vertices, 66795 pairs
+OK certificates/367.json: n=367, R=7.32505932417, 1101 edges, 1101 vertices, 67161 pairs
+OK certificates/369.json: n=369, R=7.34985627932, 1107 edges, 1107 vertices, 67896 pairs
+OK certificates/370.json: n=370, R=7.36159372564, 1110 edges, 1110 vertices, 68265 pairs
+OK certificates/398.json: n=398, R=7.61934354827, 1194 edges, 1194 vertices, 79003 pairs
+OK certificates/399.json: n=399, R=7.62548414253, 1197 edges, 1197 vertices, 79401 pairs
+OK certificates/400.json: n=400, R=7.63662895167, 1200 edges, 1200 vertices, 79800 pairs
+OK certificates/411.json: n=411, R=7.74681383294, 1233 edges, 1233 vertices, 84255 pairs
+OK certificates/413.json: n=413, R=7.76499667227, 1239 edges, 1239 vertices, 85078 pairs
+OK certificates/764.json: n=764, R=10.50383133484, 2292 edges, 2292 vertices, 291466 pairs
+OK certificates/765.json: n=765, R=10.50566679045, 2295 edges, 2295 vertices, 292230 pairs
+OK certificates/766.json: n=766, R=10.51061453748, 2298 edges, 2298 vertices, 292995 pairs
+OK certificates/767.json: n=767, R=10.52480746682, 2301 edges, 2301 vertices, 293761 pairs
+OK certificates/768.json: n=768, R=10.53440126114, 2304 edges, 2304 vertices, 294528 pairs
+OK certificates/769.json: n=769, R=10.53440126114, 2307 edges, 2307 vertices, 295296 pairs
+OK certificates/770.json: n=770, R=10.53864692194, 2310 edges, 2310 vertices, 296065 pairs
+OK certificates/772.json: n=772, R=10.54426938337, 2316 edges, 2316 vertices, 297606 pairs
+OK certificates/774.json: n=774, R=10.54910073507, 2322 edges, 2322 vertices, 299151 pairs
+OK certificates/775.json: n=775, R=10.55156666763, 2325 edges, 2325 vertices, 299925 pairs
+OK certificates/850.json: n=850, R=11.06031963575, 2550 edges, 2550 vertices, 360825 pairs
+OK certificates/851.json: n=851, R=11.06108125638, 2553 edges, 2553 vertices, 361675 pairs
+OK certificates/852.json: n=852, R=11.06356396068, 2556 edges, 2556 vertices, 362526 pairs
+OK certificates/854.json: n=854, R=11.07967684682, 2562 edges, 2562 vertices, 364231 pairs
+OK certificates/855.json: n=855, R=11.08276411815, 2565 edges, 2565 vertices, 365085 pairs
+OK certificates/856.json: n=856, R=11.09856930017, 2568 edges, 2568 vertices, 365940 pairs
+OK certificates/857.json: n=857, R=11.09864421378, 2571 edges, 2571 vertices, 366796 pairs
+OK certificates/858.json: n=858, R=11.10119169532, 2574 edges, 2574 vertices, 367653 pairs
+OK certificates/860.json: n=860, R=11.12481683560, 2580 edges, 2580 vertices, 369370 pairs
+OK certificates/861.json: n=861, R=11.12613954922, 2583 edges, 2583 vertices, 370230 pairs
+OK certificates/863.json: n=863, R=11.13892334484, 2589 edges, 2589 vertices, 371953 pairs
+OK certificates/1001.json: n=1001, R=11.96592545577, 3003 edges, 3003 vertices, 500500 pairs
+OK certificates/1002.json: n=1002, R=11.98152500587, 3006 edges, 3006 vertices, 501501 pairs
+OK certificates/1008.json: n=1008, R=12.04728933491, 3024 edges, 3024 vertices, 507528 pairs
+OK certificates/1024.json: n=1024, R=12.26134058872, 3072 edges, 3072 vertices, 523776 pairs
+Verified n=1001 at center (17, 17, 60), R^2=177289/1200, R=12.154868709013, strict=993, closed=1001
+1001: ((17, 17, 60), 177289, 1200, 993, 1001), R = 12.154868709013, area lower bound = 11.746065557424
+Verified n=2027 at center (190, 128, 571), R^2=95732437/326041, R=17.135368523391, strict=2021, closed=2027
+2027: ((190, 128, 571), 95732437, 326041, 2021, 2027), R = 17.135368523391, area lower bound = 16.714841242291
+Verified n=10000 at center (257, 104, 1593), R^2=1193526061/845883, R=37.563046229189, strict=9994, closed=10000
+10000: ((257, 104, 1593), 1193526061, 845883, 9994, 10000), R = 37.563046229189, area lower bound = 37.125762464285
+Passed: 60 files, 10294656 pairs.

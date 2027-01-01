@@ -2,6 +2,13 @@
 
 [中文说明](README.zh-CN.md) · [Interactive diagram](https://caolvchong218.github.io/#triangles) · [Lean statements](TrianglePacking/Explicit.lean) · [Proof guide](docs/formal-scope.md) · [Prior work](docs/literature.md)
 
+## Seven triangles and larger packings
+
+* **Seven.** The [geometric proof](docs/seven.md) gives $R_7=1/(2\sin(\pi/7))$ and uniqueness up to isometry and relabeling. [Illustrated Chinese PDF](papers/seven/seven-zh.pdf). This is a written proof, pending Lean verification and external peer review.
+* **Larger counts.** [Explore 60 configurations](https://caolvchong218.github.io/triangle-atlas.html#n=366) or [verify the coordinates](constructions/README.md). Fifty-six improve on a fixed Packing Arena snapshot and four extend beyond 1,000. [Translated lattices](constructions/lattice.md) give additional explicit constructions up to 10,000. These are feasible upper bounds.
+
+## Three and four triangles in Lean
+
 How small can a disk be if it must contain three or four equilateral triangles of side one? Each triangle may move and rotate independently. Their interiors must be disjoint. Edges and vertices may touch.
 
 ![Attaining configurations with the disk centers marked O and the circle contacts marked by filled dots](docs/two-packings.png)

@@ -1,0 +1,200 @@
+\documentclass[UTF8,11pt,a4paper,fontset=windows]{ctexart}
+\usepackage[margin=22mm,top=21mm,bottom=20mm,headheight=15pt,headsep=6mm,footskip=10mm]{geometry}
+\usepackage{amsmath,amssymb,fancyhdr,tikz}
+\usetikzlibrary{arrows.meta}
+\definecolor{ink}{HTML}{172E47}
+\definecolor{muted}{HTML}{506A81}
+\definecolor{jade}{HTML}{00766F}
+\definecolor{blue}{HTML}{1558AC}
+\definecolor{clay}{HTML}{B74727}
+\usepackage[colorlinks,urlcolor=blue,linkcolor=jade,bookmarksopen=true]{hyperref}
+\hypersetup{pdftitle={圆盘内七个单位等边三角形的最优性与唯一性},pdfauthor={OpenAI Codex}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{muted}\sffamily 离散几何\quad / \quad 圆盘装填}
+\fancyhead[R]{\small\color{muted}\sffamily 七块的最小覆盖圆\quad 2027.01.02}
+\fancyfoot[L]{\small\color{muted}\sffamily OpenAI Codex\quad / \quad 几何证明}
+\fancyfoot[R]{\small\color{muted}\thepage\quad / \quad 4}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength{\parindent}{0pt}\sloppy\raggedbottom
+\newcommand{\setting}[3]{\fontsize{#1}{#2}\selectfont\setlength{\parskip}{#3pt}
+\setlength{\abovedisplayskip}{#3pt}\setlength{\belowdisplayskip}{#3pt}
+\setlength{\abovedisplayshortskip}{#3pt}\setlength{\belowdisplayshortskip}{#3pt}}
+\newcommand{\topic}[3]{\pdfbookmark[1]{#3}{#1}{\fontsize{#2}{25}\selectfont\bfseries #3\par}\vspace{4pt}}
+\newcommand{\subj}[1]{\par\vspace{4pt}{\color{jade}\bfseries #1}\par}
+\newcommand{\donepage}[1]{\par\typeout{PART#1 HEIGHT \the\pagetotal / \the\textheight}\clearpage}
+\newcommand{\angl}{^{\circ}}
+\begin{document}\color{ink}\linespread{1}
+\setting{11.7}{18.7}{7.3}
+\topic{main}{18.7}{七个等边三角形的最小覆盖圆与摆法唯一性}
+{\color{jade}\bfseries 定理}\quad 在闭圆盘内放置七个边长为 $1$ 的实心等边三角形。它们可以独立平移和旋转，内部两两不交，边和顶点允许接触。圆盘的最小半径为
+\[
+ \boxed{\displaystyle R_7=\frac1{2\sin(\pi/7)}=1.152382435481\ldots}
+\]
+取到最小半径时，七块一定分别以一个圆内接正七边形的七条边为底，顶点向内。整体旋转、反射和重新编号视为相同摆法，则最优摆法唯一。
+\begin{center}
+\begin{minipage}[c]{.48\linewidth}\centering
+\begin{tikzpicture}[scale=3.42]
+\draw[muted] (0,0) circle(1);
+\foreach \i in {0,...,6}{
+\pgfmathsetmacro{\a}{90+360*\i/7}
+\pgfmathsetmacro{\b}{90+360*(\i+1)/7}
+\pgfmathsetmacro{\m}{(\a+\b)/2}
+\pgfmathsetmacro{\rr}{cos(180/7)-sqrt(3)*sin(180/7)}
+\ifodd\i\def\col{jade}\else\def\col{blue}\fi
+\ifnum\i=6\def\col{clay}\fi
+\draw[fill=\col!10,draw=\col,thick] (\a:1)--(\b:1)--(\m:\rr)--cycle;
+\draw[densely dashed,muted,thin] (0,0)--(\a:1);
+\fill[ink] (\a:1) circle(.012);
+}
+\fill[ink] (0,0) circle(.012);
+\node[below,ink,inner sep=1.5pt] at (0,0) {\scriptsize $O$};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{.48\linewidth}
+{\color{jade}\bfseries 上界来自正七边形}
+
+记 $R=1/(2\sin(\pi/7))$，$a=180\angl/7$，$H=\sqrt3/2$ 为单位等边三角形的高。外接圆半径为 $R$ 的正七边形边长为 $2R\sin a=1$，边心距为
+\[
+ R\cos a=\tfrac12\cot a>H .
+\]
+每个向内的顶点都在圆心到相应边中点之间。各块分居七个互不重叠的扇区，给出所需装填。
+\end{minipage}
+\end{center}
+\subj{证明思路}
+相邻两块仅在圆周上的一个顶点接触。即便如此，整套摆法都不能改变。我们直接分析半径恰为 $R$ 的圆盘中所有装填，因而可以同时证明最优性与唯一性。
+
+先沿各自的重心方向将七块向外推到碰圆。随后给每块指定一个方向。证明的核心是，任意两块的指定方向至少相差 $2a$。七段角隙正好分完一整圈，等号条件又把每一块的朝向和位置都确定下来。
+\subj{一个很小但关键的余量}
+令 $r_0=H/3$ 为内切圆半径。需要下列严格不等式
+\[
+ R<\frac2{\sqrt3}=\frac{4H}3,\qquad R-H<r_0,\qquad R-H<R/4. \tag{1}
+\]
+由 $\sin(7a)=0$ 的七倍角公式，$x=\sin^2a$ 满足 $64x^3-112x^2+56x-7=0$。左边的多项式在 $[0,3/16]$ 上严格递增，在 $3/16$ 处的值为 $-1/64$，故 $x>3/16$，推出 (1)。
+
+{\small\color{muted}\href{https://erich-friedman.github.io/packing/triincir/}{Friedman 的装填表}将此构型追溯至 1997 年。本文由 OpenAI Codex 生成，尚未经 Lean 验证或外部同行评审，不主张首证。\quad\href{https://github.com/caolvchong218/triangle-disk-packings/blob/main/docs/seven.md}{英文证明与资料}}
+\donepage{1}
+\setting{11.6}{17.7}{6.5}
+\topic{radial}{17}{1　沿重心射线外推，给每块指定一个方向}
+取 $O$ 为原点。任一等边三角形在任意方向上的投影长度至少为 $H$。因为三条边的无向方向相差 $60\angl$，必有一条单位边与投影轴的锐角或零角不超过 $30\angl$。
+\subj{外推时，原有分离关系不会破坏}
+对任意两块 $T_i,T_j$，设单位向量 $m$ 和实数 $k$ 给出一条分离直线，即对所有 $X\in T_i$ 和 $Y\in T_j$ 都有 $m\cdot X\le k\le m\cdot Y$。由圆盘约束和投影长度下界，
+\[
+ -(R-H)\le k\le R-H.
+\]
+两块各含一个半径 $r_0$ 的内切圆。用 $C_i,C_j$ 表示重心，由 (1) 得
+\[
+ \boxed{m\cdot C_i\le k-r_0<0<k+r_0\le m\cdot C_j.} \tag{2}
+\]
+因此没有重心是 $O$。沿射线 $OC_i$ 将每块平移至第一个顶点触圆为止，已有接触的块不动。由 (2)，原有的每条分离直线都继续有效。只要一对中有一块移动，这一对就在投影上产生严格间隔。最后会用到这一点。
+\subj{从碰圆的顶点读出方向}
+记 $e(s)=(\cos s,\sin s)$。对外推后的每块，选最接近重心径向的边外法向，平局任选，记其方位角为 $N$。以该方向为横轴，逆时针转 $90\angl$ 为纵轴。重心和三顶点分别写为
+\[
+ C=(\ell-r_0,z),\qquad P^\pm=(\ell,z\pm\tfrac12),\qquad A=(\ell-H,z).
+\]
+重心相对横轴的方位角 $\xi$ 满足 $|\xi|\le60\angl$。当 $z\ge0$ 时，三个顶点相对重心的方向中，$60\angl$ 最接近 $\xi$，故 $P^+$ 是最远顶点之一。它也是两个方向在 $[0,60\angl]$ 内的向量之和。$z\le0$ 时作镜面反射。由此有
+\[
+ \ell=R\cos v,\qquad \tfrac12+|z|=R\sin v,\qquad a\le v\le60\angl .
+\]
+特别地 $\ell\ge R/2$，$|z|\le HR-1/2<1/2$。定义修正量 $p=\operatorname{sgn}(z)(v-a)$，指定方向为 $\omega=N+p\pmod{360\angl}$。
+\begin{center}
+\begin{minipage}[c]{.44\linewidth}\centering
+\begin{tikzpicture}[scale=2.72,>=Stealth]
+\pgfmathsetmacro{\R}{.5/sin(180/7)}
+\pgfmathsetmacro{\l}{\R*cos(47)}
+\pgfmathsetmacro{\z}{\R*sin(47)-.5}
+\pgfmathsetmacro{\pp}{47-180/7}
+\draw[muted] (-35:\R) arc(-35:105:\R);
+\draw[draw=blue,fill=blue!10,thick] (\l,\z+.5) node[above right] {\small $P^+$}--(\l,\z-.5) node[below] {\small $P^-$}--(\l-.866025,\z) node[left] {\small $A$}--cycle;
+\draw[muted,->] (0,0)--(1.34,0) node[below] {\small $N$};
+\draw[jade,thick,->] (0,0)--(\pp:1.34) node[right] {\small $\omega$};
+\draw[clay,densely dashed] (0,0)--(47:\R);
+\draw[muted,densely dotted] (0,0)--(\l-.288675,\z);
+\fill[ink] (0,0) circle(.017) node[below] {\small $O$};
+\fill[ink] (\l-.288675,\z) circle(.017) node[above] {\small $C$};
+\draw[jade] (.99,0) arc(0:\pp:.99) node[pos=.52,left] {\scriptsize $p$};
+\draw[clay] (\pp:.68) arc(\pp:47:.68) node[pos=.47,right] {\scriptsize $a$};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{.54\linewidth}
+记 $\delta=30\angl-a=\pi/42$ 弧度，则 $a=6\delta$。我们有
+\[
+ |p|\le8\delta,\qquad |\xi-p|\le a. \tag{3}
+\]
+图示 $z\ge0$ 时，$C=R e(a+p)-e(60\angl)/\sqrt3$。它在 $e(p+90\angl)$ 上的投影为 $1/2-\sin(60\angl-p)/\sqrt3\ge0$。于是 $p\le\xi$。又 $P^+=C+e(60\angl)/\sqrt3$，故 $\xi\le a+p$。负号情形对称。
+
+指定方向还有一个直观解释。当 $z>0$ 时，把 $OP^+$ 顺时针转过 $a$ 即可。$z<0$ 时，把 $OP^-$ 逆时针转过 $a$。若两个外顶点都触圆，指定方向就是它们的角平分线。
+\end{minipage}
+\end{center}
+\donepage{2}
+\setting{11.7}{18.1}{6.8}
+\topic{pair}{17}{2　两个指定方向至少相差七分之一圈}
+{\color{jade}\bfseries 引理}\quad 两块的指定方向 $\omega_i,\omega_j$ 的较小夹角至少为 $2a$。若从 $\omega_i$ 到 $\omega_j$ 的逆时针角隙恰为 $2a$，则相应的修正量满足
+\[
+ p_i\ge0\ge p_j .
+\]
+\subj{沿哪一条边分开？}
+两个内部不交的实心三角形总能沿其中一条边所在的直线分离。考虑差多边形 $T_i-T_j$，即所有 $X-Y$ 组成的凸集。若原点是内点，取两块内点之差 $w$，则对充分小的 $\varepsilon>0$，$-\varepsilon w$ 也属于差多边形。将两对点按权重 $\varepsilon/(1+\varepsilon)$ 和 $1/(1+\varepsilon)$ 分别作凸组合，得到两块的公共内点，矛盾。
+
+故差多边形有一条边的外法向支撑值非正。该边是 $T_i$ 和 $-T_j$ 沿此法向的支撑面的和，至少有一个支撑面是边，从而得到需要的分离直线，包括刚好接触的情形。
+
+先设 $i$ 提供分离边。在 $i$ 自己的坐标中，法向角为 $0$ 的边支撑值为 $\ell_i\ge R/2>R-H$，由第 1 节的分离直线位置界可排除。先处理法向角为 $120\angl$ 的边，最后再用反射和交换编号涵盖其余情况。
+\subj{只需检查另一块的一个顶点}
+写 $p=p_i,\ q=p_j,\ g=N_j-N_i$。用 $S$ 表示 $i$ 在法向 $e(120\angl)$ 上的支撑值，$F(g)$ 表示 $j$ 的顶点 $P_j^-$ 在这个法向上的投影。由分离条件，令 $D=120\angl-g$，有
+\[
+ \underbrace{-\tfrac12\ell_i+H(\tfrac12+z_i)}_{S}
+ \ \le\
+ \underbrace{\ell_j\cos D-(\tfrac12-z_j)\sin D}_{F(g)} . \tag{4}
+\]
+由 (2)，外法向与 $OC_j$ 点积为正。选取 $g$ 的代表值使 $30\angl<g+\xi_j<210\angl$。从 $|\xi_j|\le60\angl$ 及 (3) 得 $-30\angl<g<270\angl$，且
+\[
+ g+q-p<210\angl+a+8\delta=270\angl .\tag{5}
+\]
+若 $g\le0$，则 $120\angl\le D<150\angl$，故 $F(g)\le-\ell_j/2\le-R/4<-(R-H)\le S$，与 (4) 矛盾。因而 $g>0$。
+\subj{把角度比较化为一个端点估计}
+要证 $g+q-p\ge2a$，设 $g_0=2a+p-q\le120\angl$。只须考虑 $0<g\le g_0$。在 $(0,120\angl]$ 上 $F$ 严格递增。事实上，以弧度为变量，其导数为
+\[
+ \ell_j\sin D+(\tfrac12-z_j)\cos D .
+\]
+当 $0\le D\le90\angl$ 时它显然为正。若 $90\angl<D<120\angl$，由 $\ell_j\ge R/2$ 和 $\tfrac12-z_j\le HR$，导数至少为 $R(\tfrac12\sin D+H\cos D)=R\sin(D+60\angl)>0$。
+
+于是只要证明 $F(g_0)\le S$，就有 $S\le F(g)\le F(g_0)\le S$，迫使 $g=g_0$。下一页同时确定在什么条件下能取等号。
+\donepage{3}
+\setting{11.3}{16.2}{5.1}
+\topic{close}{17}{3　端点估计与七个等号}
+记 $D_0=120\angl-g_0$。将 $\ell,z$ 的表达式代入 (4)，提出两边相同的部分，得到
+\[
+ \begin{aligned}
+ S&=R\sin(a+p-30\angl)+U(p),\\
+ F(g_0)&=R\sin(a+p-30\angl)+V(p,q),\\
+ U(p)&=\begin{cases}0,&p\ge0,\\ H-\cos(30\angl-p),&p<0,\end{cases}\\
+ V(p,q)&=\begin{cases}0,&q\le0,\\ 2\sin(q/2)\sin(-p+q/2-5\delta),&q>0.\end{cases}
+ \end{aligned}\tag{6}
+\]
+其中 $p\ge0$ 时直接用 $1/2+z_i=R\sin(a+p)$。当 $p<0$ 时，$S=H-R\sin(a-p+30\angl)$，用正弦和差公式及 $2R\sin a=1$ 得到 $U$。
+
+若 $q\le0$，则 $P_j^-=R e(-(a-q))$，所以 $F(g_0)=R\cos(D_0+a-q)$，恰是上面的公共项。若 $q>0$，则 $P_j^-=R e(a+q)-(0,1)$，投影与公共项之差为
+\[
+ R\cos(D_0-a-q)-\sin D_0-R\cos(D_0+a-q)
+ =\sin(D_0-q)-\sin D_0 .
+\]
+将右边化为积并利用 $30\angl-2a=-5\delta$，即得 (6)。
+\subj{为何 $V\le U$？}
+$U$ 总是非负，且 $U=0$ 当且仅当 $p\ge0$。若 $q>0$ 且 $p\ge0$，则 $-13\delta\le-p+q/2-5\delta\le-\delta$，所以 $V<0$。剩下只须在 $V>0$ 时证明 $V<U$。
+
+此时 $q>0$，令 $x=-p$。由正弦因子的范围及 $q/2\le4\delta$ 得 $\delta<x\le8\delta$。因为 $4\delta=2\pi/21<3/10$ 弧度，且 $\sin\delta\ge1/21,\ \cos x\ge1/2$，有
+\[
+ V\le\tfrac35\sin(x-\delta)\le\tfrac35\sin x-\tfrac1{70}.
+\]
+又由 $1-\cos x\ge\tfrac12\sin^2 x$，
+\[
+ U=H(1-\cos x)+\tfrac12\sin x\ge\tfrac25\sin^2x+\tfrac12\sin x .
+\]
+故 $U-V\ge\tfrac25(\sin x-\tfrac18)^2+\tfrac1{70}-\tfrac1{160}>0$。这证明了 $F(g_0)\le S$，且取等必须有 $p\ge0\ge q$。
+\subj{方向反转与取等条件}
+由 (5) 和上页的单调性，$2a\le g+q-p<270\angl$。镜面反射使角隙方向反转，两修正量变号，法向平局时将原选择一并反射。交换 $i,j$ 也使角隙反向。这两种操作及其组合覆盖其余三种分离方式。由于 $270\angl<360\angl-2a$，反向角隙严格大于 $2a$。原逆时针角隙取 $2a$ 只可能发生在已证情形或同时做两种操作的情形。后者给出 $-q\ge0\ge-p$，仍是 $p\ge0\ge q$。引理得证。
+\subj{绕一圈，七块的位置全部确定}
+把七个 $\omega$ 逆时针排序。每隙至少 $2a$，总和恰为 $7\cdot2a$，故七隙全取等。每块既是一段的起点又是另一段的终点，修正量必须同时非负和非正，故全部为零。
+
+于是 $z=0,\ \ell=R\cos a$，各外边的端点都在圆周上，方位角为 $N\pm a$。七条外边正好拼成正七边形。相邻两块共用顶点，由 (2) 后的严格分离结论，原先没有一块移动过。任何更小的圆盘装填也应满足这个结论，却不可能触及半径为 $R$ 的圆周。两项断言同时得证。\hfill$\square$
+\par\typeout{PART4 HEIGHT \the\pagetotal / \the\textheight}
+\end{document}
