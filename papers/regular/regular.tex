@@ -1,0 +1,260 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=26mm,top=23mm,bottom=23mm,headheight=14pt]{geometry}
+\usepackage{tikz}
+\usepackage{microtype}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{163F58}
+\definecolor{sea}{HTML}{086A66}
+\definecolor{ochre}{HTML}{9C4724}
+\usepackage[colorlinks=true,allcolors=ink]{hyperref}
+\hypersetup{pdftitle={Linear stability for six and seven equilateral triangles in a disk},pdfauthor={}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\pos}[1]{(#1)_{+}}
+\newcommand{\unit}{\mathbf e}
+\newcommand{\degr}{^{\circ}}
+\newcommand{\Rcrit}{R_*}
+\newcommand{\reg}{\mathcal H}
+\newcommand{\pack}{\mathcal P}
+\newcommand{\dd}{\operatorname{dist}}
+\newcommand{\stage}{Public working draft, version 1 \quad / \quad 2 January 2027 (UTC+8)}
+\pagestyle{plain}
+\setlength{\emergencystretch}{1em}
+\allowdisplaybreaks[1]
+\raggedbottom
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Linear stability for six and seven\\[3pt] equilateral triangles in a disk\par}
+\medskip
+{\small\itshape \stage\par}
+\end{center}
+
+\begin{abstract}
+How small a disk can contain seven unit equilateral triangles with disjoint interiors?
+We prove that the minimum radius is the circumradius of a regular heptagon of side one. At equality the triangles must be erected inwards on its sides. The proof also treats six triangles and gives a sharp order of stability for both packings. If the radius exceeds the minimum by at most $\varepsilon$, one common rotation and a relabeling bring every vertex within $O(\varepsilon)$ of its regular position. Moving a single triangle outwards shows that this order cannot be improved. The main estimate assigns angular intervals with disjoint interiors to independently oriented triangles after translating them to the boundary. Each interval has to accommodate the angle subtended by a unit chord and an extra angle proportional to the tilt of the triangle. This extra length controls the displacement of all vertices, including those of triangles that originally had no contact with the circle.
+\end{abstract}
+\noindent\textbf{Keywords.} Finite packing, equilateral triangles, geometric stability, extremal geometry.
+
+\section{The regular arrangements}
+
+A packing consists of closed equilateral triangles of side one, with pairwise disjoint interiors, in the closed disk $B_r$ about the origin. Each triangle may be translated and rotated independently. Write
+\[
+ R_n=\frac{1}{2\sin(\pi/n)} \qquad (n=6,7).
+\]
+On the sides of a regular $n$-gon of circumradius $R_n$, erect the triangles inwards to form $\reg_n$. Since the apothem $\tfrac12\cot(\pi/n)$ is at least the altitude $H=\sqrt3/2$, each triangle lies in its own closed sector. Adjacent triangles share a side for $n=6$ and only a vertex for $n=7$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.76,line join=round]
+\foreach \n/\xx in {6/0,7/3.55}{
+ \begin{scope}[shift={(\xx,0)}]
+ \pgfmathsetmacro{\a}{180/\n}
+ \pgfmathsetmacro{\r}{.5/sin(\a)}
+ \pgfmathsetmacro{\tip}{max(0,\r*cos(\a)-sqrt(3)/2)}
+ \draw[ink,thin] (0,0) circle(\r);
+ \foreach \j in {1,...,\n}{
+ \pgfmathsetmacro{\b}{90+2*\j*\a}
+ \ifodd\j\def\shadecol{sea}\else\def\shadecol{ink}\fi
+ \draw[draw=\shadecol,fill=\shadecol!8,line width=.65pt] (\b-\a:\r)--(\b+\a:\r)--(\b:\tip)--cycle;
+ }
+ \foreach \j in {1,...,\n}{\fill[ink] (90+2*\j*\a-\a:\r) circle(.022);}
+ \filldraw[draw=ochre,fill=white,line width=.65pt] (0,0) circle(.03);
+ \end{scope}
+}
+\end{tikzpicture}
+\caption{The two regular packings at the same scale. For seven triangles the inner tips miss the center by $\tfrac12\cot(\pi/7)-\sqrt3/2$.}
+\label{fig:regular}
+\end{figure}
+
+The heptagonal construction is credited to E.~Friedman in 1997 in his catalog \cite{Friedman}. McCartin illustrates the analogous eight-piece problem \cite[p.~44]{McCartin}. For numerical experiments on packing triangles in circles see also Y.~Nakajima (2026, \href{https://arxiv.org/abs/2610.14463}{arXiv:2610.14463}, Table~7). For seven squares, T.-A.~Vu-Le assigns directions to pieces avoiding the disk center and proves a pairwise angular separation bound (\href{https://palomar-registry.org/entry?id=PALOMAR-2026-10-02-000002&version=2}{Palomar 2026-10-02-000002, v2}). For triangles we obtain a lower bound that also measures the cost of tilting each piece. This yields vertex bounds for every near-minimizer. A related stability question for equal spherical caps was studied in \cite{Boro}. Here the pieces have an independent orientation as well as a position.
+
+For two packings of $n$ triangles let $\dd$ be the least possible maximum Euclidean distance between matched vertices, allowing one orthogonal map about the origin, a bijection of the triangles and a bijection of the three vertices in each matched pair.
+
+\begin{theorem}\label{thm:main}
+For $n=6,7$ the least packing radius is $R_n$, and every optimal packing is congruent to $\reg_n$. There are constants $C_n,\eta_n>0$ such that for $0\le\varepsilon\le\eta_n$ every packing $\pack$ of $n$ triangles in $B_{R_n+\varepsilon}$ satisfies
+\[
+ \dd(\pack,\reg_n)\le C_n\varepsilon .
+\]
+For every $\varepsilon>0$ there is such a packing with distance at least $\varepsilon$.
+\end{theorem}
+
+We prove the theorem by charging an angular cost for each tilted triangle. In the optimal disk there is no angle to spare. In a slightly larger disk the total excess angle will bound first the tilts and then the translations.
+
+\section{Radial translation and the choice of angle}
+
+Put $\rho=H/3$ and $\Rcrit=H+\rho=2/\sqrt3$. Throughout the proof we take
+\[
+ 1\le r<\Rcrit,\qquad a=\arcsin(1/(2r)).
+\]
+This range includes $R_7$. Indeed, $x=\sin^2(\pi/7)$ satisfies $64x^3-112x^2+56x-7=0$ by the multiple-angle formula. The polynomial increases on $[0,3/16]$ and takes the value $-1/64$ at the right endpoint. Thus $x>3/16$, as required. We will use
+\begin{equation}\label{eq:range}
+ 25\degr<a\le30\degr,\qquad r-H<\rho,\qquad r-H<r/4 .
+\end{equation}
+For the first inequality, $\sin5\degr\ge1/12$ by concavity on $[0,30\degr]$, so $\sin25\degr\le1/2-H/12<\sqrt3/4$. We use radians for all angle lengths and estimates, with degrees indicated explicitly.
+
+\begin{lemma}\label{lem:push}
+In a packing of at least two triangles, each triangle can be translated radially outwards along its centroid vector until it touches the circle. If the translation lengths are $t_i$, each pair $i,j$ then has a separating axis on which its projection intervals have gap at least
+\begin{equation}\label{eq:push}
+ \frac{\Rcrit-r}{r}\,(t_i+t_j).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Any two triangles $T_i,T_j$ admit a separating line containing a side of one of them. Indeed, $0$ lies outside the interior of the difference polygon $T_i-T_j$. Otherwise for interior points $X_i,X_j$ we could write $-\lambda(X_i-X_j)=Y_i-Y_j$ with $\lambda>0$ and $Y_k\in T_k$. The points $(Y_k+\lambda X_k)/(1+\lambda)$ would coincide in the two interiors. Now some edge inequality of the difference polygon fails or is tight at $0$. Its edge is a difference of two exposed faces, at least one of which is a side, giving the asserted line.
+
+Write its inequalities as $m\cdot X\le k\le m\cdot Y$ for $X\in T_i$, $Y\in T_j$, with $|m|=1$. The width of a unit equilateral triangle in any direction is at least $H$, since some unoriented edge makes an angle at most $30\degr$ with that direction. Hence $|k|\le r-H$. The incircles of radius $\rho$ about the centroids $C_i,C_j$ give
+\begin{equation}\label{eq:strict}
+ m\cdot C_i\le k-\rho\le-(\Rcrit-r)<0<\Rcrit-r\le k+\rho\le m\cdot C_j.
+\end{equation}
+Both centroids are nonzero. Move each triangle in direction $C_i/|C_i|$ to first contact, taking $t_i=0$ if it already touches. The original separating axes persist throughout. Since $|C_i|\le r$, \eqref{eq:strict} gives \eqref{eq:push}.
+\end{proof}
+
+We now work with the translated packing. Write $\unit(u)=(\cos u,\sin u)$. For each triangle choose the outward side normal nearest to its centroid direction. Break a tie arbitrarily and keep the choice fixed, reflecting it along with the triangle whenever we use reflection. Denote the chosen azimuth by $N$. In the frame obtained by rotating the axes through $N$, the centroid and the vertices are
+\begin{equation}\label{eq:frame}
+ C=(\ell-\rho,z),\qquad P^\pm=(\ell,z\pm1/2),\qquad A=(\ell-H,z).
+\end{equation}
+The angle $\xi$ of $C$ in this frame has $|\xi|\le60\degr$. For $z\ge0$ the farthest vertex may be taken to be $P^+$, since its direction from $C$ is $60\degr$, nearest to $\xi$ among the three vertex directions. The direction of $P^+$ from the origin lies between $\xi$ and $60\degr$. Reflecting for $z<0$ gives a parameter $v$ with
+\[
+ \ell=r\cos v,\quad 1/2+|z|=r\sin v,\quad a\le v\le60\degr .
+\]
+In particular $\ell\ge r/2$ and $|z|\le Hr-1/2<1/2$. Define the signed tilt $p$ and the assigned angle $\omega$ by
+\begin{equation}\label{eq:angle}
+ p=\operatorname{sgn}(z)(v-a),\qquad \omega=N+p\pmod{2\pi}.
+\end{equation}
+Thus $|p|\le60\degr-a<35\degr$. When $z>0$, a radius at $\omega+a$ passes through $P^+$. When $z<0$, the radius at $\omega-a$ passes through $P^-$. If $z=0$, both incidences hold.
+
+We also have $|\xi-p|\le a$. Indeed, for $z\ge0$ one has $C=r\unit(a+p)-\unit(60\degr)/\sqrt3$, so
+\[
+ C\cdot\unit(p+90\degr)=\tfrac12-\sin(60\degr-p)/\sqrt3\ge0.
+\]
+Hence $p\le\xi\le a+p$. The other case follows by reflection.
+
+\section{An angular cost for tilt}
+
+Write $\pos{u}=\max(u,0)$. For distinct triangles $i,j$, let $d_{ij}\in[0,2\pi)$ be the counterclockwise angle from $\omega_i$ to $\omega_j$.
+
+\begin{lemma}\label{lem:cost}
+For every ordered pair in the translated packing,
+\begin{equation}\label{eq:cost}
+ d_{ij}\ge 2a+\frac{\pos{-p_i}+\pos{p_j}}{135}.
+\end{equation}
+In particular the circular intervals $[\omega_i-a-\pos{p_i}/135,\,\omega_i+a+\pos{-p_i}/135]$ have disjoint interiors, and for a packing of $n\ge2$ triangles in $B_r$ one has
+\begin{equation}\label{eq:sum}
+ 2na+\frac1{135}\sum_{i=1}^n |p_i|\le 2\pi .
+\end{equation}
+\end{lemma}
+\begin{proof}
+\emph{Choice of a separator.}
+By the argument of Lemma~\ref{lem:push}, applied after translation, one of the triangles supplies a separating side. Its chosen outer side is impossible, since $\ell\ge r/2>r-H$. First suppose that $i$ supplies the side whose outward normal has direction $N_i+120\degr$.
+
+Set $p=p_i$, $q=p_j$. By \eqref{eq:strict}, the centroid of $j$ has positive projection on this normal. Choose the representative $g$ of $N_j-N_i$ for which $30\degr<g+\xi_j<210\degr$. It satisfies $g>-30\degr$ and
+\begin{equation}\label{eq:wrap}
+ g+q-p<210\degr+a+(60\degr-a)=270\degr.
+\end{equation}
+Projecting $P_j^-$ onto the separating normal gives the necessary inequality
+\begin{equation}\label{eq:proj}
+ S=-\ell_i/2+H(1/2+z_i)
+ \ \le\ F(g)=\ell_j\cos D-(1/2-z_j)\sin D,\qquad D=120\degr-g .
+\end{equation}
+If $g\le0$, then $120\degr\le D<150\degr$, whence
+$F(g)\le-\ell_j/2\le-r/4<H-r\le S$, a contradiction. Thus $g>0$.
+Writing $P_j^-=b\unit(-\beta)$ in its own frame gives $0<\beta\le60\degr$, since $0<1/2-z_j\le Hr$ and $\ell_j\ge r/2$. It follows that $F(g)=b\cos(120\degr-g+\beta)$ increases strictly on $(0,120\degr]$. On the whole real line $F$ is $r$-Lipschitz since $b\le r$.
+
+\emph{Projection at the candidate gap.}
+Put $g_0=2a+p-q\le120\degr$. At $g_0$ the assigned angles would be $2a$ apart. We claim that
+\begin{equation}\label{eq:res}
+ S-F(g_0)=U-V,
+ \quad U=H-\cos(30\degr+x),\quad V=w\sin(30\degr-2a-p+y/2),
+\end{equation}
+where $x=\pos{-p}$, $y=\pos{q}$ and $w=2\sin(y/2)$.
+
+To verify this, subtract $L=r\sin(a+p-30\degr)$ from both projections. For $p\ge0$ the point $P_i^+=r\unit(a+p)$ gives $S=L$. For $p<0$ one has $S=H-r\sin(a-p+30\degr)$, so $S-L=H-\cos(30\degr-p)$ by $2r\sin a=1$. Thus $S-L=U$ in either case. With $D_0=120\degr-g_0$ we have $L=r\cos(D_0+a-q)$. For $q\le0$ this is $F(g_0)$, using the boundary point $P_j^-$. For $q>0$ use $P_j^-=r\unit(a+q)-(0,1)$ to obtain
+\[
+ F(g_0)-L=\sin(D_0-q)-\sin D_0
+ =2\sin(q/2)\sin(30\degr-2a-p+q/2).
+\]
+This proves \eqref{eq:res}.
+
+\emph{A uniform lower bound.}
+Put $s=\sin x$ and $t=2a-30\degr-y/2$. By \eqref{eq:range}, $2.5\degr\le t\le30\degr$. All angles from $-p-t$ to $x-t$ lie in $[-65\degr,35\degr]$. Since $35\degr=7\pi/36<11/18$ radians, $\cos35\degr\ge1-(11/18)^2/2>4/5$. By concavity $\sin2.5\degr\ge1/24$. Hence $\sin x-\sin(x-t)=s(1-\cos t)+\cos x\sin t\ge1/30$. It follows that
+\[
+ V\le w\sin(x-t)\le w(s-1/30),\qquad
+ U=H(1-\cos x)+\tfrac12s\ge \tfrac25s^2+\tfrac12s .
+\]
+The estimate on $U$ uses $1-\cos x\ge s^2/2$. Since $0\le w\le y<11/18$, completing a square gives
+\begin{align*}
+ U-V&\ge\tfrac25(s-w/4)^2+
+     \left(\tfrac12-\tfrac45w\right)s+
+     \left(\tfrac1{30}-\tfrac1{40}w\right)w\\
+ &\ge (s+w)/90\ \ge\ \tfrac4{450}(x+y).
+\end{align*}
+The last step follows by integrating $\cos u\ge4/5$ for $0\le u\le35\degr$.
+
+If $0<g<g_0$, monotonicity gives $F(g)<F(g_0)\le S$, contradicting \eqref{eq:proj}. Thus $g\ge g_0$, also when $g_0\le0$. The global Lipschitz estimate now gives
+\[
+ r(g-g_0)\ge F(g)-F(g_0)\ge U-V .
+\]
+Using $r<6/5$ and \eqref{eq:wrap} we obtain $d_{ij}=g+q-p\ge 2a+(x+y)/135$.
+
+\emph{Other separating sides.}
+The reverse gap exceeds $90\degr$ by \eqref{eq:wrap}, whereas either required lower bound is at most $60\degr+70\degr/135$. Thus both ordered inequalities hold. Swapping labels merely exchanges them. Reflection reverses the gaps and negates the tilts, again exchanging the two inequalities. These operations cover all possible separating sides. It follows that the stated intervals have disjoint interiors. Summing around the cycle counts each positive and negative part once, proving \eqref{eq:sum}.
+\end{proof}
+
+\section{From angular excess to vertex displacement}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Fix $n=6$ or $7$, take $R_n\le r<\Rcrit$ and set $\varepsilon=r-R_n$. Apply Lemmas~\ref{lem:push} and~\ref{lem:cost}. Write $D=2\pi-2na$ for the total angle left over after allowing $2a$ per triangle. Since $|a'(r)|=1/(r\sqrt{4r^2-1})\le1/\sqrt3$,
+\begin{equation}\label{eq:tilt}
+ 0\le D\le 2n\varepsilon/\sqrt3,\qquad \sum_i|p_i|\le135D .
+\end{equation}
+
+Number the triangles from $0$ to $n-1$ in order of increasing assigned angle, using real lifts within a single turn. With $\omega_n=\omega_0+2\pi$, let
+\[
+ d_i=\omega_{i+1}-\omega_i-2a,\qquad
+ \theta_i=\omega_0+2\pi i/n.
+\]
+The $d_i$ are nonnegative and sum to $D$. The regular arrangement with normals $\theta_i$ therefore satisfies
+\[
+ |\omega_i-\theta_i|
+ =\left|\sum_{j<i}d_j-\frac{i}{n}D\right|\le D,\qquad
+ |N_i-\theta_i|\le D+|p_i|
+\]
+on choosing $N_i=\omega_i-p_i$.
+
+We compare each translated triangle with the corresponding regular one as follows. First keep $N_i$ fixed and change $(\ell_i,z_i)$ in \eqref{eq:frame} to $(r\cos a,0)$. Every vertex moves by $2r\sin(|p_i|/2)\le r|p_i|$, the chord length for the change of tilt. Next rotate to $\theta_i$ at cost at most $r(D+|p_i|)$ per vertex. Finally change the distance of the outer edge from $\sqrt{r^2-1/4}$ to $\sqrt{R_n^2-1/4}$. This costs at most $2\varepsilon/\sqrt3$ by the derivative bound on $[1,\infty)$. By \eqref{eq:tilt} the total cost per vertex is at most
+\[
+ E=271rD+2\varepsilon/\sqrt3 .
+\]
+
+Two neighboring regular triangles share an outer vertex. The corresponding vertices in the translated packing are therefore at most $2E$ apart. Their distance bounds from above the gap on any separating axis. Applying \eqref{eq:push} to a neighbor of each triangle now gives $t_i\le2rE/(\Rcrit-r)$. Undoing the translations, we conclude that
+\begin{equation}\label{eq:error}
+ \dd(\pack,\reg_n)\le\left(1+\frac{2r}{\Rcrit-r}\right)E.
+\end{equation}
+For instance, take $\eta_n=(\Rcrit-R_n)/2$ and $\bar r=R_n+\eta_n$. Equations \eqref{eq:tilt} and \eqref{eq:error} give the asserted estimate with $C_n=(1+2\bar r/(\Rcrit-\bar r))(542n\bar r+2)/\sqrt3$. At $\varepsilon=0$ the right side vanishes. Every packing in $B_{R_n}$ must therefore be the regular one, whose outer vertices touch the circle. A packing in a smaller concentric disk is impossible.
+
+Finally translate a single triangle of $\reg_n$ radially outwards by $\varepsilon$. It stays within its original sector and inside $B_{R_n+\varepsilon}$. Its centroid is farther from the origin by $\varepsilon$ than every regular centroid. Since the centroid is the average of the three vertices, every matching has maximum displacement at least $\varepsilon$.
+\end{proof}
+
+\section*{Statements and declarations}
+\noindent\textbf{Data availability.} The proof is analytic. No datasets are required. Figure~\ref{fig:regular} uses regular polygon coordinates.
+
+\smallskip\noindent\textbf{Use of generative AI.} OpenAI Codex generated the mathematical arguments, including the angular estimate and stability analysis, and drafted the text and the coordinate-based figure code. It also assisted with literature searches and proof checks. This working draft awaits human verification and approval. An earlier argument for seven triangles, without the quantitative stability estimate, is available in the \href{https://github.com/caolvchong218/triangle-disk-packings/blob/3811e34a0deeb3fb571c5451f5a6fc7db9c31024/docs/seven.md}{public project archive}.
+
+\small
+\begin{thebibliography}{9}
+\bibitem{Boro}
+K.~B\"or\"oczky, K.~J.~B\"or\"oczky, A.~Glazyrin and \'A.~Kov\'acs,
+Stability of the simplex bound for packings by equal spherical caps determined by simplicial regular polytopes.
+In \emph{Discrete Geometry and Symmetry}, Springer Proceedings in Mathematics \& Statistics \textbf{234} (2018), 31--60.
+\url{https://doi.org/10.1007/978-3-319-78434-2_2}
+
+\bibitem{Friedman}
+E.~Friedman, \emph{Triangles in Circles}, Erich's Packing Center, entries 6--7.
+\url{https://erich-friedman.github.io/packing/triincir/} (accessed 2 January 2027).
+
+\bibitem{McCartin}
+B.~J.~McCartin, \emph{Mysteries of the Equilateral Triangle}, Hikari, 2010.
+\url{https://www.m-hikari.com/mccartin-2.pdf}
+\end{thebibliography}
+\end{document}
